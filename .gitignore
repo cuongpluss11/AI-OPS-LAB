@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Dữ liệu và artifact sinh ra khi chạy: quản lý bằng DVC/MLflow, không commit
+labs/*/data/raw/
+labs/*/artifacts/
+mlruns/
+mlflow.db
+
+# Terraform
+.terraform/
+*.tfstate*
+*.tfvars
+
+.idea/
+.vscode/
+.DS_Store
