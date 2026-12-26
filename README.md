@@ -29,6 +29,7 @@ make eval    # chấm retrieval, in ra các câu bị trượt
 | [labs/llm-assistant](labs/llm-assistant) | Tìm kiếm BM25, golden set 33 câu và eval gate, dùng cho ngày 8 đến 14 |
 | [labs/drills.md](labs/drills.md) | 12 cách phá hệ thống |
 | [projects](projects) | Đề bài và tiêu chí nghiệm thu của ba project cho CV |
+| [research](research/README.md) | Lộ trình đọc hiểu hai bài báo cho đề tài nghiên cứu |
 | [docs](docs) | Templates, rubric, số đo, tài nguyên, câu hỏi phỏng vấn |
 
 ## Một ngày học
