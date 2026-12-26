@@ -57,4 +57,6 @@ Không đủ giờ thì làm phần lõi trước, rồi quay lại phần mở 
 | 2 | [Trợ lý tài liệu database](projects/02-knowledge-assistant.md) | 8 đến 14 |
 | 3 | [Support Copilot](projects/03-support-copilot.md) | Tất cả |
 
-Khung gốc trải nội dung này trong 24 tuần, khoảng 240 giờ. 15 ngày đủ để chạm và thực hành từng chủ đề, còn thành thạo đến từ ba project. Kubernetes và feature store để sau, đúng như khung gốc khuyên. Bản gốc nằm trong [docs/reference](docs/reference/MLOps-LLMOps-Roadmap-2026.md).
+Đây là bộ mặc định. [Danh sách gợi ý](projects/ideas.md) có thêm năm đề đáng làm và bộ ba project khuyên dùng cho vị trí LLMOps.
+
+Khung gốc trải nội dung này trong 24 tuần, khoảng 240 giờ. 15 ngày đủ để chạm và thực hành từng chủ đề, còn thành thạo đến từ các project. Kubernetes và feature store để sau, đúng như khung gốc khuyên. Bản gốc nằm trong [docs/reference](docs/reference/MLOps-LLMOps-Roadmap-2026.md).

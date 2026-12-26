@@ -1,4 +1,4 @@
-# Ba project cho CV
+# Project cho CV
 
 Bắt đầu sau ngày 15. Trong 15 ngày bạn thực hành trên code mẫu ở `labs/`. Ở đây bạn tự dựng từ thư mục trống, với dữ liệu khác, chỉ dùng tài liệu chính thức và ghi chú của mình.
 
@@ -7,6 +7,8 @@ Bắt đầu sau ngày 15. Trong 15 ngày bạn thực hành trên code mẫu �
 | [1. ML Platform](01-ml-platform.md) | Vận hành một model từ dữ liệu tới train lại | 60 giờ |
 | [2. Trợ lý tài liệu database](02-knowledge-assistant.md) | Đo và cải thiện một hệ thống RAG | 80 giờ |
 | [3. Support Copilot](03-support-copilot.md) | Ghép ML, RAG và agent, xử lý sự cố | 50 giờ |
+
+Ba đề trên đi sát khung gốc. [Danh sách gợi ý](ideas.md) có thêm năm đề khác và cách chọn bộ ba project theo vị trí bạn muốn ứng tuyển.
 
 Nếu chỉ kịp một project trước khi nộp CV vị trí LLMOps, hãy làm project 2.
 
