@@ -1,0 +1,33 @@
+{"id": "q01", "question": "Tôi có bao nhiêu ngày để đổi trả sản phẩm?", "reference_answer": "30 ngày kể từ ngày nhận hàng.", "relevant": ["doi-tra#thoi-han-doi-tra"]}
+{"id": "q02", "question": "Mua nhầm size, mình gửi lại sau ba tuần còn kịp không?", "reference_answer": "Còn kịp, vì thời hạn là 30 ngày kể từ ngày nhận hàng.", "relevant": ["doi-tra#thoi-han-doi-tra"]}
+{"id": "q03", "question": "Son đã bóc ra dùng thử rồi có trả được không?", "reference_answer": "Không, mỹ phẩm đã mở nắp không được đổi trả.", "relevant": ["doi-tra#san-pham-khong-duoc-doi-tra"]}
+{"id": "q04", "question": "Thẻ quà tặng có được đổi trả không?", "reference_answer": "Không.", "relevant": ["doi-tra#san-pham-khong-duoc-doi-tra"]}
+{"id": "q05", "question": "Ai trả phí vận chuyển khi hàng bị lỗi?", "reference_answer": "Peach Shop trả.", "relevant": ["doi-tra#phi-gui-tra"]}
+{"id": "q06", "question": "Tôi đổi ý không muốn mua nữa thì gửi trả tốn bao nhiêu?", "reference_answer": "30.000 đồng cho mỗi đơn.", "relevant": ["doi-tra#phi-gui-tra"]}
+{"id": "q07", "question": "Hoàn tiền vào thẻ ngân hàng mất bao lâu?", "reference_answer": "7 ngày làm việc kể từ khi kho nhận hàng trả.", "relevant": ["hoan-tien#thoi-gian-hoan-tien"]}
+{"id": "q08", "question": "Trả hàng rồi mà ví chưa thấy tiền về, phải chờ mấy hôm?", "reference_answer": "3 ngày làm việc kể từ khi kho nhận hàng trả.", "relevant": ["hoan-tien#thoi-gian-hoan-tien"]}
+{"id": "q09", "question": "Đơn trả tiền mặt thì được hoàn tiền bằng cách nào?", "reference_answer": "Qua chuyển khoản.", "relevant": ["hoan-tien#hinh-thuc-hoan-tien"]}
+{"id": "q10", "question": "Làm mất dây sạc trong hộp thì nhận lại được bao nhiêu phần trăm?", "reference_answer": "Tối đa 70% giá trị, vì thiếu phụ kiện.", "relevant": ["hoan-tien#hoan-tien-mot-phan"]}
+{"id": "q11", "question": "Giao hàng nội thành Hà Nội mất mấy ngày?", "reference_answer": "1 đến 2 ngày.", "relevant": ["van-chuyen#thoi-gian-giao-hang"]}
+{"id": "q12", "question": "Em ở Nghệ An thì bao giờ có đồ?", "reference_answer": "3 đến 5 ngày.", "relevant": ["van-chuyen#thoi-gian-giao-hang"]}
+{"id": "q13", "question": "Đơn bao nhiêu tiền thì được miễn phí giao hàng?", "reference_answer": "Từ 500.000 đồng.", "relevant": ["van-chuyen#phi-giao-hang"]}
+{"id": "q14", "question": "Mua 200 nghìn có phải trả thêm tiền ship không?", "reference_answer": "Có, 25.000 đồng.", "relevant": ["van-chuyen#phi-giao-hang"]}
+{"id": "q15", "question": "Shipper gọi mà tôi bận thì sao?", "reference_answer": "Đơn vị vận chuyển giao lại tối đa 3 lần, sau đó đơn bị hủy.", "relevant": ["van-chuyen#giao-hang-that-bai"]}
+{"id": "q16", "question": "Tai nghe được bảo hành bao lâu?", "reference_answer": "6 tháng.", "relevant": ["bao-hanh#thoi-han-bao-hanh"]}
+{"id": "q17", "question": "Điện thoại rớt xuống hồ bơi có được sửa miễn phí không?", "reference_answer": "Không, sản phẩm vào nước không được bảo hành.", "relevant": ["bao-hanh#truong-hop-tu-choi-bao-hanh"]}
+{"id": "q18", "question": "Gửi bảo hành cần làm những gì?", "reference_answer": "Tạo yêu cầu trong mục Đơn hàng, đính kèm ảnh lỗi, gửi sản phẩm về trung tâm bảo hành.", "relevant": ["bao-hanh#cach-gui-bao-hanh"]}
+{"id": "q19", "question": "Peach Shop nhận những phương thức thanh toán nào?", "reference_answer": "Thẻ ngân hàng, ví điện tử, chuyển khoản và tiền mặt khi nhận hàng.", "relevant": ["thanh-toan#phuong-thuc-thanh-toan"]}
+{"id": "q20", "question": "Laptop 20 triệu có trả tiền lúc nhận được không?", "reference_answer": "Không, đơn trên 5.000.000 đồng phải thanh toán trước.", "relevant": ["thanh-toan#gioi-han-tien-mat-khi-nhan-hang"]}
+{"id": "q21", "question": "Điều kiện trả góp 0% là gì?", "reference_answer": "Đơn từ 3.000.000 đồng, thẻ tín dụng, 6 tháng.", "relevant": ["thanh-toan#tra-gop"]}
+{"id": "q22", "question": "Làm sao để hủy đơn?", "reference_answer": "Tự hủy trong ứng dụng khi đơn chưa chuyển sang Đang giao.", "relevant": ["don-hang#huy-don"]}
+{"id": "q23", "question": "Ghi sai số nhà, sửa lại kiểu gì?", "reference_answer": "Sửa được một lần, trước khi kho đóng gói.", "relevant": ["don-hang#doi-dia-chi-nhan-hang"]}
+{"id": "q24", "question": "Cần hóa đơn công ty thì yêu cầu trong bao lâu?", "reference_answer": "Trong vòng 24 giờ sau khi đặt hàng.", "relevant": ["don-hang#xuat-hoa-don"]}
+{"id": "q25", "question": "Điểm tích lũy có hết hạn không?", "reference_answer": "Có, sau 12 tháng.", "relevant": ["thanh-vien#tich-diem"]}
+{"id": "q26", "question": "Tiêu bao nhiêu thì lên hạng Vàng?", "reference_answer": "Từ 10.000.000 đồng trong một năm.", "relevant": ["thanh-vien#hang-vang"]}
+{"id": "q27", "question": "300 điểm quy ra được mấy đồng?", "reference_answer": "Phiếu giảm giá trị giá 30.000 đồng.", "relevant": ["thanh-vien#doi-diem"]}
+{"id": "q28", "question": "Liên kết đặt lại mật khẩu dùng được trong bao lâu?", "reference_answer": "15 phút.", "relevant": ["tai-khoan#quen-mat-khau"]}
+{"id": "q29", "question": "Xóa tài khoản thì điểm còn lại có giữ được không?", "reference_answer": "Không, điểm bị mất và không khôi phục được.", "relevant": ["tai-khoan#xoa-tai-khoan"]}
+{"id": "q30", "question": "Có người gọi xưng là nhân viên shop xin mã OTP, có nên đưa không?", "reference_answer": "Không. Nhân viên không bao giờ hỏi mật khẩu hoặc mã OTP.", "relevant": ["tai-khoan#bao-ve-thong-tin-ca-nhan"]}
+{"id": "q31", "question": "Shop có cửa hàng ở Đà Nẵng không?", "reference_answer": "Không có thông tin trong tài liệu.", "relevant": []}
+{"id": "q32", "question": "Có tuyển thực tập sinh không?", "reference_answer": "Không có thông tin trong tài liệu.", "relevant": []}
+{"id": "q33", "question": "Peach Shop có giao hàng sang Lào không?", "reference_answer": "Không có thông tin trong tài liệu.", "relevant": []}
