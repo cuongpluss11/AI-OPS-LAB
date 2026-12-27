@@ -4,12 +4,16 @@
 
 ## Tám mốc của project
 
+Xây theo [đặc tả](projects/02-spec.md). Mốc 4A và 4B được chèn thêm cho phần tư vấn chọn DBMS.
+
 | Mốc | Việc | Kết quả | Học trước |
 |---|---|---|---|
 | 1 | [Hỏi được, tìm được, chấm được](https://github.com/cuongpluss11/AI-OPS-LAB/issues/17) | Có bản chạy được từ đầu tới cuối trên máy bạn, dù còn đơn giản. | [Ngày 8](days/day-08/README.md) |
 | 2 | [Đóng gói và đưa lên mạng](https://github.com/cuongpluss11/AI-OPS-LAB/issues/18) | Người khác mở một URL là dùng được, hỏng thì quay lại được. | [Ngày 1](days/day-01/README.md), [Ngày 2](days/day-02/README.md), [Ngày 3](days/day-03/README.md) |
 | 3 | [Tìm tốt hơn, có số chứng minh](https://github.com/cuongpluss11/AI-OPS-LAB/issues/19) | Hỏi tiếng Việt cũng ra đúng tài liệu tiếng Anh. | [Ngày 8](days/day-08/README.md), [Ngày 9](days/day-09/README.md) |
 | 4 | [Chấm câu trả lời](https://github.com/cuongpluss11/AI-OPS-LAB/issues/20) | Biết câu trả lời sai là do tìm kiếm hay do model. | [Ngày 9](days/day-09/README.md), [Ngày 14](days/day-14/README.md) |
+| 4A | [Tư vấn DBMS, hồ sơ và luật](https://github.com/cuongpluss11/AI-OPS-LAB/issues/25) | Kể về dự án thì trợ lý hỏi đúng phần còn thiếu. | [12 điều phải hỏi](projects/02-dbms-advisor.md#12-điều-phải-hỏi) |
+| 4B | [Tư vấn DBMS, đề xuất có nguồn](https://github.com/cuongpluss11/AI-OPS-LAB/issues/26) | Đề xuất có lý do, cái giá phải trả và dự án tương tự. | [Ngày 14](days/day-14/README.md) |
 | 5 | [Nhìn thấy bên trong](https://github.com/cuongpluss11/AI-OPS-LAB/issues/21) | Mở một câu trả lời chậm hoặc sai là thấy ngay bước gây lỗi. | [Ngày 1](days/day-01/README.md), [Ngày 7](days/day-07/README.md), [Ngày 10](days/day-10/README.md) |
 | 6 | [Chịu được sự cố](https://github.com/cuongpluss11/AI-OPS-LAB/issues/22) | Provider sập thì người dùng vẫn nhận được thứ có ích. | [Ngày 6](days/day-06/README.md), [Ngày 11](days/day-11/README.md) |
 | 7 | [Chịu được tấn công](https://github.com/cuongpluss11/AI-OPS-LAB/issues/23) | Tài liệu bị cài lệnh độc thì hệ thống vẫn không làm theo. | [Ngày 12](days/day-12/README.md) |

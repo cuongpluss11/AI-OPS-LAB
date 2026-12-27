@@ -1,6 +1,8 @@
 # Project 2: Trợ lý tài liệu database
 
-Trả lời câu hỏi kỹ thuật dựa trên tài liệu chính thức của PostgreSQL và TiDB, có trích dẫn.
+Tư vấn chọn DBMS cho sinh viên và công ty nhỏ, và trả lời câu hỏi kỹ thuật dựa trên tài liệu chính thức, có trích dẫn.
+
+**Bắt đầu từ đây:** [đặc tả đầy đủ](02-spec.md).
 
 **Vì sao chọn chủ đề này:** bạn đã benchmark TiDB trong repo DBMS, nên bạn tự viết được golden set và biết câu trả lời nào sai. Kiểm tra giấy phép tài liệu trước khi đưa vào repo public.
 
@@ -14,23 +16,13 @@ Trả lời câu hỏi kỹ thuật dựa trên tài liệu chính thức của 
 - [ ] Gateway có model dự phòng, giới hạn request và ngân sách.
 - [ ] Threat model, guardrail, red-team report.
 
-## Tính năng mở rộng: tư vấn chọn DBMS
+## Tính năng tư vấn chọn DBMS
 
-Khách kể về dự án của họ, trợ lý hỏi thêm phần còn thiếu rồi đề xuất một DBMS, kèm lý do, cái giá phải trả và các dự án thật tương tự. Xem [bản mô tả](02-dbms-advisor.md). Triển khai sau mốc 4, khi tìm kiếm và cách chấm câu trả lời đã ổn.
+Xem [đặc tả](02-spec.md) và [ghi chú tư vấn DBMS](02-dbms-advisor.md). Làm ở mốc 4A và 4B.
 
-- [ ] Hỏi lại khi thiếu thông tin, không tự đoán.
-- [ ] Loại hệ không phù hợp bằng luật trong code, trước khi LLM so sánh.
-- [ ] Kho dự án có sẵn để tra cứu, mỗi dự án có nguồn, năm và người viết.
-- [ ] Bộ 30 tình huống chấm, thắng baseline "luôn trả lời PostgreSQL".
+## SLO
 
-## SLO gợi ý
-
-| Chỉ số | Mục tiêu |
-|---|---|
-| Thời gian tới token đầu tiên, p95 | dưới 1,5 giây |
-| Faithfulness | trên 0,85 |
-| Chi phí mỗi câu hỏi | dưới 0,01 USD |
-| Tỷ lệ lỗi | dưới 1% |
+Xem [yêu cầu vận hành](02-spec.md#13-yêu-cầu-vận-hành) trong đặc tả.
 
 ## Nghiệm thu
 

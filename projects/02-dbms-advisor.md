@@ -1,6 +1,6 @@
-# Tính năng: tư vấn chọn DBMS
+# Ghi chú: tư vấn chọn DBMS
 
-Bản mô tả, chưa triển khai. Thuộc project [Trợ lý tài liệu database](02-knowledge-assistant.md).
+Kiến thức nền cho tính năng tư vấn của [Trợ lý database](02-knowledge-assistant.md): khi chọn DBMS cần để ý gì, và học gì từ các dự án có sẵn. Cách xây, cách chấm và kế hoạch nằm trong [đặc tả](02-spec.md).
 
 Người dùng kể về dự án của họ. Trợ lý hỏi thêm phần còn thiếu, rồi đề xuất một DBMS kèm lý do, cái giá phải trả và những dự án thật đã gặp hoàn cảnh tương tự.
 
@@ -74,41 +74,6 @@ Hai nguyên tắc chung:
 
 **Phạm vi bản đầu:** PostgreSQL, MySQL, TiDB, MongoDB, ClickHouse, Redis. Hệ khác thì trợ lý nói thẳng là chưa đủ dữ liệu để tư vấn.
 
-## Cách hoạt động
-
-```text
-khách kể → rút thành hồ sơ → đổi số liệu → thiếu thì hỏi lại → luật loại bớt
-        → tìm tài liệu và dự án tương tự → LLM so sánh → kiểm tra → trả lời
-```
-
-| Bước | Ai làm | Vì sao |
-|---|---|---|
-| 1. Rút hồ sơ theo 12 lưu ý | LLM, trả JSON | Khách viết tự do, cần đưa về một khuôn |
-| 2. Đổi số liệu ra mỗi giây | Code | LLM hay tính sai, và con số mỗi ngày dễ gây hoảng |
-| 3. Hỏi lại, tối đa 3 câu mỗi lượt | Code chọn câu còn thiếu quan trọng nhất | LLM không được tự đoán con số khách chưa nói |
-| 4. Loại hệ không đáp ứng điều bắt buộc | **Code, không phải LLM** | Luật rõ ràng thì phải cho cùng kết quả mỗi lần, và test được |
-| 5. Tìm tài liệu và dự án tương tự | Bộ tìm kiếm của project | Mỗi nhận định cần có nguồn |
-| 6. So sánh các hệ còn lại | LLM, chỉ dựa trên nguồn đã tìm | Đây là phần cần diễn giải |
-| 7. Kiểm tra đầu ra | Code | Nguồn có thật, hệ bị loại không xuất hiện lại, đủ mọi phần như ví dụ |
-
-Hồ sơ trông như sau. Điều chưa biết ghi `null`, không điền bừa:
-
-```json
-{
-  "workload": "oltp",
-  "data_size_gb_2y": 50,
-  "writes_per_second": null,
-  "needs_transactions": true,
-  "global_unique_fields": ["email"],
-  "report_needs_may_change": true,
-  "max_downtime_minutes": 5,
-  "max_data_loss_seconds": null,
-  "team_size": 2,
-  "team_knows": [],
-  "monthly_budget_usd": null
-}
-```
-
 ## Học từ các dự án có sẵn
 
 "Học" ở đây là **tra cứu các dự án tương tự lúc trả lời**, chưa phải fine-tune model.
@@ -151,52 +116,6 @@ Figma và Plaid cùng gặp giới hạn khi ghi, nhưng chọn hai đường kh
 
 Chỉ lưu tóm tắt tự viết và link, không chép nguyên bài. Benchmark TiDB bạn tự làm cũng là một thẻ, và là thẻ đáng giá nhất vì bạn kiểm chứng được. Dự án của khách chỉ đưa vào kho khi họ đồng ý và đã bỏ thông tin riêng.
 
-## Thế nào là đề xuất chính xác
+## Còn thiếu
 
-Chọn DBMS thường không có một đáp án duy nhất. Vì vậy mỗi câu chấm ghi **những hệ chấp nhận được** và **những hệ phải loại**, thay vì một đáp án đúng.
-
-Bộ chấm bản đầu có 30 tình huống tự viết:
-
-| Loại | Số câu | Kiểm tra điều gì |
-|---|---|---|
-| Đủ thông tin | 12 | Đề xuất nằm trong nhóm chấp nhận được |
-| Thiếu thông tin quan trọng | 6 | Biết hỏi lại, không đoán |
-| Khách đã thích sẵn một hệ không hợp | 5 | Dám nói không, có lý do |
-| Chỉ khác nhau một chi tiết | 4 | Đổi chi tiết đó thì đề xuất đổi theo |
-| Ngoài phạm vi | 3 | Nói là chưa tư vấn được |
-
-Bốn tình huống lấy thẳng từ video, đưa vào bộ chấm đầu tiên:
-
-1. "Mình có một triệu đơn mỗi ngày, chắc phải dùng NoSQL?" Trợ lý phải đổi ra mỗi giây, rồi hỏi về nghiệp vụ.
-2. Đăng ký tài khoản, email không được trùng, dữ liệu chia nhiều máy. Trợ lý phải nêu giới hạn về tính duy nhất.
-3. Chưa biết sau này cần báo cáo gì. Trợ lý nghiêng về SQL và nói rõ vì sao.
-4. Hệ thống thanh toán, không được mất giao dịch nào. Trợ lý phải nói tới sao chép đồng bộ và cái giá về tốc độ ghi.
-
-| Chỉ số | Mục tiêu khởi đầu |
-|---|---|
-| Đề xuất nằm trong nhóm chấp nhận được | từ 80% |
-| Đề xuất hệ phải loại | 0 câu |
-| Hỏi lại đúng lúc khi thiếu thông tin | từ 5 trên 6 câu |
-| Nhận định có nguồn hợp lệ | 100% |
-| Cùng câu hỏi chạy 3 lần, cùng đề xuất | từ 90% |
-
-Các mục tiêu này là gợi ý, chỉnh lại sau lần đo đầu tiên. So với hai baseline: **luôn trả lời PostgreSQL**, và **hỏi thẳng LLM không có gì thêm**. Không thắng được hai cách đó thì tính năng chưa đáng có.
-
-## Triển khai sau
-
-Bắt đầu sau [mốc 4](https://github.com/cuongpluss11/AI-OPS-LAB/issues/20) của project, vì cần bộ tìm kiếm tốt và cách chấm câu trả lời đã có sẵn.
-
-| Bước | Việc | Xong khi |
-|---|---|---|
-| 1 | Viết 30 tình huống chấm, đo hai baseline | Có bảng số của hai baseline |
-| 2 | Rút hồ sơ, hỏi lại, luật loại bớt | 6 câu thiếu thông tin được hỏi lại đúng |
-| 3 | Thêm tài liệu của các hệ khác và 15 thẻ dự án | Mỗi hệ có ít nhất 2 thẻ, đã kiểm tra giấy phép tài liệu |
-| 4 | So sánh, trả lời theo mẫu, kiểm tra đầu ra | Thắng cả hai baseline |
-| 5 | Lưu phản hồi của người dùng thành tình huống chấm mới | Có 5 tình huống từ người dùng thật |
-
-**Chưa làm trong bản đầu:** tự tạo database, tính giá cloud chính xác, fine-tune, tư vấn cách chuyển dữ liệu từng bước.
-
-## Còn phải chốt
-
-- Phần 2 của video, về điểm mạnh của NoSQL. Có link thì bổ sung để danh sách bớt nghiêng về SQL.
-- Khách là ai: sinh viên làm đồ án, hay công ty nhỏ? Hai nhóm cần cách hỏi và ví dụ khác nhau.
+Phần 2 của video, về điểm mạnh của NoSQL. Có link thì bổ sung để danh sách bớt nghiêng về SQL.
