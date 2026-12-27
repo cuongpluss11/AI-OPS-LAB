@@ -14,6 +14,15 @@ Trả lời câu hỏi kỹ thuật dựa trên tài liệu chính thức của 
 - [ ] Gateway có model dự phòng, giới hạn request và ngân sách.
 - [ ] Threat model, guardrail, red-team report.
 
+## Tính năng mở rộng: tư vấn chọn DBMS
+
+Khách kể về dự án của họ, trợ lý hỏi thêm phần còn thiếu rồi đề xuất một DBMS, kèm lý do, cái giá phải trả và các dự án thật tương tự. Xem [bản mô tả](02-dbms-advisor.md). Triển khai sau mốc 4, khi tìm kiếm và cách chấm câu trả lời đã ổn.
+
+- [ ] Hỏi lại khi thiếu thông tin, không tự đoán.
+- [ ] Loại hệ không phù hợp bằng luật trong code, trước khi LLM so sánh.
+- [ ] Kho dự án có sẵn để tra cứu, mỗi dự án có nguồn, năm và người viết.
+- [ ] Bộ 30 tình huống chấm, thắng baseline "luôn trả lời PostgreSQL".
+
 ## SLO gợi ý
 
 | Chỉ số | Mục tiêu |
