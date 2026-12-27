@@ -26,6 +26,7 @@ make eval    # chấm retrieval, in ra các câu bị trượt
 |---|---|
 | [days](days) | Bài của từng ngày |
 | [labs/ml-platform](labs/ml-platform) | Model dự báo nhu cầu taxi và API, dùng cho ngày 1 đến 7 |
+| [labs/mini-byteme](labs/mini-byteme) | Khung và test cho dự án nhỏ của ngày 1: REST, FastAPI, design pattern |
 | [labs/llm-assistant](labs/llm-assistant) | Tìm kiếm BM25, golden set 33 câu và eval gate, dùng cho ngày 8 đến 14 |
 | [labs/drills.md](labs/drills.md) | 12 cách phá hệ thống |
 | [projects](projects) | Đề bài và tiêu chí nghiệm thu của ba project cho CV |

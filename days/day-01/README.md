@@ -11,6 +11,7 @@ Phần 1: Nền tảng Ops
 | 1 | [REST API](1-rest.md) | URL, method, mã trạng thái, bài tập `curl`. Quen rồi thì bỏ qua | 1 giờ |
 | 2 | [Lý thuyết cốt lõi](2-theory.md) | Baseline, middleware, log, metric, p95 | 1 giờ |
 | 3 | [Thực hành](3-practice.md) | Cách làm từng bước, có code đầy đủ | 4 đến 5 giờ |
+| 4 | [Dự án nhỏ: Mini ByteMe](4-mini-project.md) | REST viết tay, FastAPI và design pattern. Không bắt buộc để sang Ngày 2 | 8 giờ |
 
 Tra cứu thêm: [FastAPI: Middleware](https://fastapi.tiangolo.com/tutorial/middleware/), [DevOps Peach: Observability foundations](https://devopsforpeach.dev/#observability-foundations), [DevOps Peach: Linux basics](https://devopsforpeach.dev/#linux-linux-basics).
 

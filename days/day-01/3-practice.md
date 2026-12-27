@@ -610,4 +610,4 @@ Làm sớm vì có việc phải chờ người khác duyệt.
 
 ---
 
-[← Lý thuyết](2-theory.md) · [Ngày 1](README.md) · [Roadmap](../../ROADMAP.md) · [Ngày 2 →](../day-02.md)
+[← Lý thuyết](2-theory.md) · [Ngày 1](README.md) · [Roadmap](../../ROADMAP.md) · [Dự án nhỏ →](4-mini-project.md) · [Ngày 2 →](../day-02.md)
