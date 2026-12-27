@@ -4,9 +4,9 @@
 
 Nơi tôi học MLOps và LLMOps bằng cách xây, đo, phá rồi sửa.
 
-- **[Roadmap](ROADMAP.md)**: 15 ngày thực hành, 28/12/2026 đến 11/01/2027, sau đó là ba project cho CV.
-- **[Ngày 1](days/day-01/README.md)**: bắt đầu từ đây.
-- **[Issues](https://github.com/cuongpluss11/AI-OPS-LAB/issues)**: mỗi ngày và mỗi project một issue.
+- **[Roadmap](ROADMAP.md)**: đang làm project trợ lý tài liệu database, chia thành 8 mốc. 15 bài MLOps và LLMOps dùng để tra cứu.
+- **[Mốc 1](https://github.com/cuongpluss11/AI-OPS-LAB/issues/17)**: bắt đầu từ đây.
+- **[Issues](https://github.com/cuongpluss11/AI-OPS-LAB/issues)**: mỗi mốc và mỗi bài một issue.
 
 ## Chạy thử
 
@@ -33,13 +33,13 @@ make eval    # chấm retrieval, in ra các câu bị trượt
 | [research](research/README.md) | Lộ trình đọc hiểu hai bài báo cho đề tài nghiên cứu |
 | [docs](docs) | Templates, rubric, số đo, tài nguyên, câu hỏi phỏng vấn |
 
-## Một ngày học
+## Làm một mốc
 
-1. Mở [issue](https://github.com/cuongpluss11/AI-OPS-LAB/issues) của ngày đó, tạo nhánh `day-XX`.
-2. Đọc lý thuyết, đóng lại, trả lời phần tự kiểm tra.
-3. Làm thực hành theo từng bước, giao cho AI viết code rồi tự kiểm tra và giải thích lại. Xem [cách học với AI](ROADMAP.md#học-với-ai-mà-vẫn-hiểu-bản-chất).
-4. Phá theo [drill](labs/drills.md), sửa, ghi số vào [metrics](docs/metrics.md).
-5. Mở PR có dòng `Closes #<số issue>`. CI xanh, tự đọc lại diff rồi merge. Tick issue.
+1. Mở issue của mốc, tạo nhánh riêng.
+2. Giao cho AI viết từng phần nhỏ, tự kiểm tra và giải thích lại. Xem [cách học với AI](ROADMAP.md#học-với-ai-mà-vẫn-hiểu-bản-chất).
+3. Vướng khái niệm nào thì mở bài tra cứu của khái niệm đó.
+4. Đo, phá, sửa, rồi ghi lại vào issue.
+5. Mở PR, CI xanh thì tự đọc lại diff rồi merge.
 
 ## Tài liệu hay dùng
 

@@ -1,6 +1,6 @@
 # Project cho CV
 
-Bắt đầu sau ngày 15. Trong 15 ngày bạn thực hành trên code mẫu ở `labs/`. Ở đây bạn tự dựng từ thư mục trống, với dữ liệu khác, chỉ dùng tài liệu chính thức và ghi chú của mình.
+Đang làm [Trợ lý tài liệu database](02-knowledge-assistant.md) theo [tám mốc](../ROADMAP.md#tám-mốc-của-project). Khác với code mẫu trong `labs/`, ở đây bạn tự dựng từ thư mục trống, với dữ liệu khác, chỉ dùng tài liệu chính thức và ghi chú của mình.
 
 | Project | Chứng minh được gì | Khung gốc dành |
 |---|---|---|
