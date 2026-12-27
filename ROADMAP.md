@@ -17,7 +17,7 @@ Không đủ giờ thì làm phần lõi trước, rồi quay lại phần mở 
 
 | Ngày | Lịch | Nội dung | Mục tiêu |
 |---|---|---|---|
-| [1](days/day-01.md) | 28/12 | API, log, metric | Repo chạy trên máy bạn, API quan sát được và có số đo tải. |
+| [1](days/day-01/README.md) | 28/12 | API, log, metric | Repo chạy trên máy bạn, API quan sát được và có số đo tải. |
 | [2](days/day-02.md) | 29/12 | Docker và CI | Mỗi commit được kiểm tra và đóng gói giống hệt nhau trên mọi máy. |
 | [3](days/day-03.md) | 30/12 | Deploy, rollback, Terraform | Merge là lên mạng, hỏng là quay lại được. |
 

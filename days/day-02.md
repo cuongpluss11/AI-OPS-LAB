@@ -32,4 +32,4 @@ Phần 1: Nền tảng Ops
 
 ---
 
-[← Ngày 1](day-01.md) · [Roadmap](../ROADMAP.md) · [Ngày 3 →](day-03.md)
+[← Ngày 1](day-01/README.md) · [Roadmap](../ROADMAP.md) · [Ngày 3 →](day-03.md)

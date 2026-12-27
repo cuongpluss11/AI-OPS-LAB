@@ -5,7 +5,7 @@
 Nơi tôi học MLOps và LLMOps bằng cách xây, đo, phá rồi sửa.
 
 - **[Roadmap](ROADMAP.md)**: 15 ngày thực hành, 28/12/2026 đến 11/01/2027, sau đó là ba project cho CV.
-- **[Ngày 1](days/day-01.md)**: bắt đầu từ đây.
+- **[Ngày 1](days/day-01/README.md)**: bắt đầu từ đây.
 - **[Issues](https://github.com/cuongpluss11/AI-OPS-LAB/issues)**: mỗi ngày và mỗi project một issue.
 
 ## Chạy thử
@@ -34,7 +34,7 @@ make eval    # chấm retrieval, in ra các câu bị trượt
 
 ## Một ngày học
 
-1. Đọc `days/day-XX.md`, tạo nhánh `day-XX`.
+1. Đọc bài của ngày đó trong [days](days), tạo nhánh `day-XX`.
 2. Học tối đa 1 giờ, sau đó đóng lại và tự viết từ trí nhớ.
 3. Làm phần lõi, còn giờ thì làm phần mở rộng.
 4. Phá theo [drill](labs/drills.md), sửa, ghi số vào [metrics](docs/metrics.md).

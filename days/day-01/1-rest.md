@@ -1,6 +1,6 @@
 # REST API trước khi học FastAPI
 
-Phần 1: Nền tảng Ops · Đọc trước [lý thuyết cốt lõi Ngày 1](day-01-theory.md)
+Phần 1: Nền tảng Ops · Đọc trước [lý thuyết cốt lõi Ngày 1](2-theory.md)
 
 REST là một cách tổ chức API trên HTTP: **URL chỉ ra thứ cần thao tác, method nói làm gì với nó, mã trạng thái báo kết quả**. FastAPI chỉ là công cụ viết ra API như vậy bằng Python. Đọc và làm bài tập mất khoảng 1 giờ, theo ước lượng.
 
@@ -216,8 +216,8 @@ Client, metric và cảnh báo đều nhìn mã trạng thái. Trả 200 thì t�
 
 </details>
 
-Trả lời được cả bốn câu thì sang [lý thuyết cốt lõi](day-01-theory.md).
+Trả lời được cả bốn câu thì sang [lý thuyết cốt lõi](2-theory.md).
 
 ---
 
-[Roadmap](../ROADMAP.md) · [Lý thuyết cốt lõi →](day-01-theory.md) · [Thực hành Ngày 1](day-01.md)
+[Roadmap](../../ROADMAP.md) · [Lý thuyết cốt lõi →](2-theory.md) · [Thực hành Ngày 1](3-practice.md)
