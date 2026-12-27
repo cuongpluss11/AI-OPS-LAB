@@ -29,17 +29,38 @@ Người dùng kể về dự án của họ. Trợ lý hỏi thêm phần còn 
 
 ## Lưu ý khi chọn DBMS
 
-Đây là những điều trợ lý phải biết trước khi đề xuất. Danh sách này do Claude soạn. **Phần từ video TikTok bạn gửi chưa có ở đây**, vì chưa đọc được nội dung video.
+### Cách nghĩ, theo video "SQL vs NoSQL"
+
+Rút từ phụ đề của [video phần 1, kênh dem.swe](https://www.tiktok.com/@dem.swe/video/7723879190310751509). Cột cuối là phần kiểm tra lại với tài liệu chính thức.
+
+| Ý trong video | Trợ lý phải làm gì | Kiểm tra lại |
+|---|---|---|
+| **Đừng coi NoSQL là một loại, và đừng so "SQL với NoSQL" chung chung.** Hãy chọn theo bài toán | Luôn nêu tên hệ cụ thể, không trả lời "nên dùng NoSQL" | Đúng. MongoDB và Redis giải hai bài toán khác nhau |
+| **Yêu cầu chưa rõ thì SQL thường hợp nhất** | Lấy SQL làm mặc định, phải có lý do mới rời đi | Hợp lý khi bắt đầu |
+| **Hai người đăng ký cùng một email** | Hỏi: có thứ gì phải là duy nhất trên toàn hệ thống không? | MongoDB chia nhiều máy [chỉ giữ được tính duy nhất](https://www.mongodb.com/docs/manual/tutorial/maintain-uniqueness-in-sharded-clusters/) khi index đó là shard key hoặc bắt đầu bằng shard key |
+| **Cộng trừ tồn kho** | Hỏi: có việc nào phải cùng thành công hoặc cùng hủy không? | MongoDB cũng có transaction qua nhiều máy, nhưng tốn hơn |
+| **Sáu tháng sau sếp cần báo cáo mới theo tỉnh và tháng** | Hỏi: câu hỏi về dữ liệu sau này có đổi không? | SQL nối các bảng sẵn có. Dữ liệu đã gộp theo một kiểu truy vấn thì có thể phải tạo và nạp lại |
+| **Một triệu đơn mỗi ngày nghe rất lớn** | Đổi ra mỗi giây trước khi kết luận | 1.000.000 / 86.400 là khoảng 12 đơn mỗi giây, cao điểm gấp 10 là khoảng 120. Nhưng một đơn gồm nhiều câu lệnh, nên vẫn phải thử tải |
+| **Nghiệp vụ phức tạp quan trọng hơn con số lớn** | Hỏi một đơn hàng phải làm những gì | Đúng |
+| **Bảng ngày càng to** | Đề xuất index phù hợp và partition theo thời gian trước khi nghĩ tới đổi hệ | Partition chỉ giúp khi truy vấn có lọc theo cột chia |
+| **Máy chính chết thì sao** | Hỏi: mất vài giao dịch cuối có chấp nhận được không? | PostgreSQL [mặc định sao chép bất đồng bộ](https://www.postgresql.org/docs/current/warm-standby.html): ghi nhanh, nhưng có thể mất phần chưa kịp chép. Chép đồng bộ thì ghi chậm hơn |
+| **Muốn đỡ vận hành thì dùng Aurora** | Đưa vào danh sách khi khách ở trên AWS | Aurora [chép dữ liệu ra sáu nơi](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html), nhưng đổi máy vẫn gián đoạn, thường dưới 60 giây nếu có bản sao |
+
+Video hẹn nói về điểm mạnh của NoSQL ở phần sau. Vì vậy phần 1 nghiêng về SQL, và trợ lý không được chỉ học từ nó.
+
+### 12 điều phải hỏi
+
+Danh sách này do Claude soạn, đã gộp các ý ở trên.
 
 | Lưu ý | Câu hỏi cho khách | Ảnh hưởng tới lựa chọn |
 |---|---|---|
 | **1. Kiểu công việc** | Nhiều giao dịch nhỏ, hay báo cáo quét nhiều dòng? | Giao dịch: PostgreSQL, MySQL, TiDB. Báo cáo lớn: ClickHouse |
 | **2. Hình dạng dữ liệu** | Các bảng liên quan nhau nhiều không, cấu trúc có hay đổi không? | Nhiều quan hệ: SQL. Tài liệu lồng nhau, ít nối bảng: MongoDB, hoặc JSONB của PostgreSQL |
-| **3. Truy vấn chính** | Ba câu truy vấn chạy nhiều nhất là gì? | Quyết định index, và loại những hệ không hợp |
-| **4. Tính đúng đắn** | Sai một giao dịch thì hậu quả là gì? | Tiền và tồn kho cần transaction và ràng buộc chặt |
-| **5. Quy mô** | Bao nhiêu GB, bao nhiêu lượt đọc và ghi mỗi giây, tăng nhanh cỡ nào? | Một máy còn chịu được thì chưa cần hệ phân tán |
+| **3. Truy vấn chính** | Ba câu truy vấn chạy nhiều nhất là gì? Sau này có cần báo cáo kiểu mới không? | Hay đổi câu hỏi: SQL linh hoạt hơn |
+| **4. Tính đúng đắn** | Có gì phải là duy nhất? Có việc nào phải cùng thành công hoặc cùng hủy? | Tiền và tồn kho cần transaction và ràng buộc chặt |
+| **5. Quy mô** | Bao nhiêu GB, bao nhiêu lượt đọc và ghi mỗi giây, tăng nhanh cỡ nào? | Đổi ra số mỗi giây trước. Một máy còn chịu được thì chưa cần hệ phân tán |
 | **6. Độ trễ** | Người dùng chờ được bao lâu? | Rất thấp thì thêm Redis làm cache, không thay database chính |
-| **7. Chịu lỗi** | Được ngừng bao lâu (RTO), được mất bao nhiêu phút dữ liệu (RPO)? | Quyết định cần bản sao, tự chuyển đổi hay nhiều vùng |
+| **7. Chịu lỗi** | Được ngừng bao lâu (RTO), được mất bao nhiêu phút dữ liệu (RPO)? | Không được mất gì: chép đồng bộ, ghi chậm hơn. Mất vài giây được: chép bất đồng bộ |
 | **8. Đội ngũ** | Mấy người vận hành, đã quen hệ nào? | Hệ đang quen thường an toàn hơn hệ tốt hơn trên giấy |
 | **9. Chi phí** | Ngân sách mỗi tháng, kể cả công vận hành? | Loại những hệ cần nhiều máy |
 | **10. Giấy phép** | Có bán lại database như một dịch vụ không? | Giấy phép khác nhau nhiều. Ví dụ [Redis từ bản 8](https://redis.io/legal/licenses/) cho chọn một trong ba giấy phép |
@@ -48,7 +69,7 @@ Người dùng kể về dự án của họ. Trợ lý hỏi thêm phần còn 
 
 Hai nguyên tắc chung:
 
-- **Bắt đầu từ thứ đơn giản.** Phải có lý do cụ thể mới rời PostgreSQL hoặc MySQL.
+- **Bắt đầu từ thứ đơn giản.** Trước khi đổi hệ, thử theo thứ tự: sửa index, chia partition, nâng máy, thêm bản sao để đọc.
 - **Có thể cần hai hệ.** Ví dụ PostgreSQL giữ đơn hàng, Redis làm cache. Nhưng mỗi hệ thêm vào là một thứ nữa phải trực.
 
 **Phạm vi bản đầu:** PostgreSQL, MySQL, TiDB, MongoDB, ClickHouse, Redis. Hệ khác thì trợ lý nói thẳng là chưa đủ dữ liệu để tư vấn.
@@ -56,18 +77,19 @@ Hai nguyên tắc chung:
 ## Cách hoạt động
 
 ```text
-khách kể → rút thành hồ sơ → thiếu thì hỏi lại → luật loại bớt
+khách kể → rút thành hồ sơ → đổi số liệu → thiếu thì hỏi lại → luật loại bớt
         → tìm tài liệu và dự án tương tự → LLM so sánh → kiểm tra → trả lời
 ```
 
 | Bước | Ai làm | Vì sao |
 |---|---|---|
 | 1. Rút hồ sơ theo 12 lưu ý | LLM, trả JSON | Khách viết tự do, cần đưa về một khuôn |
-| 2. Hỏi lại, tối đa 3 câu mỗi lượt | Code chọn câu còn thiếu quan trọng nhất | LLM không được tự đoán con số khách chưa nói |
-| 3. Loại hệ không đáp ứng điều bắt buộc | **Code, không phải LLM** | Luật rõ ràng thì phải cho cùng kết quả mỗi lần, và test được |
-| 4. Tìm tài liệu và dự án tương tự | Bộ tìm kiếm của project | Mỗi nhận định cần có nguồn |
-| 5. So sánh các hệ còn lại | LLM, chỉ dựa trên nguồn đã tìm | Đây là phần cần diễn giải |
-| 6. Kiểm tra đầu ra | Code | Nguồn có thật, hệ bị loại không xuất hiện lại, đủ mọi phần như ví dụ |
+| 2. Đổi số liệu ra mỗi giây | Code | LLM hay tính sai, và con số mỗi ngày dễ gây hoảng |
+| 3. Hỏi lại, tối đa 3 câu mỗi lượt | Code chọn câu còn thiếu quan trọng nhất | LLM không được tự đoán con số khách chưa nói |
+| 4. Loại hệ không đáp ứng điều bắt buộc | **Code, không phải LLM** | Luật rõ ràng thì phải cho cùng kết quả mỗi lần, và test được |
+| 5. Tìm tài liệu và dự án tương tự | Bộ tìm kiếm của project | Mỗi nhận định cần có nguồn |
+| 6. So sánh các hệ còn lại | LLM, chỉ dựa trên nguồn đã tìm | Đây là phần cần diễn giải |
+| 7. Kiểm tra đầu ra | Code | Nguồn có thật, hệ bị loại không xuất hiện lại, đủ mọi phần như ví dụ |
 
 Hồ sơ trông như sau. Điều chưa biết ghi `null`, không điền bừa:
 
@@ -77,7 +99,10 @@ Hồ sơ trông như sau. Điều chưa biết ghi `null`, không điền bừa:
   "data_size_gb_2y": 50,
   "writes_per_second": null,
   "needs_transactions": true,
+  "global_unique_fields": ["email"],
+  "report_needs_may_change": true,
   "max_downtime_minutes": 5,
+  "max_data_loss_seconds": null,
   "team_size": 2,
   "team_knows": [],
   "monthly_budget_usd": null
@@ -140,6 +165,13 @@ Bộ chấm bản đầu có 30 tình huống tự viết:
 | Chỉ khác nhau một chi tiết | 4 | Đổi chi tiết đó thì đề xuất đổi theo |
 | Ngoài phạm vi | 3 | Nói là chưa tư vấn được |
 
+Bốn tình huống lấy thẳng từ video, đưa vào bộ chấm đầu tiên:
+
+1. "Mình có một triệu đơn mỗi ngày, chắc phải dùng NoSQL?" Trợ lý phải đổi ra mỗi giây, rồi hỏi về nghiệp vụ.
+2. Đăng ký tài khoản, email không được trùng, dữ liệu chia nhiều máy. Trợ lý phải nêu giới hạn về tính duy nhất.
+3. Chưa biết sau này cần báo cáo gì. Trợ lý nghiêng về SQL và nói rõ vì sao.
+4. Hệ thống thanh toán, không được mất giao dịch nào. Trợ lý phải nói tới sao chép đồng bộ và cái giá về tốc độ ghi.
+
 | Chỉ số | Mục tiêu khởi đầu |
 |---|---|
 | Đề xuất nằm trong nhóm chấp nhận được | từ 80% |
@@ -166,5 +198,5 @@ Bắt đầu sau [mốc 4](https://github.com/cuongpluss11/AI-OPS-LAB/issues/20)
 
 ## Còn phải chốt
 
-- Nội dung video TikTok có lưu ý nào chưa nằm trong 12 mục trên?
+- Phần 2 của video, về điểm mạnh của NoSQL. Có link thì bổ sung để danh sách bớt nghiêng về SQL.
 - Khách là ai: sinh viên làm đồ án, hay công ty nhỏ? Hai nhóm cần cách hỏi và ví dụ khác nhau.
