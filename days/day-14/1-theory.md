@@ -1,6 +1,6 @@
 # Lý thuyết Ngày 14: Release LLM, fine-tune, vLLM
 
-Phần 3: LLMOps · Đọc xong thì làm [thực hành](2-practice.md) · Khoảng 1 giờ, theo ước lượng
+Phần 3: LLMOps · Đọc xong thì làm [trắc nghiệm trên web](README.md#trắc-nghiệm-và-thực-hành-trên-web) · Khoảng 1 giờ, theo ước lượng
 
 Hôm nay xoay quanh một câu hỏi: **đổi một câu trong prompt có thể làm hỏng 10% câu trả lời mà không test nào đỏ. Làm sao đổi mà vẫn yên tâm?** Câu trả lời ghép từ những thứ bạn đã có: golden set, gate, canary và rollback.
 
@@ -101,4 +101,4 @@ Tự chạy có rẻ hơn không? GPU tính tiền theo giờ, kể cả lúc r�
 
 ---
 
-[Ngày 14](README.md) · [Tiếp: thực hành →](2-practice.md)
+[Ngày 14](README.md) · [Tiếp: trắc nghiệm trên web →](README.md#trắc-nghiệm-và-thực-hành-trên-web)

@@ -1,6 +1,6 @@
 # Lý thuyết Ngày 8: RAG baseline, đo trước
 
-Phần 3: LLMOps · Đọc xong thì làm [thực hành](2-practice.md) · Khoảng 1 giờ, theo ước lượng
+Phần 3: LLMOps · Đọc xong thì làm [trắc nghiệm trên web](README.md#trắc-nghiệm-và-thực-hành-trên-web) · Khoảng 1 giờ, theo ước lượng
 
 Hôm nay xoay quanh một câu hỏi: **làm sao để LLM trả lời theo tài liệu của bạn thay vì theo trí nhớ của nó, và làm sao biết nó trả lời tốt?** Vế đầu là RAG. Vế sau là golden set, và nó phải có **trước**.
 
@@ -105,4 +105,4 @@ Tức 2,5 USD cho 1.000 câu. Phần lớn token vào là tài liệu, nên k = 
 
 ---
 
-[Ngày 8](README.md) · [Tiếp: thực hành →](2-practice.md)
+[Ngày 8](README.md) · [Tiếp: trắc nghiệm trên web →](README.md#trắc-nghiệm-và-thực-hành-trên-web)

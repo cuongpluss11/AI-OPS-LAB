@@ -1,6 +1,6 @@
 # Lý thuyết Ngày 11: Gateway, độ tin cậy, chi phí
 
-Phần 3: LLMOps · Đọc xong thì làm [thực hành](2-practice.md) · Khoảng 1 giờ, theo ước lượng
+Phần 3: LLMOps · Đọc xong thì làm [trắc nghiệm trên web](README.md#trắc-nghiệm-và-thực-hành-trên-web) · Khoảng 1 giờ, theo ước lượng
 
 Hôm nay xoay quanh một câu hỏi: **nhà cung cấp LLM sập lúc 9 giờ tối, người dùng của bạn thấy gì?** Bạn không sửa được máy chủ của họ. Bạn chỉ quyết định được hệ thống của mình phản ứng ra sao.
 
@@ -109,4 +109,4 @@ Nó giữ mọi API key nên là mục tiêu lớn. Tháng 3/2026, hai phiên b�
 
 ---
 
-[Ngày 11](README.md) · [Tiếp: thực hành →](2-practice.md)
+[Ngày 11](README.md) · [Tiếp: trắc nghiệm trên web →](README.md#trắc-nghiệm-và-thực-hành-trên-web)

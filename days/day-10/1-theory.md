@@ -1,6 +1,6 @@
 # Lý thuyết Ngày 10: Tracing
 
-Phần 3: LLMOps · Đọc xong thì làm [thực hành](2-practice.md) · Khoảng 1 giờ, theo ước lượng
+Phần 3: LLMOps · Đọc xong thì làm [trắc nghiệm trên web](README.md#trắc-nghiệm-và-thực-hành-trên-web) · Khoảng 1 giờ, theo ước lượng
 
 Hôm nay xoay quanh một câu hỏi: **một câu trả lời sai hoặc chậm đã đi qua năm bước, bước nào có lỗi?** Log cho từng mẩu, metric cho con số tổng. Trace cho bạn **cả câu chuyện của một request**.
 
@@ -85,4 +85,4 @@ Giữ mọi trace thì tốn. Thường người ta giữ **tất cả trace b�
 
 ---
 
-[Ngày 10](README.md) · [Tiếp: thực hành →](2-practice.md)
+[Ngày 10](README.md) · [Tiếp: trắc nghiệm trên web →](README.md#trắc-nghiệm-và-thực-hành-trên-web)

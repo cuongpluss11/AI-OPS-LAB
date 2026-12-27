@@ -1,6 +1,6 @@
 # Lý thuyết Ngày 2: Docker và CI
 
-Phần 1: Nền tảng Ops · Đọc xong thì làm [thực hành](2-practice.md) · Khoảng 1 giờ, theo ước lượng
+Phần 1: Nền tảng Ops · Đọc xong thì làm [trắc nghiệm trên web](README.md#trắc-nghiệm-và-thực-hành-trên-web) · Khoảng 1 giờ, theo ước lượng
 
 Hôm nay xoay quanh một câu hỏi: **làm sao để thứ chạy được trên máy bạn cũng chạy y hệt trên máy khác, và làm sao chặn code hỏng trước khi nó tới đó?** Docker trả lời vế đầu, CI trả lời vế sau.
 
@@ -116,4 +116,4 @@ CI giữ quyền đẩy image và deploy. Mỗi action bạn dùng là code củ
 
 ---
 
-[Ngày 2](README.md) · [Tiếp: thực hành →](2-practice.md)
+[Ngày 2](README.md) · [Tiếp: trắc nghiệm trên web →](README.md#trắc-nghiệm-và-thực-hành-trên-web)

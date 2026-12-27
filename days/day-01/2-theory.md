@@ -1,6 +1,6 @@
 # Lý thuyết cốt lõi Ngày 1
 
-Phần 1: Nền tảng Ops · Chưa quen REST thì đọc [REST API](1-rest.md) trước · Đọc xong thì làm [Ngày 1](3-practice.md)
+Phần 1: Nền tảng Ops · Chưa quen REST thì đọc [REST API](1-rest.md) trước · Đọc xong thì làm [trắc nghiệm trên web](README.md#trắc-nghiệm-và-thực-hành-trên-web)
 
 Cả ngày xoay quanh một câu hỏi: **khi API chạy trên máy khác, làm sao biết nó còn tốt?** Log cho biết chuyện gì xảy ra với một request. Metric cho biết cả hệ thống đang ra sao. Đọc hết mất khoảng 1 giờ, theo ước lượng.
 
@@ -161,8 +161,8 @@ Lỗi lộ ra lúc deploy, khi bản cũ còn phục vụ được. Chạy tiế
 
 </details>
 
-Trả lời được 5 trên 6 câu thì sang [phần thực hành](3-practice.md).
+Trả lời được 5 trên 6 câu thì sang [trắc nghiệm trên web](README.md#trắc-nghiệm-và-thực-hành-trên-web).
 
 ---
 
-[Roadmap](../../ROADMAP.md) · [Thực hành Ngày 1 →](3-practice.md)
+[Roadmap](../../ROADMAP.md) · [Trắc nghiệm trên web →](README.md#trắc-nghiệm-và-thực-hành-trên-web)

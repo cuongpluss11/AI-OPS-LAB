@@ -1,6 +1,6 @@
 # Lý thuyết Ngày 9: Cải thiện retrieval, chấm câu trả lời
 
-Phần 3: LLMOps · Đọc xong thì làm [thực hành](2-practice.md) · Khoảng 1 giờ, theo ước lượng
+Phần 3: LLMOps · Đọc xong thì làm [trắc nghiệm trên web](README.md#trắc-nghiệm-và-thực-hành-trên-web) · Khoảng 1 giờ, theo ước lượng
 
 Hôm nay xoay quanh một câu hỏi: **bạn sửa một thứ và thấy "có vẻ hay hơn", nhưng nó hay hơn thật không?** Không đo thì mỗi lần sửa chỉ là đổi từ sai kiểu này sang sai kiểu khác.
 
@@ -109,4 +109,4 @@ Vì vậy phải xem riêng: **trong những câu bạn cho là xấu, judge b�
 
 ---
 
-[Ngày 9](README.md) · [Tiếp: thực hành →](2-practice.md)
+[Ngày 9](README.md) · [Tiếp: trắc nghiệm trên web →](README.md#trắc-nghiệm-và-thực-hành-trên-web)

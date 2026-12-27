@@ -1,6 +1,6 @@
 # Lý thuyết Ngày 4: Thí nghiệm, registry, dữ liệu
 
-Phần 2: MLOps · Đọc xong thì làm [thực hành](2-practice.md) · Khoảng 1 giờ, theo ước lượng
+Phần 2: MLOps · Đọc xong thì làm [trắc nghiệm trên web](README.md#trắc-nghiệm-và-thực-hành-trên-web) · Khoảng 1 giờ, theo ước lượng
 
 Hôm nay xoay quanh một câu hỏi: **ai đó hỏi "con số 3,52 này ở đâu ra?", bạn có dựng lại được không?** Không dựng lại được thì con số đó chỉ là lời kể.
 
@@ -114,4 +114,4 @@ Git không hợp với file lớn. DVC để dữ liệu ở kho riêng, chỉ c
 
 ---
 
-[Ngày 4](README.md) · [Tiếp: thực hành →](2-practice.md)
+[Ngày 4](README.md) · [Tiếp: trắc nghiệm trên web →](README.md#trắc-nghiệm-và-thực-hành-trên-web)

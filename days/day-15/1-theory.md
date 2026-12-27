@@ -1,6 +1,6 @@
 # Lý thuyết Ngày 15: Game day và tổng ôn
 
-Phần 3: LLMOps · Đọc xong thì làm [thực hành](2-practice.md) · Khoảng 1 giờ, theo ước lượng
+Phần 3: LLMOps · Đọc xong thì làm [trắc nghiệm trên web](README.md#trắc-nghiệm-và-thực-hành-trên-web) · Khoảng 1 giờ, theo ước lượng
 
 Hôm nay xoay quanh một câu hỏi: **lúc có sự cố thật, bạn có xử lý được không, hay chỉ đọc hiểu được cách xử lý?** Hai thứ đó khác nhau, và chỉ có diễn tập mới cho biết.
 
@@ -104,4 +104,4 @@ Nếu chỉ nhớ một thứ sau 15 ngày, hãy nhớ bảng này. Gặp loại
 
 ---
 
-[Ngày 15](README.md) · [Tiếp: thực hành →](2-practice.md)
+[Ngày 15](README.md) · [Tiếp: trắc nghiệm trên web →](README.md#trắc-nghiệm-và-thực-hành-trên-web)

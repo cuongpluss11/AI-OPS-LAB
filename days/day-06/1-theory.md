@@ -1,6 +1,6 @@
 # Lý thuyết Ngày 6: SLO, canary, shadow
 
-Phần 2: MLOps · Đọc xong thì làm [thực hành](2-practice.md) · Khoảng 1 giờ, theo ước lượng
+Phần 2: MLOps · Đọc xong thì làm [trắc nghiệm trên web](README.md#trắc-nghiệm-và-thực-hành-trên-web) · Khoảng 1 giờ, theo ước lượng
 
 Hôm nay xoay quanh một câu hỏi: **làm sao thử model mới trên người dùng thật mà không đem tất cả họ ra đánh cược?** Trước hết phải định nghĩa thế nào là "ổn" bằng con số. Có con số thì mới biết khi nào phải dừng.
 
@@ -97,4 +97,4 @@ Canary bắt được lỗi, chậm, sập. Nó **không** biết model đoán s
 
 ---
 
-[Ngày 6](README.md) · [Tiếp: thực hành →](2-practice.md)
+[Ngày 6](README.md) · [Tiếp: trắc nghiệm trên web →](README.md#trắc-nghiệm-và-thực-hành-trên-web)

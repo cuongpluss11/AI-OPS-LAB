@@ -1,6 +1,6 @@
 # Lý thuyết Ngày 5: Pipeline và gate cho model
 
-Phần 2: MLOps · Đọc xong thì làm [thực hành](2-practice.md) · Khoảng 1 giờ, theo ước lượng
+Phần 2: MLOps · Đọc xong thì làm [trắc nghiệm trên web](README.md#trắc-nghiệm-và-thực-hành-trên-web) · Khoảng 1 giờ, theo ước lượng
 
 Hôm nay xoay quanh một câu hỏi: **nếu tháng nào cũng phải train lại, bạn có dám để máy tự làm lúc nửa đêm không?** Muốn dám thì cần hai thứ: pipeline chịu được lỗi, và một cái cổng chặn model kém.
 
@@ -103,4 +103,4 @@ Lab đang có mầm bệnh này: `add_features` trong `data.py` tính `hour` và
 
 ---
 
-[Ngày 5](README.md) · [Tiếp: thực hành →](2-practice.md)
+[Ngày 5](README.md) · [Tiếp: trắc nghiệm trên web →](README.md#trắc-nghiệm-và-thực-hành-trên-web)

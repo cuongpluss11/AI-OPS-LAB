@@ -1,6 +1,6 @@
 # Lý thuyết Ngày 13: Agent, MCP, quyền dùng tool
 
-Phần 3: LLMOps · Đọc xong thì làm [thực hành](2-practice.md) · Khoảng 1 giờ, theo ước lượng
+Phần 3: LLMOps · Đọc xong thì làm [trắc nghiệm trên web](README.md#trắc-nghiệm-và-thực-hành-trên-web) · Khoảng 1 giờ, theo ước lượng
 
 Hôm nay xoay quanh một câu hỏi: **khi LLM không chỉ nói mà còn làm, ai chịu trách nhiệm cho việc nó làm?** Câu trả lời: code của bạn. Model chỉ **đề nghị**, code mới là bên **quyết định và thực hiện**.
 
@@ -117,4 +117,4 @@ MCP lo việc **kết nối**. Nó không làm tool của bạn an toàn hơn. V
 
 ---
 
-[Ngày 13](README.md) · [Tiếp: thực hành →](2-practice.md)
+[Ngày 13](README.md) · [Tiếp: trắc nghiệm trên web →](README.md#trắc-nghiệm-và-thực-hành-trên-web)

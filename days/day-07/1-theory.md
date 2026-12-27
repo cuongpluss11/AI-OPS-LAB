@@ -1,6 +1,6 @@
 # Lý thuyết Ngày 7: Giám sát, drift, train lại
 
-Phần 2: MLOps · Đọc xong thì làm [thực hành](2-practice.md) · Khoảng 1 giờ, theo ước lượng
+Phần 2: MLOps · Đọc xong thì làm [trắc nghiệm trên web](README.md#trắc-nghiệm-và-thực-hành-trên-web) · Khoảng 1 giờ, theo ước lượng
 
 Hôm nay xoay quanh một câu hỏi: **model tệ đi trong im lặng, làm sao biết trước khi người dùng than?** API vẫn trả 200, vẫn nhanh, nên những gì gắn ở Ngày 1 không thấy được chuyện này.
 
@@ -119,4 +119,4 @@ Mình thử train lại bằng ba tuần đầu tháng 4 rồi chấm trên tu�
 
 ---
 
-[Ngày 7](README.md) · [Tiếp: thực hành →](2-practice.md)
+[Ngày 7](README.md) · [Tiếp: trắc nghiệm trên web →](README.md#trắc-nghiệm-và-thực-hành-trên-web)

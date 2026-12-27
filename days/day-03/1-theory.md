@@ -1,6 +1,6 @@
 # Lý thuyết Ngày 3: Deploy, rollback, Terraform
 
-Phần 1: Nền tảng Ops · Đọc xong thì làm [thực hành](2-practice.md) · Khoảng 1 giờ, theo ước lượng
+Phần 1: Nền tảng Ops · Đọc xong thì làm [trắc nghiệm trên web](README.md#trắc-nghiệm-và-thực-hành-trên-web) · Khoảng 1 giờ, theo ước lượng
 
 Hôm nay xoay quanh một câu hỏi: **khi bản mới hỏng, mất bao lâu để người dùng lại bình thường?** Không ai tránh được mọi lỗi. Người làm Ops giỏi là người làm cho lỗi ngắn và rẻ.
 
@@ -106,4 +106,4 @@ Việc đầu tiên là **giảm thiệt hại**, chưa phải tìm nguyên nhâ
 
 ---
 
-[Ngày 3](README.md) · [Tiếp: thực hành →](2-practice.md)
+[Ngày 3](README.md) · [Tiếp: trắc nghiệm trên web →](README.md#trắc-nghiệm-và-thực-hành-trên-web)

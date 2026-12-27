@@ -1,6 +1,6 @@
 # Lý thuyết Ngày 12: Bảo mật và red team
 
-Phần 3: LLMOps · Đọc xong thì làm [thực hành](2-practice.md) · Khoảng 1 giờ, theo ước lượng
+Phần 3: LLMOps · Đọc xong thì làm [trắc nghiệm trên web](README.md#trắc-nghiệm-và-thực-hành-trên-web) · Khoảng 1 giờ, theo ước lượng
 
 Hôm nay xoay quanh một câu hỏi: **LLM không phân biệt được lệnh với dữ liệu, vậy làm sao dùng nó mà vẫn an toàn?** Câu trả lời ngắn: giả định là nó sẽ bị lừa, rồi thiết kế để bị lừa cũng không gây hại lớn.
 
@@ -88,4 +88,4 @@ Chỉ đo số đầu thì cách dễ nhất là chặn tất cả. Một khách
 
 ---
 
-[Ngày 12](README.md) · [Tiếp: thực hành →](2-practice.md)
+[Ngày 12](README.md) · [Tiếp: trắc nghiệm trên web →](README.md#trắc-nghiệm-và-thực-hành-trên-web)
