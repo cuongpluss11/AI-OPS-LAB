@@ -8,6 +8,7 @@ Phần 1: Nền tảng Ops
 
 | | File | Nội dung | Thời gian ước lượng |
 |---|---|---|---|
+| 0 | [Ops là gì?](0-ops.md) | DevOps, MLOps, LLMOps và các từ cơ bản. Đọc đầu tiên | 45 phút |
 | 1 | [REST API](1-rest.md) | URL, method, mã trạng thái, bài tập `curl`. Quen rồi thì bỏ qua | 1 giờ |
 | 2 | [Lý thuyết cốt lõi](2-theory.md) | Baseline, middleware, log, metric, p95 | 1 giờ |
 | 3 | [Thực hành](3-practice.md) | Cách làm từng bước, có code đầy đủ | 4 đến 5 giờ |

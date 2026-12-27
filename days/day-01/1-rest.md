@@ -1,6 +1,6 @@
 # REST API trước khi học FastAPI
 
-Phần 1: Nền tảng Ops · Đọc trước [lý thuyết cốt lõi Ngày 1](2-theory.md)
+Phần 1: Nền tảng Ops · Sau [Ops là gì?](0-ops.md), trước [lý thuyết cốt lõi Ngày 1](2-theory.md)
 
 REST là một cách tổ chức API trên HTTP: **URL chỉ ra thứ cần thao tác, method nói làm gì với nó, mã trạng thái báo kết quả**. FastAPI chỉ là công cụ viết ra API như vậy bằng Python. Đọc và làm bài tập mất khoảng 1 giờ, theo ước lượng.
 
