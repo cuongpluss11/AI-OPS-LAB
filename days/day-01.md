@@ -6,7 +6,7 @@ Phần 1: Nền tảng Ops
 
 ## Học (tối đa 1 giờ)
 
-Đọc nguồn đầu tiên, các nguồn còn lại để tra cứu.
+Đọc [lý thuyết cốt lõi](day-01-theory.md) trước, các nguồn còn lại để tra cứu.
 
 - [FastAPI: Middleware](https://fastapi.tiangolo.com/tutorial/middleware/)
 - [DevOps Peach: Observability foundations](https://devopsforpeach.dev/#observability-foundations)
