@@ -1,6 +1,6 @@
 # Lý thuyết cốt lõi Ngày 1
 
-Phần 1: Nền tảng Ops · Đọc trước khi làm [Ngày 1](day-01.md)
+Phần 1: Nền tảng Ops · Chưa quen REST thì đọc [REST API](day-01-rest.md) trước · Đọc xong thì làm [Ngày 1](day-01.md)
 
 Cả ngày xoay quanh một câu hỏi: **khi API chạy trên máy khác, làm sao biết nó còn tốt?** Log cho biết chuyện gì xảy ra với một request. Metric cho biết cả hệ thống đang ra sao. Đọc hết mất khoảng 1 giờ, theo ước lượng.
 

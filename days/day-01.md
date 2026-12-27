@@ -6,7 +6,7 @@ Phần 1: Nền tảng Ops
 
 ## Học (tối đa 1 giờ)
 
-Đọc [lý thuyết cốt lõi](day-01-theory.md) trước, các nguồn còn lại để tra cứu.
+Chưa quen REST API thì đọc [REST API](day-01-rest.md) trước. Sau đó đọc [lý thuyết cốt lõi](day-01-theory.md), các nguồn còn lại để tra cứu.
 
 - [FastAPI: Middleware](https://fastapi.tiangolo.com/tutorial/middleware/)
 - [DevOps Peach: Observability foundations](https://devopsforpeach.dev/#observability-foundations)
