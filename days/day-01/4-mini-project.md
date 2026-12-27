@@ -1202,4 +1202,4 @@ Pattern có giá: thêm file, thêm lớp trung gian, khó lần theo code hơn.
 
 ---
 
-[← Thực hành](3-practice.md) · [Ngày 1](README.md) · [Roadmap](../../ROADMAP.md) · [Ngày 2 →](../day-02.md)
+[← Thực hành](3-practice.md) · [Ngày 1](README.md) · [Roadmap](../../ROADMAP.md) · [Ngày 2 →](../day-02/README.md)

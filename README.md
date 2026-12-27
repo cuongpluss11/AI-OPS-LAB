@@ -24,7 +24,7 @@ make eval    # chấm retrieval, in ra các câu bị trượt
 
 | Thư mục | Nội dung |
 |---|---|
-| [days](days) | Bài của từng ngày |
+| [days](days) | Mỗi ngày một folder: lý thuyết và thực hành |
 | [labs/ml-platform](labs/ml-platform) | Model dự báo nhu cầu taxi và API, dùng cho ngày 1 đến 7 |
 | [labs/mini-byteme](labs/mini-byteme) | Khung và test cho dự án nhỏ của ngày 1: REST, FastAPI, design pattern |
 | [labs/llm-assistant](labs/llm-assistant) | Tìm kiếm BM25, golden set 33 câu và eval gate, dùng cho ngày 8 đến 14 |
@@ -35,11 +35,11 @@ make eval    # chấm retrieval, in ra các câu bị trượt
 
 ## Một ngày học
 
-1. Đọc bài của ngày đó trong [days](days), tạo nhánh `day-XX`.
-2. Học tối đa 1 giờ, sau đó đóng lại và tự viết từ trí nhớ.
-3. Làm phần lõi, còn giờ thì làm phần mở rộng.
+1. Mở [issue](https://github.com/cuongpluss11/AI-OPS-LAB/issues) của ngày đó, tạo nhánh `day-XX`.
+2. Đọc lý thuyết, đóng lại, trả lời phần tự kiểm tra.
+3. Làm thực hành theo từng bước, giao cho AI viết code rồi tự kiểm tra và giải thích lại. Xem [cách học với AI](ROADMAP.md#học-với-ai-mà-vẫn-hiểu-bản-chất).
 4. Phá theo [drill](labs/drills.md), sửa, ghi số vào [metrics](docs/metrics.md).
-5. Mở PR có dòng `Closes #<số issue>`. CI xanh, tự đọc lại diff rồi merge.
+5. Mở PR có dòng `Closes #<số issue>`. CI xanh, tự đọc lại diff rồi merge. Tick issue.
 
 ## Tài liệu hay dùng
 

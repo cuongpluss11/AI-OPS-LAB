@@ -1,0 +1,106 @@
+# Lý thuyết Ngày 5: Pipeline và gate cho model
+
+Phần 2: MLOps · Đọc xong thì làm [thực hành](2-practice.md) · Khoảng 1 giờ, theo ước lượng
+
+Hôm nay xoay quanh một câu hỏi: **nếu tháng nào cũng phải train lại, bạn có dám để máy tự làm lúc nửa đêm không?** Muốn dám thì cần hai thứ: pipeline chịu được lỗi, và một cái cổng chặn model kém.
+
+## 1. Pipeline và orchestrator
+
+**Pipeline** là chuỗi bước, bước sau dùng kết quả của bước trước:
+
+```text
+tải → kiểm tra → tạo feature → train → đánh giá → gate → đăng ký
+```
+
+Sơ đồ như vậy gọi là **DAG**: đồ thị có hướng, không có vòng lặp. Không có vòng thì mới biết bước nào chạy trước.
+
+Một file bash cũng chạy được chuỗi này. **Orchestrator** như Prefect thêm vào những thứ mà bash không có:
+
+| Nhu cầu | Bash và cron | Orchestrator |
+| --- | --- | --- |
+| Bước 1 lỗi mạng | Hỏng cả chuỗi | Thử lại riêng bước đó |
+| Biết đêm qua chạy ra sao | Mò trong log | Có lịch sử từng bước |
+| Biết đã hỏng | Khi có người than | Báo ngay |
+
+Trong Prefect, **flow** là cả pipeline, **task** là một bước.
+
+## 2. Retry: thử lại cho đúng
+
+Chỉ thử lại với lỗi **tạm thời**, tức lỗi có thể tự hết: mất mạng, server bận.
+
+| Lỗi | Thử lại? |
+| --- | --- |
+| Hết giờ chờ, 503, mất kết nối | Có |
+| 404, sai tên file | Không. Thử 100 lần vẫn sai |
+| Dữ liệu thiếu cột | Không. Phải có người xem |
+| Gate từ chối model | Không. Đó là kết quả đúng, không phải lỗi |
+
+Giữa hai lần thử phải **chờ lâu dần** (exponential backoff): 1, 2, 4 giây. Thêm một ít **ngẫu nhiên** (jitter) để nhiều máy không cùng thử lại đúng một lúc và đánh sập server vừa hồi phục. Bạn đã làm đúng kỹ thuật này trong BTL ByteMe, lớp `TransientRetryExecutor`.
+
+## 3. Idempotent: chạy lại không sao
+
+**Idempotent** nghĩa là chạy một lần hay năm lần thì kết quả cuối vẫn như nhau. Nút gọi thang máy là idempotent: bấm thêm không gọi thêm thang. Nút "chuyển 100 nghìn" thì không.
+
+Có retry thì **bắt buộc** phải có tính chất này, vì một bước có thể đã làm xong rồi mới mất kết nối, và sẽ bị chạy lại.
+
+| Bước | Cách làm hỏng | Cách làm đúng |
+| --- | --- | --- |
+| Tải file | Ghi thẳng vào tên cuối. Đứt giữa chừng để lại file cụt, lần sau tưởng đã có | Ghi vào file `.part`, xong mới đổi tên |
+| Ghi dự đoán | `INSERT` thêm dòng, chạy lại là trùng | Ghi đè theo khóa ngày và khu vực |
+| Đăng ký model | Mỗi lần chạy lại thêm một version giống hệt | Kiểm tra run đã đăng ký chưa |
+
+Mở `download_month` trong `data.py`: nó dùng đúng cách `.part` ở dòng đầu bảng.
+
+## 4. Gate: model mới phải chứng minh mình tốt hơn
+
+Model đang chạy là **champion**, model mới train là **challenger**. Gate chỉ đổi champion khi challenger thắng.
+
+Bốn điều kiện để cuộc thi công bằng:
+
+1. **Cùng tập test.** Champion phải được chấm **lại** trên tập test hiện tại. Lấy điểm cũ của nó ra so là sai, vì điểm đó tính trên tháng khác.
+2. **Tập test mà cả hai chưa từng học.** Nếu champion từng train trên những ngày này thì nó được lợi thế không công bằng.
+3. **Phải thắng cả baseline.** Tốt hơn một champion đã hỏng thì vẫn có thể là hỏng.
+4. **Thắng đủ nhiều.** Hơn 0,01 có thể chỉ là nhiễu. Đặt mức tối thiểu, ví dụ 1%.
+
+Có gate, trường hợp xấu nhất là *giữ nguyên bản cũ*. Đó là lý do dám để máy tự chạy.
+
+Mình thử xáo trộn nhãn rồi train: MAE là 11,89, tệ hơn nhiều so với baseline 4,19. Quá trình train **không báo lỗi gì cả**. Chỉ có gate mới bắt được.
+
+## 5. Batch và online
+
+| | Online (API) | Batch |
+| --- | --- | --- |
+| Khi nào tính | Khi có người hỏi | Tính sẵn theo lịch |
+| Ưu điểm | Dùng được dữ liệu mới nhất | Rẻ, đơn giản, lỗi thì chạy lại |
+| Nhược điểm | Phải luôn sống, phải nhanh | Kết quả có thể đã cũ |
+
+Dự báo taxi trước 24 giờ, mỗi giờ một con số cho 30 khu vực, thật ra **hợp với batch**. Đừng dựng API chỉ vì nó nghe hiện đại.
+
+### Training-serving skew
+
+Đây là khi feature lúc train và lúc chạy thật được tính khác nhau, nên model nhận đầu vào lạ mà không ai biết. Nguyên nhân thường là **hai đoạn code cùng tính một thứ**.
+
+Lab đang có mầm bệnh này: `add_features` trong `data.py` tính `hour` và `day_of_week` một kiểu, còn `api.py` tự tính lại một kiểu khác. Hiện hai nơi ra cùng kết quả. Nhưng nếu client gửi giờ UTC trong khi dữ liệu train là giờ New York thì `hour` sẽ lệch, và API vẫn trả 200. Cách chữa là dùng chung một hàm.
+
+## Tự kiểm tra
+
+1. Gate từ chối model. Pipeline nên báo thất bại hay thành công?
+2. Vì sao file tải dở lại nguy hiểm hơn là không có file?
+3. Vì sao phải chấm lại champion thay vì dùng điểm đã lưu?
+4. Kể một bước không idempotent và cách sửa.
+5. Retry ngay lập tức, không chờ, gây hại gì?
+
+<details>
+<summary>Đáp án</summary>
+
+1. Pipeline chạy đúng, nên không phải lỗi kỹ thuật và không được retry. Nhưng phải ghi rõ "không đổi model" và báo cho người biết.
+2. Lần sau code thấy file đã có nên dùng luôn, và train trên dữ liệu thiếu.
+3. Điểm cũ tính trên tập test khác nên không so được.
+4. Thêm dòng dự đoán bằng `INSERT`. Sửa thành ghi đè theo khóa ngày và khu vực.
+5. Dồn thêm tải vào server đang yếu, làm nó càng khó hồi phục.
+
+</details>
+
+---
+
+[Ngày 5](README.md) · [Tiếp: thực hành →](2-practice.md)

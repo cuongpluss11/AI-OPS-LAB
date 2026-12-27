@@ -36,7 +36,7 @@ Bước nào trả lời được phần **Tự kiểm tra** thì bỏ qua. Mộ
 | 6 | Đọc kỹ và chạy thử code | 3 | Cả hai |
 | 7 | Chốt câu hỏi nghiên cứu | 1 | Đề tài |
 
-Nếu đang theo [roadmap 15 ngày](../ROADMAP.md): [ngày 9](../days/day-09.md) (LLM judge) bổ trợ cho bước 5, [ngày 13](../days/day-13.md) (vòng lặp agent, tool) bổ trợ cho bước 4. Hai bài này không cần Docker, Terraform, RAG hay fine-tune.
+Nếu đang theo [roadmap 15 ngày](../ROADMAP.md): [ngày 9](../days/day-09/README.md) (LLM judge) bổ trợ cho bước 5, [ngày 13](../days/day-13/README.md) (vòng lặp agent, tool) bổ trợ cho bước 4. Hai bài này không cần Docker, Terraform, RAG hay fine-tune.
 
 ### Bước 1: Đọc lướt
 
