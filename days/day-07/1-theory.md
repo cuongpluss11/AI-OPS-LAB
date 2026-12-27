@@ -98,6 +98,38 @@ Drift báo lên thì hỏi theo thứ tự:
 
 Mình thử train lại bằng ba tuần đầu tháng 4 rồi chấm trên tuần cuối: model mới 0,66, model cũ 1,46, baseline 0,76. Lần này train lại có ích. Nhưng nếu model mới ra 0,80 thì đúng việc cần làm là **dùng baseline**, và gate phải nói ra được điều đó.
 
+## 7. Công nghệ trong bài
+
+### Evidently: báo cáo drift làm sẵn
+
+**Chữa nỗi đau:** tự viết công thức và biểu đồ cho từng feature.
+
+Đưa vào hai bảng, dữ liệu tham chiếu và dữ liệu hiện tại, Evidently trả về báo cáo HTML và các con số.
+
+**Bẫy lớn:** nó **không mặc định dùng PSI**. Theo [tài liệu](https://docs.evidentlyai.com/metrics/explainer_drift), với cột số có trên 1.000 dòng tham chiếu, nó dùng khoảng cách Wasserstein, ngưỡng 0,1. Ngưỡng 0,25 trong bài là của PSI, nên phải chọn PSI rõ ràng. So số của cách này với ngưỡng của cách kia là kết luận sai.
+
+### Pushgateway: chỗ gửi số cho việc chạy rồi tắt
+
+Prometheus tự đi lấy số, nhưng job drift chạy một phút rồi biến mất, nên không có gì để lấy. Pushgateway giữ hộ con số cuối cùng.
+
+**Bẫy:** nó [không bao giờ quên](https://prometheus.io/docs/practices/pushing/) số đã nhận. Job chết một tháng thì biểu đồ vẫn hiện con số đẹp của tháng trước. Vì vậy luôn gửi kèm **thời điểm chạy thành công gần nhất**, và cảnh báo khi nó quá cũ.
+
+### Alertmanager: từ luật tới người nhận
+
+| Việc | Ai làm |
+| --- | --- |
+| Kiểm tra luật, ví dụ PSI trên 0,25 | Prometheus |
+| Gộp cảnh báo giống nhau, tắt tạm, chọn nơi gửi | Alertmanager |
+| Làm gì đó | Người, hoặc một webhook |
+
+- **`for: 5m`** nghĩa là điều kiện phải đúng liên tục 5 phút mới báo. Trong lúc chờ, cảnh báo ở trạng thái `Pending`. Nó lọc bớt báo động giả.
+- **Webhook** là địa chỉ mà Alertmanager gọi tới, ở đây dùng để chạy train lại. Phải có token, và phải chịu được việc bị gọi hai lần.
+- Mỗi cảnh báo nên kèm link tới đúng mục trong runbook. Cảnh báo mà người nhận không biết làm gì thì chỉ là tiếng ồn.
+
+### Dashboard tốt trông ra sao
+
+Bốn ô là đủ để bắt đầu: traffic, tỷ lệ lỗi, độ trễ, mức dùng tài nguyên. Vẽ đường SLO lên ô độ trễ. Thử nghiệm: che tiêu đề đi, người khác nhìn 10 giây có biết hệ thống đang khỏe hay ốm không?
+
 ## Tự kiểm tra
 
 1. Vì sao log và độ trễ không phát hiện được drift?

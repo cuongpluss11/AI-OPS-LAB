@@ -21,40 +21,22 @@ Làm thẳng trên trình duyệt, không cần cài gì. Phần này cần đă
 
 - [silent-alarm](https://devopsforpeach.dev/challenges/silent-alarm/): Cảnh báo ổ đĩa không bao giờ kêu.
 
+## Thực hành trong project
+
+**Nỗi đau: Mọi biểu đồ đều xanh, còn model thì đã hỏng.** Tháng 4/2020, New York phong tỏa. API dự báo taxi vẫn trả 200, vẫn nhanh, không một dòng lỗi. Nhưng con số dự báo đã sai từ nhiều tuần trước.
+
+[Làm bài này](2-practice.md) trong project [Dự báo nhu cầu taxi](../../labs/ml-platform/README.md), khoảng 3 đến 4 giờ:
+
+1. Làm theo cách dễ nhất.
+2. Để nó hỏng và ghi lại con số.
+3. Chữa, hiểu vì sao cách chữa có tác dụng.
+4. Phá lại đúng kiểu cũ, so trước với sau.
+
 ## Xong khi
 
 - Làm hết trắc nghiệm ở trên, câu sai thì đọc lại đúng phần đó.
+- `notes/pains.md` có số trước và sau của nỗi đau hôm nay.
 - Trả lời được bằng lời của mình: *Chưa có nhãn thật thì giám sát chất lượng model bằng gì?*
-
-## Làm trên repo, không bắt buộc
-
-Phần này chạy trên máy bạn. Để dành tới khi project cần. Cách làm từng bước: [thực hành](2-practice.md).
-
-<details>
-<summary>Danh sách việc</summary>
-
-**Phần lõi**
-
-- Dashboard Grafana: độ trễ, traffic, lỗi, mức bão hòa.
-- So sánh feature của tháng mới với tập train bằng Evidently.
-- Alert khi drift, và alert kích hoạt flow train lại.
-
-**Phá và đo**
-
-- **Phá:** Dùng dữ liệu tháng 4/2020. Số chuyến giảm khoảng 92% vì Covid, đây là drift thật.
-- **Đo**, ghi vào `docs/metrics.md`: Thời gian từ lúc drift tới lúc alert, điểm rubric.
-
-**Mở rộng**
-
-- Tính MAE thật khi số chuyến thực tế về, trễ 24 giờ.
-- Mỗi alert trỏ tới một mục trong runbook.
-- Chấm `docs/rubric.md`.
-
-**Gate của phần này**
-
-- Dùng dữ liệu tháng 4/2020 thì alert bắn, model được train lại, model kém bị chặn. Rubric từ 8/16.
-
-</details>
 
 ## Tra cứu thêm
 

@@ -85,6 +85,44 @@ Việc đầu tiên là **giảm thiệt hại**, chưa phải tìm nguyên nhâ
 
 **Runbook** là các bước này viết sẵn thành lệnh copy được. Lúc 2 giờ sáng, không ai nên phải nghĩ.
 
+## 7. Công nghệ trong bài
+
+### Reverse proxy và Caddy: người đứng ở cửa
+
+**Chữa nỗi đau:** đổi container là người dùng bị ngắt, vì họ nối thẳng vào container đó.
+
+Reverse proxy đứng trước ứng dụng, nhận mọi request rồi chuyển vào trong. Người dùng chỉ biết proxy, nên bạn đổi thứ phía sau mà họ không hay. **Caddy** là một proxy cấu hình ngắn, có sẵn HTTPS tự động. Nginx và Traefik làm cùng vai trò.
+
+```text
+người dùng → Caddy → bản cũ (đang nhận traffic)
+                  ⇢ bản mới (đang được smoke test)
+```
+
+Bài thực hành dùng Caddy để tự dựng lại đúng thứ Cloud Run làm sẵn cho bạn.
+
+### Cloud Run: ba cờ cần hiểu
+
+| Cờ | Để làm gì |
+| --- | --- |
+| `--no-traffic --tag candidate` | Đưa bản mới lên một địa chỉ riêng để thử, người dùng chưa chạm vào |
+| `--max-instances` | Trần số máy. Không có trần thì một đợt bắn phá biến thành hóa đơn |
+| `--to-latest` | Trả traffic về chế độ tự theo bản mới nhất |
+
+**Bẫy:** sau khi rollback, traffic bị ghim vào bản cũ. Các lần deploy sau [vẫn giữ cách chia đó](https://docs.cloud.google.com/run/docs/rollouts-rollbacks-traffic-migration), nên bản mới chạy mà không ai dùng.
+
+### Ngân sách và cảnh báo
+
+Budget alert chỉ **gửi tin**, không tự tắt dịch vụ. Vì vậy nó đi kèm hai thứ: trần số máy, và thói quen xóa tài nguyên khi học xong.
+
+### Terraform: thêm hai lệnh hay gặp
+
+- **`import`** đưa một tài nguyên đã tạo bằng tay vào quyền quản lý của Terraform. Thiếu bước này, Terraform sẽ cố tạo cái thứ hai.
+- **`plan` chạy định kỳ** là cách rẻ nhất để phát hiện có người sửa tay.
+
+### ADR: ghi lại vì sao
+
+ADR là một trang ghi **một quyết định**: bối cảnh, các lựa chọn, chọn gì, và khi nào nên xem lại. Nó chữa câu hỏi sáu tháng sau: "Sao hồi đó lại chọn cái này?"
+
 ## Tự kiểm tra
 
 1. Vì sao rollback bằng cách đổi traffic nhanh hơn build lại bản cũ?

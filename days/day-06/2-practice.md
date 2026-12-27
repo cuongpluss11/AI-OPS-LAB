@@ -1,93 +1,71 @@
-# Thực hành Ngày 6: SLO, canary, shadow
+# Thực hành Ngày 6: Đổi model cho tất cả mọi người cùng một lúc
 
-Phần 2: MLOps · Đọc [lý thuyết](1-theory.md) trước · Cách làm việc với AI: xem [ROADMAP](../../ROADMAP.md#học-với-ai-mà-vẫn-hiểu-bản-chất)
+Phần 2: MLOps · Project: [Dự báo nhu cầu taxi](../../labs/ml-platform/README.md) · Khoảng 3 giờ, theo ước lượng · Làm sau [lý thuyết](1-theory.md) và [trắc nghiệm](README.md#trắc-nghiệm-và-thực-hành-trên-web)
 
-| Bước | Việc | Phần | Thời gian ước lượng |
-| --- | --- | --- | --- |
-| [1](#bước-1-định-nghĩa-slo) | Định nghĩa SLO | Lõi | 30 phút |
-| [2](#bước-2-canary-10) | Canary 10% | Lõi | 75 phút |
-| [3](#bước-3-quy-tắc-dừng) | Quy tắc dừng tự động | Lõi | 60 phút |
-| [4](#bước-4-phá) | Phá | Lõi | 30 phút |
-| [5](#bước-5-mở-rộng) | Shadow, so sánh các cách | Mở rộng | 60 phút |
+**Nỗi đau:** Model mới qua hết bài kiểm tra. Bạn bật cho 100% người dùng. Nó lỗi 20% số request, và mọi người dùng đều là chuột bạch.
 
-## Bước 1: Định nghĩa SLO
+Ghi mọi con số vào `notes/pains.md` của project, mỗi ngày một mục. Đây là chất liệu để đi phỏng vấn.
 
-Không cần AI. Tự viết `docs/slo.md`, nửa trang:
-
-1. Ai dùng API này, họ khó chịu khi nào?
-2. SLI là gì, tính bằng câu PromQL nào?
-3. Mục tiêu bao nhiêu? Lấy p95 bạn đo ở Ngày 1 làm gốc, đừng đặt theo cảm giác.
-4. Hết error budget thì bạn sẽ ngừng làm việc gì?
-
-Câu PromQL tính tỷ lệ request không bị lỗi 5xx:
-
-```text
-sum(rate(http_requests_total{route="/predict",status!~"5.."}[5m]))
-/ sum(rate(http_requests_total{route="/predict"}[5m]))
-```
-
-**Tự hỏi:** vì sao 422 không tính là lỗi của mình? Khi nào thì nên tính?
-
-## Bước 2: Canary 10%
+## 1. Làm cách dễ nhất
 
 **Giao cho AI:**
 
-> Cho API nạp hai model: `champion` và `challenger` từ MLflow. Biến `CANARY_PERCENT` quyết định phần traffic vào challenger, mặc định 0. Chia bằng cách băm `request_id` nên cùng ID luôn vào cùng model. Thêm nhãn `model_version` vào metric đếm request và độ trễ, thêm vào log và response. Challenger không nạp được lúc khởi động thì API vẫn chạy với champion và ghi log cảnh báo. Test: 10.000 ID thì tỷ lệ nằm trong khoảng 9% đến 11%, và cùng ID luôn ra cùng kết quả.
+> Trong `labs/ml-platform`, cho API đổi model bằng biến môi trường. Thêm chế độ bài tập: model mới cố tình trả lỗi 500 cho 20% request. Viết kịch bản Locust gửi 50 request mỗi giây trong 5 phút, cuối cùng in tổng số request và số request lỗi.
 
-**Kiểm tra:** chạy Locust, rồi xem mỗi phiên bản nhận bao nhiêu request:
+## 2. Để nó đau
 
-```text
-sum by (model_version) (rate(http_requests_total{route="/predict"}[1m]))
-```
+Tính tay trước: 50 request mỗi giây, lỗi 20%, bạn mất 3 phút mới phát hiện và đổi lại. Bao nhiêu request hỏng?
 
-**Phải giải thích được:** vì sao champion hỏng lúc khởi động thì phải dừng, còn challenger hỏng thì không?
-
-## Bước 3: Quy tắc dừng
-
-Viết bảng quy tắc của riêng bạn trước. Rồi giao:
-
-> Viết `demand/canary.py`. Có một hàm thuần nhận số request, số lỗi, p95 của hai phiên bản, trả về `wait`, `stop` hoặc `promote` kèm lý do, theo bảng quy tắc này: [dán bảng của bạn]. Một vòng lặp hỏi Prometheus mỗi 10 giây và áp dụng quyết định. Khi `stop` thì đưa `CANARY_PERCENT` về 0 mà không phải khởi động lại API. Endpoint để đổi phần trăm phải cần token, không mở công khai. Prometheus không trả lời thì coi như chưa biết, không được `promote`.
-
-**Phải giải thích được:** câu cuối trong yêu cầu ngăn chuyện gì?
+Rồi làm thật: chạy tải, đổi sang model mới, chờ tới khi **chính bạn** nhận ra từ biểu đồ hoặc log, đổi lại.
 
 <details>
-<summary>Đáp án</summary>
+<summary>Đáp án, xem sau khi đã tự trả lời</summary>
 
-Mất số liệu không có nghĩa là không có lỗi. Rất nhiều hệ thống tự động coi "không có dữ liệu" là "0 lỗi" và đẩy bản hỏng ra cho mọi người. Không biết thì phải chọn phía an toàn.
+50 × 180 × 0,2 = 1.800 request hỏng.
 
 </details>
 
-## Bước 4: Phá
+## 3. Chữa
 
-1. Nhờ AI thêm biến `CHALLENGER_FAIL_RATE=0.2`, chỉ có tác dụng khi bật chế độ drill.
-2. Đoán trước: ở 50 request mỗi giây và canary 10%, mất bao lâu để đủ 100 mẫu?
-3. Chạy Locust, bật lỗi, bấm giờ tới lúc canary bị dừng.
-4. Nhìn cả hai biểu đồ: tỷ lệ lỗi chung và tỷ lệ lỗi theo phiên bản.
+Viết quy tắc dừng **trước khi** chạy: lỗi bao nhiêu thì dừng, cần tối thiểu bao nhiêu request mới được kết luận. Rồi giao:
+
+> Cho API giữ hai model cùng lúc. `CANARY_PERCENT` quyết định phần traffic vào model mới, chia bằng cách băm `request_id`. Metric và log có nhãn `model_version`. Viết vòng lặp hỏi Prometheus mỗi 10 giây rồi quyết định chờ, dừng hay tăng, theo bảng này: [dán bảng của bạn]. Dừng là đưa `CANARY_PERCENT` về 0 ngay, không khởi động lại. Không lấy được số liệu thì không được tăng.
+
+## 4. Phá lại
+
+Chạy lại đúng kịch bản với canary 10%.
+
+| | Trước | Sau |
+|---|---|---|
+| Thời gian từ lúc lỗi tới lúc dừng | | |
+| Số request hỏng | | |
+| Tỷ lệ lỗi nhìn trên biểu đồ gộp | | |
+| Ai là người phát hiện | Bạn | |
+
+## Rút ra
+
+**Giải thích được:** vì sao "không lấy được số liệu" phải coi là chưa biết, không phải là 0 lỗi?
 
 <details>
-<summary>Đáp án câu 2</summary>
+<summary>Đáp án, xem sau khi đã tự trả lời</summary>
 
-Canary nhận 5 request mỗi giây, nên cần khoảng 20 giây. Thời gian dừng thực tế dài hơn, vì còn chu kỳ Prometheus lấy số và chu kỳ của vòng lặp.
+Prometheus chết đúng lúc model mới đang hỏng thì hệ thống sẽ tưởng mọi thứ ổn và tăng lên 100%. Không biết thì chọn phía an toàn.
 
 </details>
 
-## Bước 5: Mở rộng
+**Thứ nó thay thế:** một người ngồi canh biểu đồ sau mỗi lần phát hành.
 
-- **Shadow:** gọi challenger ở nền **sau khi** đã trả lời người dùng, ghi lại cả hai kết quả. Vẽ biểu đồ chênh lệch. Kiểm tra bằng cách làm challenger chậm 3 giây: p95 của người dùng không được tăng.
-- **So sánh:** viết nửa trang về batch, online, blue-green cho chính bài toán taxi, và chọn một.
+## Đi xa hơn
 
-## Ghi lại
+- **Shadow:** gọi model mới ở nền, chỉ trả kết quả model cũ. Làm model mới chậm 3 giây, người dùng không được thấy chậm.
+- Viết SLO cho API và tính số request hỏng ở trên tiêu bao nhiêu phần ngân sách tháng.
 
-Trong `docs/metrics.md`: p95 và tỷ lệ lỗi của từng phiên bản, thời gian từ lúc lỗi tới lúc dừng, số request bị hỏng trong lúc đó. Trong `notes/day-06.md`: canary khác blue-green ở đâu? Khi nào chọn batch?
+## Hay kẹt
 
-## Lỗi hay gặp
-
-| Thấy | Nguyên nhân thường gặp |
-| --- | --- |
-| Canary nhận 0% | Client gửi `X-Request-ID` cố định, nên luôn băm ra một chỗ |
-| p95 trả về `NaN` | Không có request nào trong khoảng thời gian đang hỏi |
-| Dừng canary rồi mà vẫn có lỗi | API chạy nhiều tiến trình, chỉ một tiến trình nhận lệnh |
-| Phiên bản cũ biến mất khỏi biểu đồ | Bình thường sau khi khởi động lại. Counter cũ không còn được cập nhật |
+| Thấy | Thường là do |
+|---|---|
+| Canary nhận 0% | Client gửi cùng một `X-Request-ID` cho mọi request |
+| Dừng rồi mà vẫn lỗi | API chạy nhiều tiến trình, chỉ một tiến trình nhận lệnh |
 
 ---
 

@@ -26,39 +26,24 @@ Làm thẳng trên trình duyệt, không cần cài gì. Phần này cần đă
 - [port-squatter](https://devopsforpeach.dev/challenges/port-squatter/): Một tiến trình chiếm cổng 8080, tắt rồi lại hiện.
 - [leaky-env](https://devopsforpeach.dev/challenges/leaky-env/): Đưa mật khẩu viết cứng ra file cấu hình.
 
-## Xong khi
+## Thực hành trong project
 
-- Làm hết trắc nghiệm ở trên, câu sai thì đọc lại đúng phần đó.
-- Trả lời được bằng lời của mình: *MLOps và LLMOps khác nhau ở đâu? Viết 5 câu*
+**Nỗi đau: API báo lỗi cho người dùng mà bạn không biết gì.** Một người nhắn: "Trợ lý của bạn hỏng rồi". Bạn thử thì vẫn chạy. Họ hỏi câu gì, lúc nào, lỗi ra sao? Không ai biết. Hôm nay bạn sẽ ở đúng tình huống đó.
 
-## Làm trên repo, không bắt buộc
+[Làm bài này](3-practice.md) trong project [Trợ lý tài liệu database](../../projects/02-knowledge-assistant.md), khoảng 3 giờ:
 
-Phần này chạy trên máy bạn. Để dành tới khi project cần. Cách làm từng bước: [thực hành](3-practice.md).
+1. Làm theo cách dễ nhất.
+2. Để nó hỏng và ghi lại con số.
+3. Chữa, hiểu vì sao cách chữa có tác dụng.
+4. Phá lại đúng kiểu cũ, so trước với sau.
 
 Muốn hiểu sâu REST, FastAPI và design pattern thì làm thêm [dự án nhỏ Mini ByteMe](4-mini-project.md).
 
-<details>
-<summary>Danh sách việc</summary>
+## Xong khi
 
-**Phần lõi**
-
-- Chạy `make setup`, `make check`, `make train`, `make serve` ([Bước 1](3-practice.md#bước-1-cài-máy-và-chạy-repo)). Đọc hết code trong `labs/ml-platform` ([Bước 2](3-practice.md#bước-2-đọc-code)).
-- Thêm `/metrics` cho Prometheus: số request, số lỗi, độ trễ ([Bước 3](3-practice.md#bước-3-thêm-metric-và-log-json)).
-- Log dạng JSON, mỗi request có `request_id` ([Bước 3](3-practice.md#bước-3-thêm-metric-và-log-json), test ở [Bước 4](3-practice.md#bước-4-viết-test)).
-
-**Phá và đo**
-
-- **Đo**, ghi vào `docs/metrics.md`: MAE của model và baseline, p50 và p95 của `/predict` ([Bước 5](3-practice.md#bước-5-đo-p50-và-p95)).
-- **Phá:** Xóa `artifacts/model.joblib` rồi chạy lại API. Vì sao dừng ngay lúc khởi động tốt hơn là chạy rồi trả lỗi 500? ([Bước 6](3-practice.md#bước-6-phá-xóa-model))
-- Mở PR, CI xanh rồi merge ([Bước 9](3-practice.md#bước-9-mở-pr)).
-
-**Mở rộng**
-
-- Đọc cấu hình từ biến môi trường bằng `pydantic-settings`, thêm `.env.example` ([Bước 7](3-practice.md#bước-7-cấu-hình-bằng-biến-môi-trường)).
-- Chuẩn bị cho các ngày sau: tài khoản cloud, API key của một LLM provider, budget alert cho cả hai. Gửi yêu cầu mở quyền AIOps Peach ([Bước 10](3-practice.md#bước-10-chuẩn-bị-cho-các-ngày-sau)).
-- Chấm `docs/baseline.md`, điền `docs/learning-contract.md` ([Bước 10](3-practice.md#bước-10-chuẩn-bị-cho-các-ngày-sau)).
-
-</details>
+- Làm hết trắc nghiệm ở trên, câu sai thì đọc lại đúng phần đó.
+- `notes/pains.md` có số trước và sau của nỗi đau hôm nay.
+- Trả lời được bằng lời của mình: *MLOps và LLMOps khác nhau ở đâu? Viết 5 câu*
 
 ## Tra cứu thêm
 

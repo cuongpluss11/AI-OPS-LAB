@@ -1,68 +1,69 @@
-# Thực hành Ngày 10: Tracing
+# Thực hành Ngày 10: Trợ lý chậm, nhưng chậm ở bước nào?
 
-Phần 3: LLMOps · Đọc [lý thuyết](1-theory.md) trước · Cách làm việc với AI: xem [ROADMAP](../../ROADMAP.md#học-với-ai-mà-vẫn-hiểu-bản-chất)
+Phần 3: LLMOps · Project: [Trợ lý tài liệu database](../../projects/02-knowledge-assistant.md) · Khoảng 3 giờ, theo ước lượng · Làm sau [lý thuyết](1-theory.md) và [trắc nghiệm](README.md#trắc-nghiệm-và-thực-hành-trên-web)
 
-| Bước | Việc | Phần | Thời gian ước lượng |
-| --- | --- | --- | --- |
-| [1](#bước-1-api-ask) | API `/ask` | Lõi | 45 phút |
-| [2](#bước-2-tạo-span) | Tạo span bằng OpenTelemetry | Lõi | 60 phút |
-| [3](#bước-3-gửi-tới-langfuse) | Gửi tới Langfuse | Lõi | 45 phút |
-| [4](#bước-4-phá) | Phá | Lõi | 30 phút |
-| [5](#bước-5-mở-rộng) | Che PII, dashboard, phản hồi | Mở rộng | 90 phút |
+**Nỗi đau:** Người dùng than câu trả lời mất 6 giây. Bạn đoán do LLM, đổi sang model nhỏ hơn, và vẫn 6 giây. Bạn vừa tối ưu nhầm chỗ.
 
-## Bước 1: API `/ask`
+Ghi mọi con số vào `notes/pains.md` của project, mỗi ngày một mục. Đây là chất liệu để đi phỏng vấn.
 
-**Giao cho AI:**
+## 1. Làm cách dễ nhất
 
-> Bọc `assistant.answer` bằng FastAPI: `POST /ask` nhận `question`, tối đa 500 ký tự, trả `answer`, `citations`, `refused`, `trace_id`. Dùng lại cách ghi log JSON và metric của `labs/ml-platform`. Lỗi từ nhà cung cấp thì trả 502 hoặc 504, không trả 500. Test dùng LLM giả.
+Đưa `dbdocs ask` ra thành `POST /ask`, dùng log và metric của Ngày 1. Rồi nhờ AI giấu lỗi trong một cuộc chat khác:
 
-**Phải giải thích được:** vì sao 502 và 504 mà không phải 500? Vì sao giới hạn 500 ký tự?
+> Trong luồng `/ask`, chọn ngẫu nhiên một bước và thêm 3 giây chờ, chỉ với khoảng một phần ba số câu hỏi. Chọn một bước khác và làm nó thỉnh thoảng trả sai đoạn tài liệu. Đừng cho tôi biết là bước nào.
 
-## Bước 2: Tạo span
+## 2. Để nó đau
 
-**Tự vẽ cây span trước**, ghi mỗi span cần thuộc tính gì, rồi so với bảng trong bài lý thuyết.
+Gửi 30 câu hỏi. Chỉ dùng log và metric đang có, không mở code, trả lời trong 15 phút:
 
-**Giao cho AI:**
+1. Bước nào chậm?
+2. Những câu trả lời sai là lỗi của bước tìm kiếm hay của model?
+3. Bạn định sửa gì trước, và chắc bao nhiêu phần trăm?
 
-> Thêm OpenTelemetry vào `/ask` theo cây span này: [dán cây của bạn]. Dùng tên thuộc tính theo quy ước GenAI của OTel, gom vào một file. Span retrieval có id và điểm từng đoạn. Span LLM có tên model, token vào, token ra, chi phí. Lỗi thì đánh dấu span là lỗi. Mặc định in trace ra màn hình, đặt biến môi trường thì gửi qua OTLP. Hệ thống trace sập thì `/ask` vẫn phải trả lời bình thường.
+## 3. Chữa
 
-**Kiểm tra:** gọi một lần, xem trace in ra màn hình. Tổng thời gian các span con phải gần bằng span cha. Còn hụt nhiều thì có một bước bạn chưa đo.
+Tự vẽ ra giấy các bước của một request trước, mỗi bước cần ghi gì. Rồi giao:
 
-## Bước 3: Gửi tới Langfuse
+> Thêm OpenTelemetry vào `/ask` theo cây này: [dán cây của bạn]. Bước tìm kiếm ghi id và điểm từng đoạn. Bước LLM ghi model, token vào, token ra, chi phí. Che số điện thoại và email trước khi xuất trace, kể cả trong thông báo lỗi. Gửi tới Langfuse qua OTLP nếu có cấu hình, không thì in ra màn hình. Nơi nhận trace sập thì `/ask` vẫn phải chạy bình thường.
 
-Tạo tài khoản và project trên [Langfuse Cloud](https://langfuse.com/), hoặc tự chạy bằng Docker. Langfuse nhận trace theo chuẩn OTel. Lấy địa chỉ và cách đăng nhập trong [tài liệu của họ](https://langfuse.com/integrations/native/opentelemetry), key để trong `.env`.
+Dùng [Langfuse](https://langfuse.com/) bản cloud hoặc tự chạy bằng Docker.
 
-**Kiểm tra:** chạy cả golden set, rồi trên giao diện:
+## 4. Phá lại
 
-1. Tìm request chậm nhất. Chậm ở span nào?
-2. Tìm request đắt nhất. Vì sao nó đắt?
-3. Mở một câu trả lời sai. Chỉ dựa vào trace, nói lỗi ở retrieval hay model.
+Gửi lại 30 câu, trả lời lại ba câu hỏi trên bằng trace.
 
-Đối chiếu tổng chi phí trong Langfuse với trang thanh toán của nhà cung cấp. Lệch thường là do bảng giá trong code đã cũ.
+| | Trước | Sau |
+|---|---|---|
+| Thời gian tìm ra bước chậm | | |
+| Phân biệt được lỗi tìm kiếm với lỗi model | | |
+| Mức chắc chắn trước khi sửa | | |
 
-## Bước 4: Phá
+Rồi hỏi một câu có số điện thoại giả. Tìm số đó trong mọi nơi lưu log và trace.
 
-1. **Tìm kiếm chậm:** nhờ một người khác, hoặc nhờ AI, thêm 3 giây vào **một bước mà bạn không biết trước**. Chỉ dùng trace để chỉ ra bước đó. Bấm giờ.
-2. **Trace sập:** đổi địa chỉ OTLP thành một cổng không có ai nghe. `/ask` phải vẫn trả lời, và không chậm đi.
+## Rút ra
 
-## Bước 5: Mở rộng
+**Giải thích được:** vì sao id các đoạn tìm được là thông tin quý nhất trong trace?
 
-- **Che PII.** Giao cho AI: che số điện thoại Việt Nam và email trong câu hỏi, câu trả lời và thông báo lỗi trước khi xuất trace và log. Viết test với các dạng `0912 345 678`, `+84912345678`, `0912.345.678`. Test phải kiểm tra cả một trace có lỗi, vì PII hay lọt qua traceback. Đừng che nhầm số tiền `30.000 đồng`. Dùng số giả khi thử.
-- **Dashboard:** p95 tổng, p95 TTFT, chi phí mỗi giờ. Muốn đo TTFT thì phải bật streaming.
-- **Nút thích, không thích:** gắn với `trace_id`. Câu bị chê là nguồn câu hỏi tốt nhất cho golden set.
+<details>
+<summary>Đáp án, xem sau khi đã tự trả lời</summary>
 
-## Ghi lại
+Nó cho biết model đã được đọc gì. Đoạn đúng có mặt mà vẫn trả lời sai thì lỗi ở model hoặc prompt. Không có mặt thì lỗi ở bước tìm kiếm, sửa prompt là vô ích.
 
-Trong `docs/metrics.md`: p95, TTFT, token và chi phí mỗi câu hỏi, thời gian tìm ra bước chậm. Trong `notes/day-10.md`: trace của một request LLM cần những span nào?
+</details>
 
-## Lỗi hay gặp
+**Thứ nó thay thế:** đoán xem nên tối ưu chỗ nào.
 
-| Thấy | Nguyên nhân thường gặp |
-| --- | --- |
-| Không thấy trace nào | Tiến trình tắt trước khi gửi xong. Gọi flush khi tắt |
-| Span con thành trace riêng | Mất context khi chạy trong thread hoặc tác vụ nền |
-| Chi phí bằng 0 | Tên model không khớp với bảng giá |
-| Lỗi 401 khi gửi | Sai key, hoặc sai khu vực của Langfuse |
+## Đi xa hơn
+
+- Bật streaming, đo thời gian tới chữ đầu tiên và tổng thời gian. Số nào đổi?
+- Thêm nút không thích gắn với `trace_id`, đưa những câu bị chê vào golden set.
+
+## Hay kẹt
+
+| Thấy | Thường là do |
+|---|---|
+| Không thấy trace nào | Tiến trình tắt trước khi gửi xong |
+| Các bước thành trace rời nhau | Mất context khi chạy trong luồng khác |
 
 ---
 

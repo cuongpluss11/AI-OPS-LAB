@@ -18,36 +18,22 @@ Làm thẳng trên trình duyệt, không cần cài gì. Phần này cần đă
 | So sánh thí nghiệm | So các phiên bản RAG với nhau | [Bài đọc](https://aiops.devopsforpeach.dev/learn/llmops/experiment-comparison/) | [Trắc nghiệm, thực hành](https://aiops.devopsforpeach.dev/#llmops-experiment-comparison) |
 | RAG hay fine-tune | Đọc lại bài so sánh ba cách | [Bài đọc](https://aiops.devopsforpeach.dev/learn/ai-foundations/rag-theory/) | [Trắc nghiệm, thực hành](https://aiops.devopsforpeach.dev/#ai-foundations-rag-theory) |
 
+## Thực hành trong project
+
+**Nỗi đau: Sửa một câu trong prompt, hỏng những câu không ngờ tới.** Người dùng chê trợ lý trả lời cụt. Bạn thêm một dòng "hãy trả lời nhiệt tình và đầy đủ". Câu đó hay hơn thật. Nhưng trợ lý cũng bắt đầu nhiệt tình trả lời cả những thứ nó không biết.
+
+[Làm bài này](2-practice.md) trong project [Trợ lý tài liệu database](../../projects/02-knowledge-assistant.md), khoảng 3 đến 4 giờ:
+
+1. Làm theo cách dễ nhất.
+2. Để nó hỏng và ghi lại con số.
+3. Chữa, hiểu vì sao cách chữa có tác dụng.
+4. Phá lại đúng kiểu cũ, so trước với sau.
+
 ## Xong khi
 
 - Làm hết trắc nghiệm ở trên, câu sai thì đọc lại đúng phần đó.
+- `notes/pains.md` có số trước và sau của nỗi đau hôm nay.
 - Trả lời được bằng lời của mình: *Eval chập chờn vì model không tất định. Bạn xử lý thế nào?*
-
-## Làm trên repo, không bắt buộc
-
-Phần này chạy trên máy bạn. Để dành tới khi project cần. Cách làm từng bước: [thực hành](2-practice.md).
-
-<details>
-<summary>Danh sách việc</summary>
-
-**Phần lõi**
-
-- Chạy eval câu trả lời trong CI khi prompt, model hoặc tài liệu thay đổi.
-- Đổi và quay lại phiên bản prompt bằng cấu hình.
-- Viết decision memo: prompt, RAG hay fine-tune cho việc phân loại ý định.
-
-**Phá và đo**
-
-- **Phá:** Mở PR với một prompt tệ hơn. CI phải chặn.
-- **Đo**, ghi vào `docs/metrics.md`: Thời gian và chi phí mỗi lần eval trong CI, bảng so sánh các lựa chọn.
-
-**Mở rộng**
-
-- Canary prompt mới cho 10% request.
-- Chạy LoRA trên model nhỏ bằng GPU của Colab hoặc thuê theo giờ.
-- Đo vLLM: thời gian tới token đầu tiên và thông lượng. Tắt GPU ngay sau khi đo.
-
-</details>
 
 ## Tra cứu thêm
 

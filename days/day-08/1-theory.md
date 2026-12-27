@@ -84,6 +84,41 @@ Trả theo token vào và token ra, token ra thường đắt hơn. Ví dụ v�
 
 Tức 2,5 USD cho 1.000 câu. Phần lớn token vào là tài liệu, nên k = 10 thay cho k = 3 sẽ làm phần này tăng khoảng ba lần. Giá thật thì xem trang của nhà cung cấp.
 
+## 7. Công nghệ trong bài
+
+### pgvector: vector nằm ngay trong PostgreSQL
+
+**Chữa nỗi đau:** người dùng hỏi "ship", tài liệu viết "phí giao hàng", và tìm theo từ thì trượt.
+
+Bạn thêm một cột kiểu `vector(N)`, với N là số chiều của model embedding, rồi sắp xếp theo khoảng cách. Toán tử `<=>` là khoảng cách cosine: **càng nhỏ càng gần**.
+
+Mặc định pgvector [so với mọi dòng](https://github.com/pgvector/pgvector), nên kết quả chính xác tuyệt đối nhưng chậm dần khi kho lớn. Khi đó mới thêm chỉ mục gần đúng:
+
+| Chỉ mục | Đổi lại |
+| --- | --- |
+| **HNSW** | Tìm nhanh và sát hơn, nhưng tạo lâu và tốn bộ nhớ hơn |
+| **IVFFlat** | Tạo nhanh, nhẹ hơn, nhưng cùng tốc độ thì kém sát hơn |
+
+Với 150 đoạn thì không cần chỉ mục nào. Thêm vào chỉ làm kết quả kém đi mà không nhanh hơn thấy được.
+
+### Chọn model embedding
+
+- Tài liệu tiếng Anh, câu hỏi tiếng Việt thì phải chọn model **đa ngôn ngữ**.
+- Một số model đòi thêm tiền tố như `query:` và `passage:`. Quên là chất lượng tụt mà không báo lỗi.
+- Lưu **tên model** cùng dữ liệu. Tìm bằng model khác thì phải báo lỗi, vì kết quả sẽ gần như ngẫu nhiên.
+
+### Structured output: ép LLM trả JSON
+
+Nhắc "hãy trả JSON" trong prompt thì thỉnh thoảng vẫn ra chữ thừa. Nhiều nhà cung cấp có chế độ nhận một schema và ép câu trả lời theo đúng khuôn đó. Nó bảo đảm **đúng khuôn**, không bảo đảm **đúng sự thật**, nên code vẫn phải kiểm tra citation.
+
+### Interface và LLM giả
+
+Đặt lời gọi LLM sau một interface nhỏ thì test dùng được bản giả: chạy nhanh, không tốn tiền, không chập chờn. Tương tự, BM25 và vector cùng có hàm `search(query, k)` nên đổi qua lại mà không sửa code chấm điểm. Đó là mẫu **Strategy** trong môn Kiến trúc phần mềm.
+
+### API key và giới hạn chi tiêu
+
+Key để trong `.env`, không commit. Đặt giới hạn chi tiêu trên trang của nhà cung cấp **trước** lần gọi đầu tiên. Lỗi 429 nghĩa là gọi quá nhanh so với gói của bạn, không phải code sai.
+
 ## Tự kiểm tra
 
 1. Vì sao LLM bịa rất tự tin?

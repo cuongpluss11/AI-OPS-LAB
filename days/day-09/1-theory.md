@@ -88,6 +88,39 @@ Vì vậy phải xem riêng: **trong những câu bạn cho là xấu, judge b�
 4. Tốt lên thì **nâng ngưỡng** trong CI, để lần sau không ai kéo nó xuống mà không biết. Không bao giờ hạ ngưỡng để CI xanh.
 5. Chỉnh mãi trên một bộ đề thì sẽ học tủ bộ đề đó. Thỉnh thoảng thêm câu mới từ người dùng thật.
 
+## 7. Công nghệ trong bài
+
+### RRF trong code: vì sao mỗi bên lấy 10 đoạn
+
+Muốn giữ 3 đoạn thì đừng chỉ lấy 3 từ mỗi bên. Đoạn đứng thứ 5 ở cả hai bên có thể đáng tin hơn đoạn đứng thứ 2 ở một bên, nhưng nếu chỉ lấy 3 thì bạn không bao giờ thấy nó. Lấy rộng rồi mới trộn.
+
+Đọc kết quả thì đừng dừng ở con số tổng. Hãy xem **câu nào được cứu và câu nào bị hỏng**. Tổng không đổi có thể là cứu hai câu và làm hỏng hai câu khác.
+
+### Cross-encoder: model đứng sau rerank
+
+| | Embedding | Cross-encoder |
+| --- | --- | --- |
+| Đọc thế nào | Đọc câu hỏi và đoạn **riêng** | Đọc câu hỏi và đoạn **cùng lúc** |
+| Tính sẵn được không | Được | Không, phải tính lúc hỏi |
+| Dùng cho | Lọc nhanh cả kho | Sắp lại vài chục đoạn |
+
+Vì chậm hơn, nó luôn đứng ở vòng hai. Khi đo rerank, phải ghi cả độ trễ tăng thêm. Kho nhỏ mà lấy 20 đoạn thì gần như lấy hết, con số đẹp ở đó chưa nói gì cho kho lớn.
+
+### Judge trong code
+
+- **Hai tiêu chí, hai lần chấm.** Gộp "bám tài liệu" và "đúng đáp án" vào một điểm thì không biết sửa gì.
+- **Bắt trích nguyên văn** rồi dùng code kiểm tra câu trích có thật. Judge cũng là LLM nên cũng bịa được lý do.
+- **Prompt của judge cũng có phiên bản.** Đổi cách chấm thì điểm cũ và mới không so được với nhau.
+- **Model chấm cấu hình riêng** với model trả lời, để đổi cái này không vô tình đổi cái kia.
+
+### Có sẵn công cụ, vì sao vẫn tự viết?
+
+Ragas, DeepEval và phần chấm điểm của Langfuse đều có sẵn các tiêu chí kiểu này. Chúng tiện khi bạn đã hiểu mình đang đo gì. Tự viết một judge trước giúp bạn biết con số từ đâu ra, và biết khi nào không nên tin nó.
+
+### Eval report
+
+Một trang phân loại từng câu sai: do tìm kiếm, do prompt hay do model. Bảng này cho biết ngày mai nên sửa gì, thay vì sửa thứ mình thích.
+
 ## Tự kiểm tra
 
 1. Đoạn đúng nằm trong 3 đoạn tìm được, nhưng câu trả lời sai. Sửa ở đâu?

@@ -96,6 +96,48 @@ Chỉ chấm câu trả lời cuối là chưa đủ. Agent có thể trả lờ
 
 MCP lo việc **kết nối**. Nó không làm tool của bạn an toàn hơn. Và cài MCP server của người lạ là cho code của họ, kèm mô tả tool do họ viết, đi vào hệ thống. Mô tả tool cũng là chữ mà model đọc, nên cũng có thể chứa injection.
 
+## 8. Công nghệ trong bài
+
+### Pydantic: kiểm tra tham số model đưa ra
+
+Model có thể trả thiếu trường, sai kiểu hoặc bịa thêm tham số. Pydantic so JSON đó với khuôn bạn khai báo **trước khi** tool chạy. Sai thì trả thông báo lỗi rõ ràng cho model đọc và sửa, không để chương trình sập.
+
+Mỗi lời gọi tool phải có đúng một kết quả gửi lại, kể cả khi bị từ chối. Kết quả rỗng dễ làm model tự bịa ra kết quả, nên hãy viết rõ như "không tìm thấy đơn này".
+
+### Quyền của database: phanh nằm ngoài tầm với của model
+
+**Chữa nỗi đau:** một câu nói mơ hồ và bảng `orders` biến mất.
+
+Tạo một tài khoản riêng cho trợ lý, chỉ cấp `SELECT`:
+
+```sql
+CREATE USER 'assistant'@'%' IDENTIFIED BY '...';
+GRANT SELECT ON shop.* TO 'assistant'@'%';
+```
+
+Mình đã thử trên TiDB v8.5.0: tài khoản này đọc được và chạy được `EXPLAIN`, còn `DELETE` và `DROP` bị database từ chối với lỗi 1142. Model có bị thuyết phục tới đâu cũng không đổi được kết quả đó.
+
+`SELECT` vẫn chưa vô hại. Nó đọc được dữ liệu nhạy cảm, và một câu quét cả bảng lớn làm chậm hệ thống. Vì vậy vẫn cần tool hẹp, giới hạn số dòng và giới hạn thời gian.
+
+**`EXPLAIN`** cho xem database định chạy câu lệnh thế nào mà không chạy nó. Thấy `TableFullScan` trên bảng lớn là dấu hiệu thiếu index. Còn `EXPLAIN ANALYZE` thì **chạy thật**, đừng đưa nhầm cho agent.
+
+### MCP: bên trong có gì
+
+| Phần | Nghĩa |
+| --- | --- |
+| **Host và client** | Ứng dụng AI, và phần nối của nó với từng server |
+| **Server** | Nơi đưa ra tool, tài liệu (resource) và mẫu prompt |
+| **stdio** | Server là một tiến trình trên cùng máy |
+| **Streamable HTTP** | Server ở xa, gọi qua mạng |
+
+Bản đặc tả [2026-07-28](https://modelcontextprotocol.io/specification/latest/changelog) bỏ khái niệm phiên ở tầng giao thức: mỗi request tự mang đủ thông tin. Nhiều bài hướng dẫn cũ còn dạy bước `initialize`, nên hãy xem SDK của bạn theo bản nào.
+
+**Câu hỏi khó nhất:** tool chạy ở tiến trình khác thì danh tính người dùng tới từ đâu? Câu trả lời đúng là từ lớp đăng nhập của kết nối, không phải từ một tham số do model điền.
+
+### Tự viết vòng lặp hay dùng framework?
+
+LangGraph và các framework tương tự có sẵn lưu trạng thái, dừng chờ người duyệt, chạy lại từ giữa. Vòng lặp cơ bản chỉ vài chục dòng, nên hãy tự viết trước để thấy rõ chỗ nào model quyết định và chỗ nào code quyết định. Cần dừng chờ người duyệt qua nhiều giờ thì framework bắt đầu đáng tiền.
+
 ## Tự kiểm tra
 
 1. Model gọi tool bằng cách nào? Ai thật sự chạy nó?

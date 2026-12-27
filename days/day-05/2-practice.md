@@ -1,78 +1,74 @@
-# Thực hành Ngày 5: Pipeline và gate cho model
+# Thực hành Ngày 5: Máy tự train lúc nửa đêm và đưa model hỏng lên
 
-Phần 2: MLOps · Đọc [lý thuyết](1-theory.md) trước · Cách làm việc với AI: xem [ROADMAP](../../ROADMAP.md#học-với-ai-mà-vẫn-hiểu-bản-chất)
+Phần 2: MLOps · Project: [Dự báo nhu cầu taxi](../../labs/ml-platform/README.md) · Khoảng 3 đến 4 giờ, theo ước lượng · Làm sau [lý thuyết](1-theory.md) và [trắc nghiệm](README.md#trắc-nghiệm-và-thực-hành-trên-web)
 
-| Bước | Việc | Phần | Thời gian ước lượng |
-| --- | --- | --- | --- |
-| [1](#bước-1-viết-flow) | Viết flow | Lõi | 75 phút |
-| [2](#bước-2-retry-và-lịch-chạy) | Retry và lịch chạy | Lõi | 30 phút |
-| [3](#bước-3-gate) | Gate champion và challenger | Lõi | 60 phút |
-| [4](#bước-4-phá) | Phá | Lõi | 40 phút |
-| [5](#bước-5-mở-rộng) | Batch dự đoán, ADR | Mở rộng | 75 phút |
+**Nỗi đau:** Bạn đặt lịch train lúc 2 giờ sáng cho rảnh tay. Sáng dậy, log toàn chữ OK. Tới trưa mới biết model đoán sai bét, vì dữ liệu đêm qua bị lệch.
 
-## Bước 1: Viết flow
+Ghi mọi con số vào `notes/pains.md` của project, mỗi ngày một mục. Đây là chất liệu để đi phỏng vấn.
 
-Trước khi nhờ AI, **tự vẽ DAG ra giấy**: mỗi bước nhận gì, trả gì, hỏng thì sao.
+## 1. Làm cách dễ nhất
 
 **Giao cho AI:**
 
-> Viết `demand/pipeline.py` bằng Prefect 3. Các task: tải, kiểm tra schema, tạo feature, train, đánh giá, gate, đăng ký. Dùng lại hàm có sẵn trong `demand`, không copy logic. Flow nhận danh sách tháng và ghi mọi thứ vào MLflow. Thêm lệnh `make pipeline MONTHS="2020-01 2020-02"`.
+> Trong `labs/ml-platform`, viết `scripts/nightly.sh`: tải dữ liệu, train, chép model mới đè lên model đang chạy, in OK sau mỗi bước. Viết đơn giản nhất có thể. Thêm cờ `--shuffle-labels` cho `demand.train` để xáo trộn nhãn, chỉ dùng cho bài tập.
 
-**Kiểm tra:** chạy `uv run prefect server start` ở một terminal, chạy pipeline ở terminal khác, rồi mở http://localhost:4200 xem từng bước tốn bao lâu. MAE phải khớp với `make train`.
+## 2. Để nó đau
 
-**Phải giải thích được:** bước nào lâu nhất? Nếu bước đánh giá lỗi thì có phải tải lại không?
+Đoán trước kết quả từng việc rồi mới chạy:
 
-## Bước 2: Retry và lịch chạy
-
-**Giao cho AI:**
-
-> Thêm retry chỉ cho task tải: tối đa 3 lần, chờ tăng dần, có jitter. Không retry khi gặp 404. Không retry ở task kiểm tra dữ liệu và gate. Cho flow chạy theo lịch hằng ngày lúc 2 giờ sáng giờ Việt Nam bằng `serve()`. Có test giả lập lỗi mạng hai lần rồi thành công, và test 404 chỉ gọi đúng một lần.
-
-**Lưu ý:** `serve()` là một tiến trình phải luôn chạy. Tắt terminal là hết lịch. Trong thực tế nó chạy trên một máy chủ.
-
-## Bước 3: Gate
-
-Viết ra **quy tắc bằng lời** trước, rồi mới giao:
-
-> Thêm task gate. Nạp champion hiện tại từ registry, chấm lại nó trên đúng tập test của challenger. Chỉ promote khi challenger thắng baseline, và MAE thấp hơn champion ít nhất 1%. Chưa có champion thì chỉ cần thắng baseline. Ghi quyết định, lý do và cả ba con số vào MLflow. Phần quyết định là một hàm thuần, không gọi mạng, để test được mọi trường hợp.
-
-**Kiểm tra:** hàm quyết định cần ít nhất năm test: chưa có champion, thắng rõ, thắng quá ít, thua champion, thua baseline.
-
-**Phải giải thích được:** cấu hình `max_iter=300, learning_rate=0.05` ra 3,46 so với 3,52. Có qua được mức 1% không? Tính tay rồi chạy để đối chiếu.
+1. Chạy với `--shuffle-labels`. Có bước nào báo lỗi không? Model nào đang được dùng?
+2. Tắt mạng giữa lúc tải. Script làm gì tiếp?
+3. Lấy một file dữ liệu dạng CSV thường, cắt mất nửa cuối, rồi đọc bằng pandas. Có báo lỗi không?
 
 <details>
-<summary>Đáp án</summary>
+<summary>Đáp án, xem sau khi đã tự trả lời</summary>
 
-(3,5174 − 3,4557) / 3,5174 là khoảng 1,75%, nên qua. Nếu đặt mức 2% thì không qua. Mức này là quyết định của bạn, và phải đặt **trước** khi nhìn kết quả.
+1. Không bước nào báo lỗi. MAE khoảng 11,9, tệ hơn nhiều so với baseline 4,19, mà model vẫn được đưa lên.
+3. Không. Mình đã thử với dữ liệu tháng 2/2020: file bị cắt vẫn đọc êm, chỉ còn 197.520 trên 398.632 dòng. File nén `.gz` bị cắt thì có báo lỗi, nên định dạng cũng quyết định bạn có biết mình đang đau hay không.
 
 </details>
 
-## Bước 4: Phá
+## 3. Chữa
 
-1. **Ngắt mạng lúc đang tải.** Xóa một file trong `data/raw`, chạy pipeline rồi tắt Wi-Fi. Xem số lần retry trên giao diện. Bật mạng lại, chạy lại. Không được có file cụt.
-2. **Xáo nhãn.** Nhờ AI thêm cờ `--shuffle-labels` chỉ dùng cho drill. MAE sẽ quanh 11,9. Gate phải từ chối và `champion` giữ nguyên.
-3. **Chạy pipeline hai lần liên tiếp.** Registry có thêm một version thừa không? `champion` có bị đổi vô cớ không?
+Tự viết **luật của cổng** bằng lời trước: thế nào thì model mới được thay model cũ? Rồi giao:
 
-## Bước 5: Mở rộng
+> Viết lại thành pipeline Prefect: tải, kiểm tra, tạo feature, train, chấm, gate, đăng ký. Chỉ retry bước tải, tối đa 3 lần, chờ tăng dần, có jitter, không retry 404. Kiểm tra số dòng so với tháng trước. Gate chấm lại model đang chạy trên cùng tập test, và áp dụng luật này: [dán luật của bạn]. Hàm quyết định của gate không gọi mạng và có test cho từng trường hợp. Gate từ chối thì giữ model cũ và ghi rõ lý do.
 
-**Batch.** Giao cho AI:
+## 4. Phá lại
 
-> Viết flow dự đoán 24 giờ tới cho 30 khu vực, ghi ra file Parquet theo ngày, chạy lại thì ghi đè đúng ngày đó. Tách phần tính `hour` và `day_of_week` thành một hàm dùng chung cho `data.py`, `api.py` và batch. Có test chứng minh API và batch ra cùng một số với cùng đầu vào.
+Lặp lại ba cú phá. Thêm một cú: chạy pipeline hai lần liên tiếp.
 
-**ADR.** Chọn orchestrator, có mẫu sẵn trong `docs/templates/adr.md`. Thêm phương án "cron và Makefile" và nói thật: với một pipeline, một người, cái nào đủ dùng?
+| | Trước | Sau |
+|---|---|---|
+| Nhãn bị xáo trộn | | |
+| Mất mạng lúc tải | | |
+| Dữ liệu thiếu một nửa | | |
+| Chạy hai lần, có version thừa không | | |
 
-## Ghi lại
+## Rút ra
 
-Trong `docs/metrics.md`: thời gian từng bước, số lần retry. Trong `notes/day-05.md`: chạy lại một bước hai lần có làm sai kết quả không? Trả lời cho **từng bước** trong pipeline của bạn.
+**Giải thích được:** gate từ chối model mới thì pipeline nên báo thất bại hay thành công?
 
-## Lỗi hay gặp
+<details>
+<summary>Đáp án, xem sau khi đã tự trả lời</summary>
 
-| Thấy | Nguyên nhân thường gặp |
-| --- | --- |
-| Flow chạy nhưng giao diện trống | Pipeline chưa trỏ vào server. Đặt `PREFECT_API_URL=http://127.0.0.1:4200/api` |
-| Lịch không chạy | Tiến trình `serve()` đã tắt, hoặc sai múi giờ |
-| Gate luôn cho qua | Đang so challenger với chính nó, vì alias đã bị đổi trước khi so |
-| Sửa code mà task vẫn trả kết quả cũ | Đang bật cache cho task |
+Pipeline đã làm đúng việc, nên không phải lỗi kỹ thuật và không được retry. Nhưng phải báo cho người biết là model không đổi, và vì sao.
+
+</details>
+
+**Thứ nó thay thế:** dậy sớm để kiểm tra xem đêm qua có ổn không.
+
+## Đi xa hơn
+
+- Đặt mức thắng tối thiểu là 1% rồi 2%. Cấu hình có MAE 3,46 có qua được model 3,52 không? Tính tay trước.
+- Tính sẵn dự đoán 24 giờ tới theo lô, chạy lại không sinh dòng trùng.
+
+## Hay kẹt
+
+| Thấy | Thường là do |
+|---|---|
+| Gate luôn cho qua | Alias đã đổi trước khi so, nên model mới đang so với chính nó |
+| Giao diện Prefect trống | Chưa đặt `PREFECT_API_URL` |
 
 ---
 

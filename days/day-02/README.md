@@ -25,36 +25,22 @@ Làm thẳng trên trình duyệt, không cần cài gì. Phần này cần đă
 - [crash-on-start](https://devopsforpeach.dev/challenges/crash-on-start/): Container vừa chạy đã chết.
 - [pipeline-lies](https://devopsforpeach.dev/challenges/pipeline-lies/): Pipeline hỏng mà vẫn báo thành công.
 
+## Thực hành trong project
+
+**Nỗi đau: Máy bạn chạy được, máy khác thì không.** Bạn gửi project cho một người bạn. Họ mất cả buổi vẫn chưa chạy được, trong khi máy bạn chạy ngon. Lỗi không nằm ở code, mà ở những thứ máy bạn có sẵn và không ai ghi lại.
+
+[Làm bài này](2-practice.md) trong project [Trợ lý tài liệu database](../../projects/02-knowledge-assistant.md), khoảng 3 đến 4 giờ:
+
+1. Làm theo cách dễ nhất.
+2. Để nó hỏng và ghi lại con số.
+3. Chữa, hiểu vì sao cách chữa có tác dụng.
+4. Phá lại đúng kiểu cũ, so trước với sau.
+
 ## Xong khi
 
 - Làm hết trắc nghiệm ở trên, câu sai thì đọc lại đúng phần đó.
+- `notes/pains.md` có số trước và sau của nỗi đau hôm nay.
 - Trả lời được bằng lời của mình: *Secret lọt vào một layer rồi bị xóa ở layer sau thì còn lộ không?*
-
-## Làm trên repo, không bắt buộc
-
-Phần này chạy trên máy bạn. Để dành tới khi project cần. Cách làm từng bước: [thực hành](2-practice.md).
-
-<details>
-<summary>Danh sách việc</summary>
-
-**Phần lõi**
-
-- Viết Dockerfile nhiều tầng, chạy bằng user thường, có healthcheck.
-- Viết `compose.yaml` chạy API cùng Prometheus và Grafana.
-- CI build image và đẩy lên GHCR với tag là commit SHA.
-
-**Phá và đo**
-
-- **Phá:** Đổi cổng trong image, tìm lỗi chỉ bằng `docker logs` và `docker inspect`. Sau đó làm hỏng một test và xem CI chặn PR.
-- **Đo**, ghi vào `docs/metrics.md`: Kích thước image trước và sau khi tối ưu, thời gian chạy CI.
-
-**Mở rộng**
-
-- Quét image bằng Trivy trong CI.
-- Thêm `pre-commit` chạy ruff.
-- Bật branch protection: phải qua PR và CI xanh.
-
-</details>
 
 ## Tra cứu thêm
 

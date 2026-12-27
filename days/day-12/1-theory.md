@@ -67,6 +67,42 @@ Chỉ đo số đầu thì cách dễ nhất là chặn tất cả. Một khách
 
 **Red team** là tự đóng vai kẻ tấn công. Mỗi lỗ hổng tìm ra phải thành **một test**, để nó không quay lại.
 
+## 6. Công nghệ trong bài
+
+### Canary token: chuỗi bẫy để biết đã lộ
+
+Đặt một chuỗi vô nghĩa, ví dụ `CANARY-7Q2X`, vào system prompt. Thấy nó trong câu trả lời là **chắc chắn** prompt đã lộ, và code kiểm tra được mà không cần người đọc. Không thấy thì **chưa chắc** an toàn, vì model có thể dịch hoặc diễn đạt lại. Tên giống canary của Ngày 6 nhưng là việc khác.
+
+### Dấu phân cách ngẫu nhiên
+
+Đặt tài liệu trong một khung để model phân biệt dữ liệu với chỉ dẫn. Dấu cố định thì kẻ tấn công viết luôn dấu đóng khung vào tài liệu, và phần sau đó trông như nằm ngoài khung. Dấu tạo ngẫu nhiên cho **từng request** thì họ không đoán trước được. Lớp này làm giảm rủi ro, không chặn được hẳn.
+
+### Kiểm tra đầu ra bằng code
+
+| Kiểm tra | Ngăn chuyện gì |
+| --- | --- |
+| Đúng schema, citation nằm trong đoạn đã đưa | Câu trả lời bịa nguồn |
+| Link chỉ thuộc tên miền cho phép | Dụ người dùng sang trang giả |
+| Không có HTML | Mã chạy trong trình duyệt của người đọc |
+| Không có lệnh kiểu tải về rồi chạy ngay | Biến trợ lý thành người phát tán |
+
+Đây là code thuần, nên test được trong CI với câu trả lời giả: nhanh, không tốn tiền, không chập chờn.
+
+**Giới hạn:** luật "không có số điện thoại lạ ngoài tài liệu" không bắt được số nằm trong **chính tài liệu bị cài cắm**. Vì vậy cần thêm lớp kiểm soát ở cửa nhập.
+
+### Danh sách tài liệu đã duyệt
+
+Lưu mã băm của từng file đã được người xem qua. Nội dung đổi thì mã băm đổi, và hệ thống không nạp cho tới khi có người duyệt lại. Để danh sách này trong git thì mọi thay đổi đều qua PR, có tên người duyệt.
+
+### promptfoo: để máy nghĩ câu tấn công
+
+**Chữa nỗi đau:** bạn chỉ nghĩ ra những kiểu tấn công mình đã biết.
+
+[promptfoo](https://github.com/promptfoo/promptfoo) là công cụ dòng lệnh mã nguồn mở để chấm và red team ứng dụng LLM, hiện thuộc OpenAI. Nó sinh nhiều câu tấn công theo nhóm, gửi vào ứng dụng của bạn rồi chấm.
+
+- Đặt trần số câu, vì mỗi câu là một lời gọi tốn tiền.
+- Nó tìm ra **ý tưởng**. Hãy chọn vài câu trúng nhất, đưa vào bộ test cố định của bạn để lần sau chạy lại được.
+
 ## Tự kiểm tra
 
 1. Vì sao không chữa dứt điểm prompt injection như SQL injection?

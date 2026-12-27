@@ -83,6 +83,39 @@ Mọi thứ bạn học quy về **một vòng lặp**, áp dụng cho ba loại
 
 Nếu chỉ nhớ một thứ sau 15 ngày, hãy nhớ bảng này. Gặp loại vật mới, bạn chỉ cần hỏi năm câu ở cột đầu.
 
+## 6. Công nghệ trong bài
+
+### Bộ đồ nghề khi có sự cố, và thứ tự dùng
+
+Hôm nay không có công cụ mới. Việc cần học là mở đúng thứ, đúng lúc:
+
+| Câu hỏi | Mở | Học ở |
+| --- | --- | --- |
+| Có hỏng thật không, bao nhiêu người? | Dashboard Grafana | Ngày 2, 7 |
+| Vừa đổi gì? | Lịch sử deploy, `PROMPT_VERSION`, alias của model | Ngày 3, 4, 14 |
+| Quay lại được không? | `rollback.sh`, dời alias, đổi biến | Ngày 3, 4, 14 |
+| Hỏng ở bước nào? | Trace trong Langfuse | Ngày 10 |
+| Vì sao? | Log, lọc theo `request_id` hoặc `trace_id` | Ngày 1 |
+| Nhà cung cấp có sao không? | Metric theo model, trạng thái cooldown | Ngày 11 |
+
+Để ý thứ tự: **quay lại** đứng trước **tìm nguyên nhân**.
+
+### Chaos engineering: chủ động phá
+
+Game day là dạng nhỏ của chaos engineering, tức cố tình gây lỗi để kiểm tra hệ thống và con người. Có ba điều để việc phá không thành sự cố thật:
+
+1. **Viết giả thuyết trước:** "tắt nhà cung cấp chính thì người dùng vẫn nhận được danh sách tài liệu".
+2. **Giới hạn phạm vi:** chỉ môi trường trên máy bạn.
+3. **Có sẵn cách hoàn tác** và thử nó trước khi phá.
+
+### Script gây lỗi cần có đôi
+
+Mỗi `N.sh` gây lỗi phải có `undo-N.sh`. Nhờ AI viết và không cho bạn xem thì mới giống thật. Chạy tải nhẹ suốt buổi, vì không có traffic thì metric không có gì để hiện.
+
+### PRR: danh sách hỏi trước khi mở cửa
+
+Production Readiness Review là bộ câu hỏi trước khi cho người dùng thật vào: ai trực, rollback mất bao lâu, cảnh báo dẫn tới runbook nào, hết tiền thì sao. Mục nào trả lời "không biết" chính là sự cố chưa xảy ra. Repo có sẵn [mẫu PRR](../../docs/templates/prr.md).
+
 ## Tự kiểm tra
 
 1. Vì sao rollback trước khi biết nguyên nhân?

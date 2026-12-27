@@ -24,40 +24,22 @@ Làm thẳng trên trình duyệt, không cần cài gì. Phần này cần đă
 - [friday-deploy](https://devopsforpeach.dev/challenges/friday-deploy/): Service chết sau một lần deploy.
 - [hotfix-drift](https://devopsforpeach.dev/challenges/hotfix-drift/): Có người sửa tay trên máy chủ.
 
+## Thực hành trong project
+
+**Nỗi đau: Bản mới hỏng và không có đường lui.** Tối thứ Sáu bạn đưa bản mới lên. Nó hỏng. Bản cũ đã bị ghi đè, và người dùng đang chờ trong lúc bạn sửa. Hôm nay bạn đếm xem mỗi phút lúng túng tốn bao nhiêu request.
+
+[Làm bài này](2-practice.md) trong project [Trợ lý tài liệu database](../../projects/02-knowledge-assistant.md), khoảng 3 đến 4 giờ:
+
+1. Làm theo cách dễ nhất.
+2. Để nó hỏng và ghi lại con số.
+3. Chữa, hiểu vì sao cách chữa có tác dụng.
+4. Phá lại đúng kiểu cũ, so trước với sau.
+
 ## Xong khi
 
 - Làm hết trắc nghiệm ở trên, câu sai thì đọc lại đúng phần đó.
+- `notes/pains.md` có số trước và sau của nỗi đau hôm nay.
 - Trả lời được bằng lời của mình: *Container chết lúc 2 giờ sáng: 5 phút đầu bạn xem gì?*
-
-## Làm trên repo, không bắt buộc
-
-Phần này chạy trên máy bạn. Để dành tới khi project cần. Cách làm từng bước: [thực hành](2-practice.md).
-
-<details>
-<summary>Danh sách việc</summary>
-
-**Phần lõi**
-
-- Deploy ra URL công khai, sau đó chạy smoke test.
-- Tự deploy khi merge vào `main`.
-- Viết `make rollback TAG=...` và một runbook ngắn.
-
-**Phá và đo**
-
-- **Phá:** Deploy một image thiếu biến môi trường, rollback, rồi viết postmortem 10 dòng.
-- **Đo**, ghi vào `docs/metrics.md`: Thời gian từ lúc merge tới lúc chạy thật, thời gian rollback.
-
-**Mở rộng**
-
-- Mô tả service bằng Terraform, chạy đủ `plan`, `apply`, `destroy`.
-- Ước tính chi phí mỗi tháng.
-- Viết ADR chọn nền tảng deploy.
-
-**Gate của phần này**
-
-- Đẩy một thay đổi lên `main` thì service tự cập nhật. Quay lại bản cũ được trong 5 phút.
-
-</details>
 
 ## Tra cứu thêm
 

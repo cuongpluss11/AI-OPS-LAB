@@ -21,36 +21,22 @@ Làm thẳng trên trình duyệt, không cần cài gì. Phần này cần đă
 
 - [latency-hunt](https://devopsforpeach.dev/challenges/latency-hunt/): Tìm endpoint lỗi trong access log, tính tỷ lệ lỗi.
 
+## Thực hành trong project
+
+**Nỗi đau: Trợ lý chậm, nhưng chậm ở bước nào?.** Người dùng than câu trả lời mất 6 giây. Bạn đoán do LLM, đổi sang model nhỏ hơn, và vẫn 6 giây. Bạn vừa tối ưu nhầm chỗ.
+
+[Làm bài này](2-practice.md) trong project [Trợ lý tài liệu database](../../projects/02-knowledge-assistant.md), khoảng 3 giờ:
+
+1. Làm theo cách dễ nhất.
+2. Để nó hỏng và ghi lại con số.
+3. Chữa, hiểu vì sao cách chữa có tác dụng.
+4. Phá lại đúng kiểu cũ, so trước với sau.
+
 ## Xong khi
 
 - Làm hết trắc nghiệm ở trên, câu sai thì đọc lại đúng phần đó.
+- `notes/pains.md` có số trước và sau của nỗi đau hôm nay.
 - Trả lời được bằng lời của mình: *Trace của một request LLM cần những span nào?*
-
-## Làm trên repo, không bắt buộc
-
-Phần này chạy trên máy bạn. Để dành tới khi project cần. Cách làm từng bước: [thực hành](2-practice.md).
-
-<details>
-<summary>Danh sách việc</summary>
-
-**Phần lõi**
-
-- Bọc hệ thống bằng API `/ask`.
-- Tạo span cho retrieval và gọi LLM, gửi tới Langfuse.
-- Ghi token, chi phí và độ trễ của từng request.
-
-**Phá và đo**
-
-- **Phá:** Thêm 3 giây vào bước retrieval. Xem trace có chỉ ra đúng bước chậm không.
-- **Đo**, ghi vào `docs/metrics.md`: p95, thời gian tới token đầu tiên, token và chi phí mỗi câu hỏi.
-
-**Mở rộng**
-
-- Che số điện thoại và email trước khi ghi trace.
-- Dashboard: p95, thời gian tới token đầu tiên, chi phí.
-- Thêm nút thích hoặc không thích, gắn với trace.
-
-</details>
 
 ## Tra cứu thêm
 

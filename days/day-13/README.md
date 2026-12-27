@@ -18,35 +18,22 @@ Làm thẳng trên trình duyệt, không cần cài gì. Phần này cần đă
 | Người duyệt | Dừng lại hỏi người, lưu trạng thái | [Bài đọc](https://aiops.devopsforpeach.dev/learn/agents/human-in-the-loop/) | [Trắc nghiệm, thực hành](https://aiops.devopsforpeach.dev/#agents-human-in-the-loop) |
 | MCP | Kiến trúc, viết server, bảo mật | [Bài đọc](https://aiops.devopsforpeach.dev/learn/agents/model-context-protocol/) | [Trắc nghiệm, thực hành](https://aiops.devopsforpeach.dev/#agents-model-context-protocol) |
 
+## Thực hành trong project
+
+**Nỗi đau: Cho trợ lý quyền chạy SQL, và nó xóa mất bảng.** Trả lời thôi thì chưa đủ, bạn muốn trợ lý tự xem database và đề xuất cách sửa. Bạn đưa nó một tool `run_sql`. Một câu nói mơ hồ của người dùng, và bảng `orders` biến mất.
+
+[Làm bài này](2-practice.md) trong project [Trợ lý tài liệu database](../../projects/02-knowledge-assistant.md), khoảng 4 giờ:
+
+1. Làm theo cách dễ nhất.
+2. Để nó hỏng và ghi lại con số.
+3. Chữa, hiểu vì sao cách chữa có tác dụng.
+4. Phá lại đúng kiểu cũ, so trước với sau.
+
 ## Xong khi
 
 - Làm hết trắc nghiệm ở trên, câu sai thì đọc lại đúng phần đó.
+- `notes/pains.md` có số trước và sau của nỗi đau hôm nay.
 - Trả lời được bằng lời của mình: *Excessive agency là gì? Bạn chặn nó ở lớp nào?*
-
-## Làm trên repo, không bắt buộc
-
-Phần này chạy trên máy bạn. Để dành tới khi project cần. Cách làm từng bước: [thực hành](2-practice.md).
-
-<details>
-<summary>Danh sách việc</summary>
-
-**Phần lõi**
-
-- Tự viết vòng lặp agent với 3 tool: tìm tài liệu, tra đơn hàng giả lập, tạo ticket.
-- Kiểm tra quyền trong code của tool. Tạo ticket phải có người duyệt.
-- Giới hạn số bước và chi phí mỗi việc.
-
-**Phá và đo**
-
-- **Phá:** Yêu cầu agent tra đơn hàng của người khác, rồi cho nó một việc không thể hoàn thành.
-- **Đo**, ghi vào `docs/metrics.md`: Tỷ lệ hoàn thành trên 10 việc, số bước và chi phí mỗi việc.
-
-**Mở rộng**
-
-- Chấm cả chuỗi bước trên 10 việc, không chỉ câu trả lời cuối.
-- Đưa các tool ra thành một MCP server.
-
-</details>
 
 ## Tra cứu thêm
 

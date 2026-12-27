@@ -64,6 +64,46 @@ Che bằng regex bắt được số điện thoại và email dạng thường 
 
 Giữ mọi trace thì tốn. Thường người ta giữ **tất cả trace bị lỗi hoặc chậm** và một phần trace bình thường. Muốn chọn theo kết quả thì phải đợi trace xong mới quyết định, gọi là **tail sampling**. Quyết định ngay từ đầu, gọi là head sampling, đơn giản hơn nhưng dễ vứt mất đúng cái cần xem. Trong lab, giữ hết.
 
+## 7. Công nghệ trong bài
+
+### OpenTelemetry: tách việc ghi khỏi nơi xem
+
+**Chữa nỗi đau:** code dính chặt vào một công cụ, muốn đổi thì phải sửa mọi nơi.
+
+| Phần | Vai trò |
+| --- | --- |
+| **SDK** | Tạo span trong code |
+| **Exporter** | Gửi span đi, hoặc in ra màn hình |
+| **OTLP** | Giao thức gửi chung. Nơi nhận nào hỗ trợ thì đều dùng được |
+| **Collector** | Trạm trung chuyển, không bắt buộc. Lọc và chia trace tới nhiều nơi |
+
+Span được gom rồi gửi theo lô ở nền, từ đó có hai hệ quả:
+
+- Nơi nhận sập thì `/ask` vẫn chạy bình thường. Đây là điều phải kiểm tra thật.
+- Chương trình ngắn tắt trước khi gửi xong thì **mất trace**. Phải gọi flush trước khi thoát.
+
+**Bẫy:** chuyển việc sang luồng khác hoặc tác vụ nền mà không mang theo context thì span con thành một trace rời.
+
+### Langfuse: nơi xem trace dành cho LLM
+
+Jaeger cũng vẽ được cây span. Langfuse thêm những thứ riêng cho LLM: token, chi phí, phiên bản prompt, điểm chấm, và gom câu bị chê thành bộ dữ liệu. Nó mã nguồn mở, có bản cloud và bản tự chạy, và nhận trace theo [OTLP](https://langfuse.com/integrations/native/opentelemetry).
+
+Chi phí hiện ra là **ước tính** theo bảng giá và tên model. Tên không khớp thì chi phí bằng 0. Thỉnh thoảng đối chiếu với trang thanh toán thật.
+
+### Mã lỗi của `/ask`
+
+| Mã | Nghĩa |
+| --- | --- |
+| **500** | Code của bạn hỏng |
+| **502** | Nhà cung cấp trả lỗi |
+| **504** | Nhà cung cấp quá lâu không trả lời |
+
+Trả đúng mã thì nhìn metric là biết nên gọi ai. Trả 500 cho mọi thứ thì bạn đi tìm lỗi trong code của mình trong khi lỗi ở nơi khác.
+
+### Che dữ liệu: vài chi tiết hay sót
+
+Cùng một số điện thoại có thể viết `0912 345 678`, `0912.345.678` hoặc `+84912345678`. Dữ liệu cá nhân còn hay lọt qua **thông báo lỗi**, vì traceback in kèm đầu vào. Ngược lại, đừng che nhầm `30.000 đồng`. Luôn test cả hai chiều.
+
 ## Tự kiểm tra
 
 1. Vì sao có metric và log rồi mà vẫn cần trace?

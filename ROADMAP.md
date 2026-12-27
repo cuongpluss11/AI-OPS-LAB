@@ -1,6 +1,6 @@
 # Roadmap
 
-**Đang làm:** [Trợ lý tài liệu database](projects/02-knowledge-assistant.md). Mỗi mốc đi theo ba bước: học lý thuyết, làm trắc nghiệm và thực hành trên web, rồi áp dụng vào project.
+**Đang làm:** [Trợ lý tài liệu database](projects/02-knowledge-assistant.md). Mỗi ngày đi theo ba bước: học lý thuyết, làm trắc nghiệm trên web, rồi thực hành trong project bằng cách gặp nỗi đau trước và chữa sau.
 
 ## Tám mốc của project
 
@@ -41,39 +41,41 @@ Dấu hiệu đang học sai: test xanh mà bạn không nói được test đó
 
 Mỗi bài có lý thuyết trong repo, kèm link tới đúng bài trắc nghiệm và thực hành trên [DevOps Peach](https://devopsforpeach.dev/) và [AIOps Peach](https://aiops.devopsforpeach.dev/), làm ngay trên trình duyệt. Học theo thứ tự cũng được, hoặc học đúng những bài mà mốc đang làm cần tới.
 
+Phần thực hành dùng hai project. **Trợ lý tài liệu database** đi suốt Ngày 1 đến 3 và 8 đến 15. **Dự báo nhu cầu taxi** dùng cho Ngày 4 đến 7, vì cần một model tự train. Trong mỗi project, bài sau thường dùng kết quả của bài trước.
+
 ### Phần 1: Nền tảng Ops
 
-| Ngày | Nội dung | Mục tiêu | Trắc nghiệm |
-|---|---|---|---|
-| [1](days/day-01/README.md) | API, log, metric | Hiểu Ops là gì, API hoạt động ra sao, và làm sao biết nó còn tốt. | [Làm](days/day-01/README.md#trắc-nghiệm-và-thực-hành-trên-web) |
-| [2](days/day-02/README.md) | Docker và CI | Mỗi commit được kiểm tra và đóng gói giống hệt nhau trên mọi máy. | [Làm](days/day-02/README.md#trắc-nghiệm-và-thực-hành-trên-web) |
-| [3](days/day-03/README.md) | Deploy, rollback, Terraform | Merge là lên mạng, hỏng là quay lại được. | [Làm](days/day-03/README.md#trắc-nghiệm-và-thực-hành-trên-web) |
+| Ngày | Nội dung | Nỗi đau sẽ gặp | Trắc nghiệm | Thực hành |
+|---|---|---|---|---|
+| [1](days/day-01/README.md) | API, log, metric | API báo lỗi cho người dùng mà bạn không biết gì | [Làm](days/day-01/README.md#trắc-nghiệm-và-thực-hành-trên-web) | [Làm](days/day-01/3-practice.md) |
+| [2](days/day-02/README.md) | Docker và CI | Máy bạn chạy được, máy khác thì không | [Làm](days/day-02/README.md#trắc-nghiệm-và-thực-hành-trên-web) | [Làm](days/day-02/2-practice.md) |
+| [3](days/day-03/README.md) | Deploy, rollback, Terraform | Bản mới hỏng và không có đường lui | [Làm](days/day-03/README.md#trắc-nghiệm-và-thực-hành-trên-web) | [Làm](days/day-03/2-practice.md) |
 
 **Gate:** Đẩy một thay đổi lên `main` thì service tự cập nhật. Quay lại bản cũ được trong 5 phút.
 
 ### Phần 2: MLOps
 
-| Ngày | Nội dung | Mục tiêu | Trắc nghiệm |
-|---|---|---|---|
-| [4](days/day-04/README.md) | Thí nghiệm, registry, dữ liệu | Mọi con số đều truy ngược được về code, tham số và dữ liệu. | [Làm](days/day-04/README.md#trắc-nghiệm-và-thực-hành-trên-web) |
-| [5](days/day-05/README.md) | Pipeline và gate cho model | Một lệnh chạy hết pipeline, model kém không lọt qua. | [Làm](days/day-05/README.md#trắc-nghiệm-và-thực-hành-trên-web) |
-| [6](days/day-06/README.md) | SLO, canary, shadow | Đưa model mới ra thật mà không đánh cược toàn bộ traffic. | [Làm](days/day-06/README.md#trắc-nghiệm-và-thực-hành-trên-web) |
-| [7](days/day-07/README.md) | Giám sát, drift, train lại | Biết model tệ đi trước khi người dùng báo. | [Làm](days/day-07/README.md#trắc-nghiệm-và-thực-hành-trên-web) |
+| Ngày | Nội dung | Nỗi đau sẽ gặp | Trắc nghiệm | Thực hành |
+|---|---|---|---|---|
+| [4](days/day-04/README.md) | Thí nghiệm, registry, dữ liệu | Con số đẹp hôm qua, hôm nay không làm lại được | [Làm](days/day-04/README.md#trắc-nghiệm-và-thực-hành-trên-web) | [Làm](days/day-04/2-practice.md) |
+| [5](days/day-05/README.md) | Pipeline và gate cho model | Máy tự train lúc nửa đêm và đưa model hỏng lên | [Làm](days/day-05/README.md#trắc-nghiệm-và-thực-hành-trên-web) | [Làm](days/day-05/2-practice.md) |
+| [6](days/day-06/README.md) | SLO, canary, shadow | Đổi model cho tất cả mọi người cùng một lúc | [Làm](days/day-06/README.md#trắc-nghiệm-và-thực-hành-trên-web) | [Làm](days/day-06/2-practice.md) |
+| [7](days/day-07/README.md) | Giám sát, drift, train lại | Mọi biểu đồ đều xanh, còn model thì đã hỏng | [Làm](days/day-07/README.md#trắc-nghiệm-và-thực-hành-trên-web) | [Làm](days/day-07/2-practice.md) |
 
 **Gate:** Dùng dữ liệu tháng 4/2020 thì alert bắn, model được train lại, model kém bị chặn. Rubric từ 8/16.
 
 ### Phần 3: LLMOps
 
-| Ngày | Nội dung | Mục tiêu | Trắc nghiệm |
-|---|---|---|---|
-| [8](days/day-08/README.md) | RAG baseline, đo trước | Có câu trả lời kèm trích dẫn và có số đo. | [Làm](days/day-08/README.md#trắc-nghiệm-và-thực-hành-trên-web) |
-| [9](days/day-09/README.md) | Cải thiện retrieval, chấm câu trả lời | Mỗi thay đổi có con số trước và sau. | [Làm](days/day-09/README.md#trắc-nghiệm-và-thực-hành-trên-web) |
-| [10](days/day-10/README.md) | Tracing | Mở một câu trả lời sai và thấy ngay bước gây lỗi. | [Làm](days/day-10/README.md#trắc-nghiệm-và-thực-hành-trên-web) |
-| [11](days/day-11/README.md) | Gateway, độ tin cậy, chi phí | Provider sập thì người dùng vẫn được trả lời. | [Làm](days/day-11/README.md#trắc-nghiệm-và-thực-hành-trên-web) |
-| [12](days/day-12/README.md) | Bảo mật và red team | Tìm ra lỗ hổng trước khi người khác tìm ra. | [Làm](days/day-12/README.md#trắc-nghiệm-và-thực-hành-trên-web) |
-| [13](days/day-13/README.md) | Agent, MCP, quyền dùng tool | Agent làm được việc nhưng không vượt quyền. | [Làm](days/day-13/README.md#trắc-nghiệm-và-thực-hành-trên-web) |
-| [14](days/day-14/README.md) | Release LLM, fine-tune, vLLM | Đổi prompt hay model cũng an toàn như đổi code. | [Làm](days/day-14/README.md#trắc-nghiệm-và-thực-hành-trên-web) |
-| [15](days/day-15/README.md) | Game day và tổng ôn | Chứng minh bạn vận hành được trước khi bắt tay vào project. | [Làm](days/day-15/README.md#trắc-nghiệm-và-thực-hành-trên-web) |
+| Ngày | Nội dung | Nỗi đau sẽ gặp | Trắc nghiệm | Thực hành |
+|---|---|---|---|---|
+| [8](days/day-08/README.md) | RAG baseline, đo trước | LLM trả lời sai với giọng rất chắc chắn | [Làm](days/day-08/README.md#trắc-nghiệm-và-thực-hành-trên-web) | [Làm](days/day-08/2-practice.md) |
+| [9](days/day-09/README.md) | Cải thiện retrieval, chấm câu trả lời | Sửa xong thấy "có vẻ hay hơn", thật ra tệ đi | [Làm](days/day-09/README.md#trắc-nghiệm-và-thực-hành-trên-web) | [Làm](days/day-09/2-practice.md) |
+| [10](days/day-10/README.md) | Tracing | Trợ lý chậm, nhưng chậm ở bước nào? | [Làm](days/day-10/README.md#trắc-nghiệm-và-thực-hành-trên-web) | [Làm](days/day-10/2-practice.md) |
+| [11](days/day-11/README.md) | Gateway, độ tin cậy, chi phí | Nhà cung cấp LLM treo và kéo sập cả hệ thống | [Làm](days/day-11/README.md#trắc-nghiệm-và-thực-hành-trên-web) | [Làm](days/day-11/2-practice.md) |
+| [12](days/day-12/README.md) | Bảo mật và red team | Tài liệu của bạn quay lại lừa người dùng | [Làm](days/day-12/README.md#trắc-nghiệm-và-thực-hành-trên-web) | [Làm](days/day-12/2-practice.md) |
+| [13](days/day-13/README.md) | Agent, MCP, quyền dùng tool | Cho trợ lý quyền chạy SQL, và nó xóa mất bảng | [Làm](days/day-13/README.md#trắc-nghiệm-và-thực-hành-trên-web) | [Làm](days/day-13/2-practice.md) |
+| [14](days/day-14/README.md) | Release LLM, fine-tune, vLLM | Sửa một câu trong prompt, hỏng những câu không ngờ tới | [Làm](days/day-14/README.md#trắc-nghiệm-và-thực-hành-trên-web) | [Làm](days/day-14/2-practice.md) |
+| [15](days/day-15/README.md) | Game day và tổng ôn | Có đủ đồ nghề mà vẫn luống cuống khi có sự cố | [Làm](days/day-15/README.md#trắc-nghiệm-và-thực-hành-trên-web) | [Làm](days/day-15/2-practice.md) |
 
 **Gate:** Tìm được nguyên nhân một câu trả lời sai bằng trace. Injection bị chặn. Provider sập thì vẫn trả lời được. Rubric từ 10/16.
 

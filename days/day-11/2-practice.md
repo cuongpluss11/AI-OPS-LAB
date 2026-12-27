@@ -1,75 +1,77 @@
-# Thực hành Ngày 11: Gateway, độ tin cậy, chi phí
+# Thực hành Ngày 11: Nhà cung cấp LLM treo và kéo sập cả hệ thống
 
-Phần 3: LLMOps · Đọc [lý thuyết](1-theory.md) trước · Cách làm việc với AI: xem [ROADMAP](../../ROADMAP.md#học-với-ai-mà-vẫn-hiểu-bản-chất)
+Phần 3: LLMOps · Project: [Trợ lý tài liệu database](../../projects/02-knowledge-assistant.md) · Khoảng 3 đến 4 giờ, theo ước lượng · Làm sau [lý thuyết](1-theory.md) và [trắc nghiệm](README.md#trắc-nghiệm-và-thực-hành-trên-web)
 
-| Bước | Việc | Phần | Thời gian ước lượng |
-| --- | --- | --- | --- |
-| [1](#bước-1-gọi-qua-litellm-có-dự-phòng) | Gọi qua LiteLLM, có dự phòng | Lõi | 75 phút |
-| [2](#bước-2-đặt-giới-hạn) | Đặt giới hạn | Lõi | 45 phút |
-| [3](#bước-3-cost-model) | Cost model | Lõi | 40 phút |
-| [4](#bước-4-phá) | Phá: cắt nhà cung cấp chính | Lõi | 40 phút |
-| [5](#bước-5-mở-rộng) | Cache, routing | Mở rộng | 90 phút |
+**Nỗi đau:** Nhà cung cấp LLM không chết, họ chỉ chậm. Vài phút sau, cả những trang không dùng LLM của bạn cũng đứng. Cùng tuần đó, một vòng lặp lỗi đốt hết tiền API trong một đêm.
 
-## Bước 1: Gọi qua LiteLLM, có dự phòng
+Ghi mọi con số vào `notes/pains.md` của project, mỗi ngày một mục. Đây là chất liệu để đi phỏng vấn.
 
-**Tự tính trước:** người dùng chờ tối đa 15 giây. Bạn chia cho timeout, số lần thử lại và model dự phòng thế nào? Viết ra giấy.
+## 1. Làm cách dễ nhất
+
+Kiểm tra lời gọi LLM trong `/ask`: nếu bạn chưa từng đặt timeout thì đang dùng giá trị mặc định của thư viện, có khi rất dài.
 
 **Giao cho AI:**
 
-> Thay lời gọi LLM trong `labs/llm-assistant` bằng LiteLLM Router. Model chính và dự phòng thuộc hai nhà cung cấp khác nhau, lấy từ cấu hình. Dùng ngân sách thời gian này: [dán phép chia của bạn]. Chỉ retry với 429, 5xx và timeout. Tắt retry của SDK bên dưới để không bị nhân số lần gọi. Cả hai model đều lỗi thì trả về danh sách đoạn tài liệu liên quan kèm lời xin lỗi, mã 200 và `degraded: true`. Trace ghi rõ model nào đã trả lời và đã thử mấy lần. Khóa phiên bản LiteLLM trong `uv.lock`.
+> Viết `scripts/fake_llm.py`, một nhà cung cấp LLM giả chạy trên máy, có ba chế độ: trả lời bình thường, trả lỗi 500, và nhận kết nối rồi im lặng 60 giây. Cho `/ask` đổi địa chỉ nhà cung cấp bằng biến môi trường. Tạm bỏ timeout của lời gọi LLM.
 
-**Kiểm tra:** test với LLM giả cho các trường hợp: chính ổn; chính lỗi 500 rồi dự phòng trả lời; chính treo; lỗi 401 thì không retry; cả hai lỗi. **Đếm số lời gọi thật** trong từng trường hợp.
+## 2. Để nó đau
 
-Chạy golden set trên **riêng model dự phòng** và ghi điểm lại.
+Đặt nhà cung cấp giả ở chế độ im lặng. Gửi 30 rồi 60 câu hỏi cùng lúc. Trong lúc đó, gọi `/health`. **Đoán trước:** `/health` không gọi LLM, vậy có bị ảnh hưởng không?
 
-**Phải giải thích được:** chỉ có một nhà cung cấp thì dự phòng bằng gì? Gợi ý: một model nhỏ chạy tại máy, hoặc dùng thẳng nấc cuối là trả tài liệu.
+Lặp lại với chế độ lỗi 500. Lần nào người dùng khổ hơn?
 
-## Bước 2: Đặt giới hạn
+<details>
+<summary>Đáp án, xem sau khi đã tự trả lời</summary>
 
-**Giao cho AI:**
+Mình đã thử với một API FastAPI nhỏ viết bằng hàm `def` thường: 30 câu đang treo thì `/health` vẫn nhanh. Tới 60 câu thì `/health` cũng không trả lời sau 8 giây. FastAPI chạy hàm `def` trong một nhóm luồng có giới hạn, và các câu bị treo đã chiếm hết. Đặt timeout 2 giây thì `/health` trả lời lại bình thường.
 
-> Thêm giới hạn cho `/ask`: `max_tokens` cho câu trả lời, số request mỗi phút theo IP hoặc key, ngân sách USD theo ngày cho cả hệ thống. Vượt số request thì trả 429 kèm `Retry-After`. Hết ngân sách thì chuyển sang chế độ trả tài liệu. Kiểm tra ngân sách trước khi gọi, cộng dồn chi phí sau khi gọi. Có metric cho số tiền đã dùng trong ngày.
+Lỗi 500 thì trả về ngay, nên hệ thống không bị nghẽn.
 
-Nếu dùng LiteLLM proxy thì nó có sẵn [ngân sách theo key và theo người dùng](https://docs.litellm.ai/docs/proxy/budgets), nhưng cần một database.
+</details>
 
-**Phải giải thích được:** 50 request cùng tới lúc ngân sách còn 0,01 USD thì sao? Vượt một chút có chấp nhận được không?
+## 3. Chữa
 
-## Bước 3: Cost model
+Người dùng chờ tối đa 15 giây. Tự chia số đó cho timeout, số lần thử lại và model dự phòng. Rồi giao:
 
-Tự làm, theo `docs/templates/cost-model.md`. Lấy số token trung bình **thật** từ trace Ngày 10 và giá từ trang của nhà cung cấp, ghi kèm ngày xem giá. Tính cho 1.000 câu hỏi mỗi ngày, rồi trả lời:
+> Đưa mọi lời gọi LLM qua LiteLLM Router, có model dự phòng ở nhà cung cấp khác. Dùng cách chia thời gian này: [dán phép chia]. Chỉ thử lại với 429, 5xx và timeout, ở đúng một tầng. Cả hai cùng lỗi thì trả 3 đoạn tài liệu liên quan kèm lời xin lỗi. Thêm giới hạn request mỗi phút, `max_tokens`, và ngân sách USD theo ngày được kiểm tra trước khi gọi. Test đếm số lời gọi thật trong từng trường hợp.
 
-1. Khoản nào lớn nhất: token vào hay token ra?
-2. Đổi k từ 3 xuống 2 thì tiết kiệm bao nhiêu, và hit rate mất bao nhiêu?
-3. Lượng dùng tăng gấp 10 thì cái gì gãy trước: tiền hay hạn mức request?
+## 4. Phá lại
 
-## Bước 4: Phá
+| | Trước | Sau |
+|---|---|---|
+| `/health` khi 60 câu đang treo | | |
+| Người dùng nhận được gì khi nhà cung cấp treo | | |
+| Số lời gọi thật cho một câu hỏi khi có lỗi | | |
+| Vòng lặp gọi 1.000 câu tốn bao nhiêu tiền | | |
 
-1. Chạy Locust vào `/ask` ở mức thấp, 1 đến 2 request mỗi giây, dùng LLM giả hoặc ngân sách rất nhỏ.
-2. Đang chạy thì đổi địa chỉ của nhà cung cấp chính sang một cổng không có ai nghe. Ghi: bao nhiêu request lỗi, p95 đổi ra sao, chuyển sang dự phòng mất bao lâu.
-3. Làm lại, nhưng lần này nhà cung cấp chính **treo** 60 giây thay vì từ chối. So hai lần. Lần nào người dùng khổ hơn?
-4. Khôi phục. Hệ thống có tự quay về model chính không, sau bao lâu?
+Dùng nhà cung cấp giả cho dòng cuối, và nhân với giá thật.
 
-## Bước 5: Mở rộng
+## Rút ra
 
-- **Cache:** giao cho AI cache câu trùng sau khi chuẩn hóa chữ hoa, khoảng trắng. Hết hạn sau 1 giờ, khóa gồm phiên bản prompt, model và mã băm của `data/kb`. Test: sửa một file trong `data/kb` thì cache cũ không được dùng nữa. Không cache câu trả lời `degraded`.
-- **Routing:** câu ngắn và có điểm tìm kiếm cao thì dùng model nhỏ. Chạy golden set và lập bảng: chi phí giảm bao nhiêu, sai thêm mấy câu?
+**Giải thích được:** retry có thể làm sự cố nặng hơn như thế nào?
 
-## Ghi lại
+<details>
+<summary>Đáp án, xem sau khi đã tự trả lời</summary>
 
-Trong `docs/metrics.md`: chi phí mỗi 1.000 request, tỷ lệ cache trúng, số request lỗi lúc cắt nhà cung cấp. Trong `notes/day-11.md`: retry có thể làm sự cố nặng hơn như thế nào?
+Ba tầng, mỗi tầng gọi tối đa 3 lần thì một cú bấm thành 27 lời gọi vào một máy chủ đang yếu. Với LLM còn mất tiền cho những lần đã sinh chữ mà bạn không nhận được.
 
-## Liên hệ với môn Kiến trúc phần mềm
+</details>
 
-Retry, Circuit Breaker, Throttling, Gateway Routing, Gateway Offloading đều xuất hiện trong bài này. Làm xong là có ví dụ của chính mình để kể khi thi vấn đáp.
+**Thứ nó thay thế:** hy vọng nhà cung cấp không bao giờ có sự cố.
 
-## Lỗi hay gặp
+**Liên hệ KTPM:** Retry, Circuit Breaker, Throttling và Gateway Routing đều nằm trong bài này.
 
-| Thấy | Nguyên nhân thường gặp |
-| --- | --- |
-| Số lời gọi nhiều hơn dự tính | Cả SDK lẫn Router cùng retry |
-| Không bao giờ chuyển sang dự phòng | Tên trong `fallbacks` không khớp `model_name` |
-| Chuyển dự phòng nhưng rất chậm | Timeout một lần gọi quá dài, thử lại hết rồi mới chuyển |
-| Dự phòng trả lời sai định dạng | Prompt hoặc structured output chưa thử với model đó |
+## Đi xa hơn
+
+- Chạy golden set trên riêng model dự phòng. Nó kém hơn bao nhiêu?
+- Thêm cache, rồi sửa một trang tài liệu. Cache có trả lại câu cũ không?
+
+## Hay kẹt
+
+| Thấy | Thường là do |
+|---|---|
+| Số lời gọi nhiều hơn dự tính | Cả SDK lẫn Router cùng thử lại |
+| Chuyển dự phòng rất chậm | Timeout của một lần gọi quá dài |
 
 ---
 

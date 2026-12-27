@@ -1,85 +1,76 @@
-# Thực hành Ngày 4: Thí nghiệm, registry, dữ liệu
+# Thực hành Ngày 4: Con số đẹp hôm qua, hôm nay không làm lại được
 
-Phần 2: MLOps · Đọc [lý thuyết](1-theory.md) trước · Cách làm việc với AI: xem [ROADMAP](../../ROADMAP.md#học-với-ai-mà-vẫn-hiểu-bản-chất)
+Phần 2: MLOps · Project: [Dự báo nhu cầu taxi](../../labs/ml-platform/README.md) · Khoảng 3 giờ, theo ước lượng · Làm sau [lý thuyết](1-theory.md) và [trắc nghiệm](README.md#trắc-nghiệm-và-thực-hành-trên-web)
 
-| Bước | Việc | Phần | Thời gian ước lượng |
-| --- | --- | --- | --- |
-| [1](#bước-1-ghi-thí-nghiệm-vào-mlflow) | Ghi thí nghiệm vào MLflow | Lõi | 60 phút |
-| [2](#bước-2-registry-và-alias) | Registry và alias | Lõi | 60 phút |
-| [3](#bước-3-kiểm-tra-dữ-liệu) | Kiểm tra dữ liệu | Lõi | 45 phút |
-| [4](#bước-4-phá) | Phá | Lõi | 30 phút |
-| [5](#bước-5-mở-rộng) | DVC, model card | Mở rộng | 90 phút |
+**Nỗi đau:** Tuần trước bạn báo cáo MAE 3,46. Hôm nay sếp hỏi: "Model nào, dữ liệu nào, tham số gì?" Bạn mở máy ra và chỉ thấy đúng một file `model.joblib`.
 
-## Bước 1: Ghi thí nghiệm vào MLflow
+Ghi mọi con số vào `notes/pains.md` của project, mỗi ngày một mục. Đây là chất liệu để đi phỏng vấn.
 
-**Giao cho AI:**
+## 1. Làm cách dễ nhất
 
-> Trong `labs/ml-platform`, sửa `demand.train` để ghi vào MLflow: tham số model, danh sách tháng, mã băm SHA-256 của từng file dữ liệu, commit SHA, có thay đổi chưa commit hay không, MAE của model và baseline, và model kèm signature. Cho phép truyền `max_iter`, `learning_rate`, `max_leaf_nodes` từ dòng lệnh. Tracking URI lấy từ biến `MLFLOW_TRACKING_URI`. Không đổi kết quả của cấu hình mặc định.
+Trong `labs/ml-platform`, chạy `make setup` và `make train`. Rồi **sửa thẳng** trong `train.py` và chạy lại, lần lượt với từng cấu hình:
 
-Chạy server ở một terminal riêng:
+| Lần | Tham số của model |
+|---|---|
+| 1 | Giữ nguyên |
+| 2 | `max_leaf_nodes=7` |
+| 3 | `max_iter=300, learning_rate=0.05` |
+| 4 | Tự bạn nghĩ ra một cấu hình |
 
-```bash
-cd labs/ml-platform
-uv run mlflow server --backend-store-uri sqlite:///mlflow.db --port 5000
-```
+Không ghi chép gì cả.
 
-Registry cần lưu bằng database, nên mới có `sqlite:///mlflow.db`. File này đã nằm trong `.gitignore`.
+## 2. Để nó đau
 
-Train ba cấu hình trong bảng ở bài lý thuyết. Mở http://localhost:5000, chọn cả ba run rồi bấm **Compare**.
+Nghỉ ít nhất một tiếng, hoặc để sang hôm sau. Rồi trả lời mà không train lại:
 
-**Kiểm tra:** cấu hình mặc định phải ra khoảng 3,52. Lệch thì tìm nguyên nhân trước khi làm tiếp.
+1. File `model.joblib` hiện tại là của lần nào?
+2. Lần tốt nhất có MAE bao nhiêu, tham số gì?
+3. Đưa lại đúng model của lần 3 vào chạy trong 2 phút. Được không?
 
-**Phải giải thích được:** vì sao phải ghi cả việc "có thay đổi chưa commit"? Nếu thiếu nó thì commit SHA nói dối bạn trong trường hợp nào?
+Thử thêm một cú đau âm thầm: sửa vài nghìn dòng trong bản sao dữ liệu thành khu vực `999` rồi train. Có lỗi nào hiện ra không?
 
-## Bước 2: Registry và alias
+## 3. Chữa
 
 **Giao cho AI:**
 
-> Viết lệnh `python -m demand.registry register <run_id>` và `python -m demand.registry promote <version>`, lệnh sau dời alias `champion` của model `demand`. In ra version cũ và mới. Sửa API: nếu có biến `MODEL_URI` thì nạp từ MLflow, không có thì nạp file như cũ. API phải cho biết đang dùng version nào, qua `/health` và qua một metric.
+> Sửa `demand.train` để ghi mỗi lần chạy vào MLflow: tham số, tháng dữ liệu, mã băm từng file, commit SHA, có thay đổi chưa commit hay không, MAE của model và baseline, và model. Nhận tham số từ dòng lệnh. Viết lệnh đăng ký model và dời alias `champion`. API nạp model qua alias và báo version ở `/health`. Thêm schema Pandera kiểm tra dữ liệu trước khi train.
 
-**Kiểm tra:**
+Chạy server bằng `uv run mlflow server --backend-store-uri sqlite:///mlflow.db --port 5000`.
 
-1. Đăng ký cả ba model, promote bản tốt nhất.
-2. Chạy API với `MODEL_URI=models:/demand@champion`, xem `/health` báo version nào.
-3. Promote bản khác. Gọi `/health` ngay: vẫn là bản cũ. Khởi động lại API: thành bản mới.
+## 4. Phá lại
 
-**Lựa chọn cần cân nhắc:** registry đang ở máy bạn, còn API trên Cloud Run không thấy nó. Vì vậy bản trên cloud vẫn dùng model đóng trong image. Muốn cloud dùng alias thì phải đưa MLflow server và nơi chứa model lên mạng, có đăng nhập. Ghi lại sự khác nhau này, nó là câu trả lời hay khi phỏng vấn.
+Train lại bốn cấu hình qua MLflow, rồi trả lời lại ba câu ở bước 2. Đưa lại dữ liệu có khu vực `999`.
 
-## Bước 3: Kiểm tra dữ liệu
+| | Trước | Sau |
+|---|---|---|
+| Biết model đang chạy là lần nào | | |
+| Thời gian đưa lại model của lần 3 | | |
+| Dữ liệu hỏng bị chặn ở đâu | | |
 
-**Giao cho AI:**
+## Rút ra
 
-> Thêm `demand/schema.py` dùng Pandera. Schema cho bảng chuyến đi: đủ cột, đúng kiểu, `zone_id` từ 1 đến 265. Schema cho bảng feature: số chuyến và các lag không âm, không null, không trùng cặp khu vực và giờ, mỗi khu vực đủ mọi giờ. Kiểm tra ngay sau khi tải và ngay trước khi train. Báo hết lỗi trong một lần thay vì dừng ở lỗi đầu. Có test cho từng luật, mỗi test đưa vào dữ liệu hỏng đúng một kiểu.
+**Giải thích được:** vì sao phải ghi cả "có thay đổi chưa commit"?
 
-**Kiểm tra:** dữ liệu thật tháng 1 và 2/2020 phải qua được. Nếu không qua, xem dữ liệu trước, đừng vội nới luật.
+<details>
+<summary>Đáp án, xem sau khi đã tự trả lời</summary>
 
-**Tự nghĩ:** luật nào nên làm dừng pipeline, luật nào chỉ nên cảnh báo?
+Nếu bạn sửa code mà chưa commit, commit SHA vẫn là bản cũ. Người khác lấy đúng SHA đó về sẽ ra kết quả khác, và không hiểu vì sao.
 
-## Bước 4: Phá
+</details>
 
-| Phá | Đoán trước | Đạt khi |
-| --- | --- | --- |
-| Promote model `max_leaf_nodes=7` | API có báo lỗi gì không? | Không lỗi gì cả, chỉ dự đoán kém hơn. Khôi phục bằng một lệnh promote và khởi động lại, không build lại |
-| Copy file thô ra chỗ khác, xóa cột `PULocationID` | Hỏng ở bước nào? | Dừng trước khi train, lỗi nói rõ thiếu cột nào |
-| Sửa vài `zone_id` thành 999 | Model có biết không? | Schema chặn. Tắt schema thì mọi thứ vẫn chạy êm, và đó mới là điều đáng sợ |
+**Thứ nó thay thế:** tên file kiểu `model_final_v2_that.joblib`.
 
-## Bước 5: Mở rộng
+## Đi xa hơn
 
-- **DVC:** đưa `data/raw` và ba bước tải, train, đánh giá vào `dvc.yaml`. Chạy `dvc repro` hai lần: lần hai phải bỏ qua hết. Ép chạy lại bằng `dvc repro -f` rồi so MAE. Cùng máy, cùng môi trường thì chênh lệch phải bằng 0.
-- **Model card:** theo `docs/templates/model-card.md`. Phần quan trọng nhất là **khi nào không nên dùng**: model chỉ học hai tháng đầu 2020, chỉ 30 khu vực đông nhất, không biết ngày lễ.
+- Chia dữ liệu ngẫu nhiên thay vì theo thời gian rồi xem MAE. Con số đẹp hơn có đáng tin không?
+- Quản lý phiên bản dữ liệu bằng DVC.
 
-## Ghi lại
+## Hay kẹt
 
-Trong `docs/metrics.md`: MAE của ba cấu hình kèm run ID. Trong `notes/day-04.md`: vì sao chia dữ liệu theo thời gian, không chia ngẫu nhiên? Tự làm thí nghiệm chia ngẫu nhiên và ghi MAE ra để có bằng chứng.
-
-## Lỗi hay gặp
-
-| Thấy | Nguyên nhân thường gặp |
-| --- | --- |
-| API không tìm thấy `demand@champion` | Chưa promote, hoặc API thiếu `MLFLOW_TRACKING_URI` nên nhìn vào kho khác |
-| Run hiện ra nhưng không có model | Bước ghi model bị lỗi. Đọc log của lệnh train |
-| Nạp model báo khác phiên bản scikit-learn | Môi trường train khác môi trường chạy. Dùng chung `uv.lock` |
-| Schema báo quá nhiều lỗi | Đếm theo loại lỗi trước, thường chỉ có một nguyên nhân |
+| Thấy | Thường là do |
+|---|---|
+| Dời alias mà API vẫn dùng model cũ | API nạp model lúc khởi động. Khởi động lại |
+| API không thấy `demand@champion` | Thiếu biến `MLFLOW_TRACKING_URI` |
 
 ---
 

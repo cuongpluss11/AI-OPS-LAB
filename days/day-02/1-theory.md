@@ -95,6 +95,46 @@ CI giữ quyền đẩy image và deploy. Mỗi action bạn dùng là code củ
 - Ghim action của bên thứ ba bằng **commit SHA đầy đủ**.
 - Mỗi job chỉ được cấp quyền tối thiểu.
 
+## 6. Công nghệ trong bài
+
+### Compose: chạy cả nhóm container bằng một file
+
+**Chữa nỗi đau:** phải nhớ và gõ ba lệnh `docker run` dài, đúng thứ tự.
+
+`compose.yaml` mô tả các **service**, và Compose tự tạo một mạng chung để chúng gọi nhau bằng tên. Dữ liệu cần giữ thì đặt vào **volume**, nếu không, xóa container là mất. Compose hợp với một máy. Nhiều máy, tự thay máy hỏng thì là việc của Kubernetes.
+
+### Prometheus và PromQL: hỏi số liệu theo thời gian
+
+Prometheus lưu số liệu theo thời gian, PromQL là ngôn ngữ để hỏi. Hai câu dùng gần như mọi ngày:
+
+```text
+sum by (status) (rate(http_requests_total[1m]))
+histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[1m])))
+```
+
+- **`rate()`** đổi "tổng từ trước tới nay" thành "mỗi giây bao nhiêu". Vẽ thẳng một counter chỉ thấy đường đi lên. `rate()` cũng tự xử lý lúc API khởi động lại và counter về 0.
+- **`histogram_quantile`** ước lượng p95 từ các khoảng. Khoảng chia thưa thì ước lượng lệch.
+
+### Grafana: vẽ, không lưu
+
+Grafana hỏi Prometheus rồi vẽ biểu đồ. Vẽ bằng tay thì xóa container là mất dashboard, nên hãy xuất ra JSON và để trong repo. Cách đó gọi là **provisioning**.
+
+### GitHub Actions và GHCR
+
+| Từ | Nghĩa |
+| --- | --- |
+| **Workflow** | Một file YAML, chạy khi có sự kiện như push hay PR |
+| **Job** | Một nhóm bước chạy trên một máy sạch. Các job chạy song song, trừ khi khai báo `needs` |
+| **Action** | Bước làm sẵn của người khác. Là code lạ, nên ghim bằng SHA |
+| **`GITHUB_TOKEN`** | Chìa khóa tạm GitHub cấp cho mỗi job. Chỉ xin đúng quyền cần |
+| **GHCR** | Kho image của GitHub, đẩy lên bằng quyền `packages: write` |
+
+### Trivy, pre-commit, branch protection: ba lớp chặn
+
+- **Trivy** quét image để tìm gói có lỗ hổng đã biết. Báo cáo thường dài. Hãy hỏi ba câu: đã có bản vá chưa, nằm trong gói nào, app có dùng tới không?
+- **pre-commit** chạy lint trước mỗi commit trên máy bạn. Nhanh, nhưng ai cũng bỏ qua được bằng `--no-verify`.
+- **Branch protection** bắt mọi thay đổi vào `main` phải qua PR và CI xanh. Đây mới là lớp không bỏ qua được theo thói quen.
+
 ## Tự kiểm tra
 
 1. Image và container khác nhau ở đâu?

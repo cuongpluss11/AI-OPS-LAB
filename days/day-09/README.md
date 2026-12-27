@@ -18,36 +18,22 @@ Làm thẳng trên trình duyệt, không cần cài gì. Phần này cần đă
 | Re-ranking | Xếp lại kết quả tìm được | [Bài đọc](https://aiops.devopsforpeach.dev/learn/rag-optimization/post-retrieval/) | [Trắc nghiệm, thực hành](https://aiops.devopsforpeach.dev/#rag-optimization-post-retrieval) |
 | Chấm bằng Ragas | Faithfulness, số đo retrieval, LLM judge | [Bài đọc](https://aiops.devopsforpeach.dev/learn/llmops/evaluation-metrics/) | [Trắc nghiệm, thực hành](https://aiops.devopsforpeach.dev/#llmops-evaluation-metrics) |
 
+## Thực hành trong project
+
+**Nỗi đau: Sửa xong thấy "có vẻ hay hơn", thật ra tệ đi.** Bạn chỉnh vài thứ, thử ba câu, thấy ổn và đưa lên. Hai hôm sau người dùng báo những câu trước đây đúng nay lại sai. Bạn không biết do thay đổi nào.
+
+[Làm bài này](2-practice.md) trong project [Trợ lý tài liệu database](../../projects/02-knowledge-assistant.md), khoảng 4 giờ:
+
+1. Làm theo cách dễ nhất.
+2. Để nó hỏng và ghi lại con số.
+3. Chữa, hiểu vì sao cách chữa có tác dụng.
+4. Phá lại đúng kiểu cũ, so trước với sau.
+
 ## Xong khi
 
 - Làm hết trắc nghiệm ở trên, câu sai thì đọc lại đúng phần đó.
+- `notes/pains.md` có số trước và sau của nỗi đau hôm nay.
 - Trả lời được bằng lời của mình: *Câu trả lời sai: làm sao biết lỗi ở retrieval hay ở model?*
-
-## Làm trên repo, không bắt buộc
-
-Phần này chạy trên máy bạn. Để dành tới khi project cần. Cách làm từng bước: [thực hành](2-practice.md).
-
-<details>
-<summary>Danh sách việc</summary>
-
-**Phần lõi**
-
-- Kết hợp BM25 với vector, đo rồi nâng `MIN_HIT_RATE`.
-- Chấm faithfulness và mức đúng so với đáp án mẫu bằng LLM judge.
-- Tự chấm tay 20 câu rồi so với judge.
-
-**Phá và đo**
-
-- **Phá:** Đưa cho judge 5 câu trả lời sai nhưng viết rất tự tin. Nó bắt được mấy câu?
-- **Đo**, ghi vào `docs/metrics.md`: Bảng trước và sau cho từng thay đổi, tỷ lệ judge đồng ý với bạn.
-
-**Mở rộng**
-
-- Thêm rerank, đo riêng.
-- Thử một cách cắt đoạn khác.
-- Viết eval report theo template, phân loại lỗi do retrieval, prompt hay model.
-
-</details>
 
 ## Tra cứu thêm
 

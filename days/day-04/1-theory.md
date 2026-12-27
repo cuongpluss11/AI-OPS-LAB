@@ -93,6 +93,46 @@ Câu hỏi để tự kiểm tra: *đúng lúc cần dự đoán, tôi đã có 
 
 Git không hợp với file lớn. DVC để dữ liệu ở kho riêng, chỉ commit một file nhỏ ghi **mã băm** của nó. Checkout commit cũ rồi `dvc checkout` là có đúng dữ liệu cũ. `dvc repro` chạy lại chuỗi bước, và bỏ qua bước nào có đầu vào không đổi.
 
+## 7. Công nghệ trong bài
+
+### MLflow: bên trong có gì
+
+| Phần | Giữ gì |
+| --- | --- |
+| **Tracking server** | Giao diện và API nhận số liệu |
+| **Backend store** | Tham số, metric, danh sách phiên bản. Là một database, mặc định SQLite |
+| **Artifact store** | File lớn như model, biểu đồ. Là một folder hoặc kho như S3 |
+
+Registry [bắt buộc cần database](https://mlflow.org/docs/latest/self-hosting/architecture/backend-store/). Kiểu lưu bằng file thường mà nhiều bài hướng dẫn cũ dùng đang sắp bị bỏ.
+
+**Signature** là mô tả đầu vào và đầu ra của model, lưu cùng model. Gửi thiếu cột hoặc sai kiểu thì bị chặn lúc gọi, thay vì ra một con số vô nghĩa.
+
+**Bẫy:** MLflow chạy ở máy bạn thì API trên cloud không thấy nó. Muốn cloud nạp model theo alias thì server và kho file phải lên mạng, có đăng nhập. Chưa làm được việc đó thì đóng model vào image là lựa chọn hợp lý.
+
+### Pandera: luật cho bảng dữ liệu
+
+**Chữa nỗi đau:** dữ liệu sai mà train vẫn xong, không có lỗi nào.
+
+Bạn viết luật cho từng cột, rồi cho bảng chạy qua. Hai điều nên biết:
+
+- Mặc định nó dừng ở lỗi đầu tiên. Bật `lazy=True` để thấy **mọi** lỗi trong một lần.
+- Viết test cho schema bằng cách đưa vào bảng hỏng đúng một kiểu. Schema chưa từng chặn gì thì chưa đáng tin.
+
+Cùng vai trò có Great Expectations, nhiều chức năng hơn và nặng hơn.
+
+### DVC: khi nào mới cần
+
+| Tình huống | Đủ dùng |
+| --- | --- |
+| Dữ liệu tải lại được từ một nguồn công khai, không đổi | Ghi mã băm vào MLflow |
+| Dữ liệu tự làm, hay sửa, nhiều người dùng | DVC |
+
+Lab taxi thuộc dòng đầu, nên DVC ở đây là để biết, không phải vì thiếu nó thì hỏng.
+
+### Model card: nhãn hướng dẫn sử dụng
+
+Một trang ghi model học từ gì, giỏi việc gì, và quan trọng nhất là **khi nào không nên dùng**. Với lab: chỉ học hai tháng đầu 2020, chỉ 30 khu vực đông nhất, không biết ngày lễ.
+
 ## Tự kiểm tra
 
 1. Cùng một commit, hai người train ra hai con số. Kể ba nguyên nhân.

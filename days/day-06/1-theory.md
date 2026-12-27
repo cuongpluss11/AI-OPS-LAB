@@ -76,6 +76,43 @@ Con người giỏi bào chữa: "chắc do mạng, chờ thêm chút". Vì vậ
 
 Canary bắt được lỗi, chậm, sập. Nó **không** biết model đoán sai, vì đáp án thật phải 24 giờ sau mới có. Chất lượng model được bảo vệ bằng gate ở Ngày 5, shadow, và giám sát ở Ngày 7.
 
+## 5. Công nghệ trong bài
+
+### Canary cần ba mảnh ghép
+
+Không có công cụ nào tên là "canary" trong bài này. Bạn ghép nó từ ba thứ đã biết:
+
+| Mảnh | Vai trò |
+| --- | --- |
+| **MLflow alias** | `champion` và `challenger` cho biết hai model nào đang thi đấu |
+| **Hàm băm trong API** | Chia traffic theo `CANARY_PERCENT` |
+| **Prometheus** | Trọng tài: đưa số của từng phiên bản cho vòng lặp quyết định |
+
+Trong hệ thống lớn, việc chia traffic thường do proxy hoặc Kubernetes (Argo Rollouts, Flagger) lo. Nguyên lý giống hệt.
+
+### Hỏi Prometheus từ code
+
+Prometheus có HTTP API, nên vòng lặp canary chỉ cần gửi một câu PromQL rồi đọc con số. Câu tính tỷ lệ không lỗi:
+
+```text
+sum(rate(http_requests_total{route="/predict",status!~"5.."}[5m]))
+/ sum(rate(http_requests_total{route="/predict"}[5m]))
+```
+
+**Ba bẫy:**
+
+- **Không có dữ liệu khác với bằng 0.** Không có request thì phép chia ra `NaN` hoặc rỗng. Coi đó là "0 lỗi" rồi tăng canary là tai nạn kinh điển.
+- **Có độ trễ.** Prometheus lấy số theo chu kỳ, vòng lặp cũng có chu kỳ. Canary dừng chậm hơn lúc lỗi bắt đầu.
+- **422 thường không tính là lỗi của bạn**, vì client gửi sai. Nhưng nếu 422 tăng vọt ngay sau khi phát hành thì có thể chính bạn vừa đổi luật kiểm tra đầu vào.
+
+### Đổi cấu hình lúc đang chạy
+
+Dừng canary phải nhanh, nên không thể khởi động lại API. Thường có một endpoint quản trị hoặc một nơi giữ cấu hình chung, gọi là **feature flag**. Endpoint đó phải có token. Và nếu API chạy nhiều tiến trình thì mọi tiến trình đều phải nhận được lệnh, không chỉ một.
+
+### Tác vụ nền của FastAPI, dùng cho shadow
+
+Gọi model thứ hai **sau khi** đã trả lời người dùng. Thử lại bằng cách làm model thứ hai chậm 3 giây: p95 của người dùng không được đổi. Đổi nghĩa là shadow của bạn chưa thật sự nằm ngoài đường đi.
+
 ## Tự kiểm tra
 
 1. SLO 99,9% trên 2 triệu request một tháng thì được hỏng bao nhiêu?

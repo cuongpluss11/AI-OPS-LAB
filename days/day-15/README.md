@@ -23,39 +23,22 @@ Làm thẳng trên trình duyệt, không cần cài gì. Phần này cần đă
 - [restore-point](https://devopsforpeach.dev/challenges/restore-point/): Khôi phục đúng một file từ bản sao lưu.
 - [rotten-rotation](https://devopsforpeach.dev/challenges/rotten-rotation/): Script xoay log làm sai mà vẫn báo thành công.
 
+## Thực hành trong project
+
+**Nỗi đau: Có đủ đồ nghề mà vẫn luống cuống khi có sự cố.** Bạn đã có log, metric, trace, rollback, dự phòng. Nhưng lúc hỏng thật, bạn quên mất dashboard ở đâu và mở nhầm log. Hôm nay bạn tập cho tay quen, và tìm ra chỗ hệ thống còn hở.
+
+[Làm bài này](2-practice.md) trong project [Trợ lý tài liệu database](../../projects/02-knowledge-assistant.md), khoảng 4 đến 5 giờ:
+
+1. Làm theo cách dễ nhất.
+2. Để nó hỏng và ghi lại con số.
+3. Chữa, hiểu vì sao cách chữa có tác dụng.
+4. Phá lại đúng kiểu cũ, so trước với sau.
+
 ## Xong khi
 
 - Làm hết trắc nghiệm ở trên, câu sai thì đọc lại đúng phần đó.
+- `notes/pains.md` có số trước và sau của nỗi đau hôm nay.
 - Trả lời được bằng lời của mình: *Sự cố nào bạn thấy trước cả alert? Vì sao?*
-
-## Làm trên repo, không bắt buộc
-
-Phần này chạy trên máy bạn. Để dành tới khi project cần. Cách làm từng bước: [thực hành](2-practice.md).
-
-<details>
-<summary>Danh sách việc</summary>
-
-**Phần lõi**
-
-- Chọn ngẫu nhiên 5 sự cố trong `labs/drills.md`. Xử lý chỉ bằng runbook, dashboard và trace.
-- Viết postmortem cho sự cố nặng nhất.
-- Chấm rubric và ghi 3 điểm yếu nhất cần luyện trong project.
-
-**Phá và đo**
-
-- **Phá:** Vẽ lại kiến trúc của cả hai lab trên giấy trắng, không nhìn tài liệu.
-- **Đo**, ghi vào `docs/metrics.md`: Thời gian phát hiện và khắc phục từng sự cố, điểm rubric.
-
-**Mở rộng**
-
-- Trả lời 20 câu trong `docs/interview-questions.md` thành tiếng.
-- Đọc `docs/templates/prr.md` và đánh dấu mục nào hai lab chưa đạt.
-
-**Gate của phần này**
-
-- Tìm được nguyên nhân một câu trả lời sai bằng trace. Injection bị chặn. Provider sập thì vẫn trả lời được. Rubric từ 10/16.
-
-</details>
 
 ---
 

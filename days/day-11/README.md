@@ -22,35 +22,22 @@ Làm thẳng trên trình duyệt, không cần cài gì. Phần này cần đă
 
 - [poisoned-mirror](https://devopsforpeach.dev/challenges/poisoned-mirror/): Kiểm tra file tải về, chuyển nguồn dự phòng, hỏng thì chặn.
 
+## Thực hành trong project
+
+**Nỗi đau: Nhà cung cấp LLM treo và kéo sập cả hệ thống.** Nhà cung cấp LLM không chết, họ chỉ chậm. Vài phút sau, cả những trang không dùng LLM của bạn cũng đứng. Cùng tuần đó, một vòng lặp lỗi đốt hết tiền API trong một đêm.
+
+[Làm bài này](2-practice.md) trong project [Trợ lý tài liệu database](../../projects/02-knowledge-assistant.md), khoảng 3 đến 4 giờ:
+
+1. Làm theo cách dễ nhất.
+2. Để nó hỏng và ghi lại con số.
+3. Chữa, hiểu vì sao cách chữa có tác dụng.
+4. Phá lại đúng kiểu cũ, so trước với sau.
+
 ## Xong khi
 
 - Làm hết trắc nghiệm ở trên, câu sai thì đọc lại đúng phần đó.
+- `notes/pains.md` có số trước và sau của nỗi đau hôm nay.
 - Trả lời được bằng lời của mình: *Retry có thể làm sự cố nặng hơn như thế nào?*
-
-## Làm trên repo, không bắt buộc
-
-Phần này chạy trên máy bạn. Để dành tới khi project cần. Cách làm từng bước: [thực hành](2-practice.md).
-
-<details>
-<summary>Danh sách việc</summary>
-
-**Phần lõi**
-
-- Gọi model qua LiteLLM: timeout, retry, model dự phòng.
-- Đặt giới hạn token, số request và ngân sách.
-- Viết cost model theo template.
-
-**Phá và đo**
-
-- **Phá:** Chặn provider chính khi đang có tải. Đo xem người dùng thấy gì.
-- **Đo**, ghi vào `docs/metrics.md`: Chi phí mỗi 1.000 request, tỷ lệ cache trúng.
-
-**Mở rộng**
-
-- Cache câu hỏi trùng, có thời hạn.
-- Chuyển câu dễ sang model nhỏ và đo chất lượng.
-
-</details>
 
 ## Tra cứu thêm
 

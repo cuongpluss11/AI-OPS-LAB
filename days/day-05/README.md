@@ -22,35 +22,22 @@ Làm thẳng trên trình duyệt, không cần cài gì. Phần này cần đă
 - [pipeline-lies](https://devopsforpeach.dev/challenges/pipeline-lies/): Pipeline hỏng mà vẫn báo thành công.
 - [tampered-tarball](https://devopsforpeach.dev/challenges/tampered-tarball/): Tìm file sai checksum rồi cài lại bản sạch.
 
+## Thực hành trong project
+
+**Nỗi đau: Máy tự train lúc nửa đêm và đưa model hỏng lên.** Bạn đặt lịch train lúc 2 giờ sáng cho rảnh tay. Sáng dậy, log toàn chữ OK. Tới trưa mới biết model đoán sai bét, vì dữ liệu đêm qua bị lệch.
+
+[Làm bài này](2-practice.md) trong project [Dự báo nhu cầu taxi](../../labs/ml-platform/README.md), khoảng 3 đến 4 giờ:
+
+1. Làm theo cách dễ nhất.
+2. Để nó hỏng và ghi lại con số.
+3. Chữa, hiểu vì sao cách chữa có tác dụng.
+4. Phá lại đúng kiểu cũ, so trước với sau.
+
 ## Xong khi
 
 - Làm hết trắc nghiệm ở trên, câu sai thì đọc lại đúng phần đó.
+- `notes/pains.md` có số trước và sau của nỗi đau hôm nay.
 - Trả lời được bằng lời của mình: *Chạy lại một bước hai lần có làm sai kết quả không?*
-
-## Làm trên repo, không bắt buộc
-
-Phần này chạy trên máy bạn. Để dành tới khi project cần. Cách làm từng bước: [thực hành](2-practice.md).
-
-<details>
-<summary>Danh sách việc</summary>
-
-**Phần lõi**
-
-- Viết flow Prefect: tải, kiểm tra, train, đánh giá, đăng ký.
-- Thêm retry cho bước tải và đặt lịch chạy.
-- Thêm gate: chỉ đổi `champion` khi MAE giảm trên cùng tập test.
-
-**Phá và đo**
-
-- **Phá:** Ngắt mạng giữa bước tải. Sau đó train với nhãn bị xáo trộn, gate phải chặn.
-- **Đo**, ghi vào `docs/metrics.md`: Thời gian chạy từng bước, số lần retry.
-
-**Mở rộng**
-
-- Viết job batch dự đoán 24 giờ tới, dùng chung code tạo feature với API.
-- Viết ADR chọn orchestrator.
-
-</details>
 
 ## Tra cứu thêm
 

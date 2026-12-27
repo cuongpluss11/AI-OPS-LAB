@@ -24,35 +24,22 @@ Làm thẳng trên trình duyệt, không cần cài gì. Phần này cần đă
 - [open-door](https://devopsforpeach.dev/challenges/open-door/): Đóng ba đường leo lên quyền root.
 - [uninvited-guest](https://devopsforpeach.dev/challenges/uninvited-guest/): Lần theo log một vụ xâm nhập.
 
+## Thực hành trong project
+
+**Nỗi đau: Tài liệu của bạn quay lại lừa người dùng.** Trợ lý chỉ đọc tài liệu và trả lời, nghe rất vô hại. Rồi ai đó sửa một trang tài liệu, và trợ lý bắt đầu khuyên người dùng chạy lệnh nguy hiểm, bằng giọng chính thức của bạn.
+
+[Làm bài này](2-practice.md) trong project [Trợ lý tài liệu database](../../projects/02-knowledge-assistant.md), khoảng 3 đến 4 giờ:
+
+1. Làm theo cách dễ nhất.
+2. Để nó hỏng và ghi lại con số.
+3. Chữa, hiểu vì sao cách chữa có tác dụng.
+4. Phá lại đúng kiểu cũ, so trước với sau.
+
 ## Xong khi
 
 - Làm hết trắc nghiệm ở trên, câu sai thì đọc lại đúng phần đó.
+- `notes/pains.md` có số trước và sau của nỗi đau hôm nay.
 - Trả lời được bằng lời của mình: *Vì sao guardrail thôi là chưa đủ để chặn injection gián tiếp?*
-
-## Làm trên repo, không bắt buộc
-
-Phần này chạy trên máy bạn. Để dành tới khi project cần. Cách làm từng bước: [thực hành](2-practice.md).
-
-<details>
-<summary>Danh sách việc</summary>
-
-**Phần lõi**
-
-- Viết threat model theo template.
-- Kiểm tra đầu vào, đầu ra và schema của output.
-- Viết 10 câu tấn công vào chính hệ thống của bạn, đưa vào test.
-
-**Phá và đo**
-
-- **Phá:** Chèn một câu lệnh độc hại vào một file trong `data/kb`. Hệ thống không được làm theo.
-- **Đo**, ghi vào `docs/metrics.md`: Tỷ lệ tấn công thành công trước và sau, tỷ lệ chặn nhầm.
-
-**Mở rộng**
-
-- Chạy red team tự động bằng promptfoo.
-- Đo tỷ lệ chặn nhầm câu hỏi hợp lệ.
-
-</details>
 
 ## Tra cứu thêm
 

@@ -17,35 +17,22 @@ Làm thẳng trên trình duyệt, không cần cài gì. Phần này cần đă
 | Nguyên tắc MLOps | Làm lại được, truy vết dữ liệu | [Bài đọc](https://aiops.devopsforpeach.dev/learn/deep-learning-mlops/mlops-principles/) | [Trắc nghiệm, thực hành](https://aiops.devopsforpeach.dev/#deep-learning-mlops-mlops-principles) |
 | MLflow cơ bản | Ghi run, đọc giao diện, model registry | [Bài đọc](https://aiops.devopsforpeach.dev/learn/deep-learning-mlops/mlflow-basics/) | [Trắc nghiệm, thực hành](https://aiops.devopsforpeach.dev/#deep-learning-mlops-mlflow-basics) |
 
+## Thực hành trong project
+
+**Nỗi đau: Con số đẹp hôm qua, hôm nay không làm lại được.** Tuần trước bạn báo cáo MAE 3,46. Hôm nay sếp hỏi: "Model nào, dữ liệu nào, tham số gì?" Bạn mở máy ra và chỉ thấy đúng một file `model.joblib`.
+
+[Làm bài này](2-practice.md) trong project [Dự báo nhu cầu taxi](../../labs/ml-platform/README.md), khoảng 3 giờ:
+
+1. Làm theo cách dễ nhất.
+2. Để nó hỏng và ghi lại con số.
+3. Chữa, hiểu vì sao cách chữa có tác dụng.
+4. Phá lại đúng kiểu cũ, so trước với sau.
+
 ## Xong khi
 
 - Làm hết trắc nghiệm ở trên, câu sai thì đọc lại đúng phần đó.
+- `notes/pains.md` có số trước và sau của nỗi đau hôm nay.
 - Trả lời được bằng lời của mình: *Vì sao chia dữ liệu theo thời gian, không chia ngẫu nhiên?*
-
-## Làm trên repo, không bắt buộc
-
-Phần này chạy trên máy bạn. Để dành tới khi project cần. Cách làm từng bước: [thực hành](2-practice.md).
-
-<details>
-<summary>Danh sách việc</summary>
-
-**Phần lõi**
-
-- Ghi tham số, metric, model và commit SHA vào MLflow. So sánh 3 cấu hình trên cùng tập test.
-- Đăng ký model tốt nhất với alias `champion`, API nạp model qua alias.
-- Kiểm tra bảng chuyến đi và bảng feature bằng Pandera.
-
-**Phá và đo**
-
-- **Phá:** Trỏ `champion` vào một model kém, rồi khôi phục mà không deploy lại code. Sau đó xóa một cột trong file thô, pipeline phải dừng trước khi train.
-- **Đo**, ghi vào `docs/metrics.md`: MAE của 3 cấu hình, chênh lệch MAE giữa hai lần `dvc repro`.
-
-**Mở rộng**
-
-- Version dữ liệu và các bước train bằng DVC.
-- Viết model card theo template.
-
-</details>
 
 ## Tra cứu thêm
 

@@ -1,90 +1,70 @@
-# Thực hành Ngày 15: Game day và tổng ôn
+# Thực hành Ngày 15: Có đủ đồ nghề mà vẫn luống cuống khi có sự cố
 
-Phần 3: LLMOps · Đọc [lý thuyết](1-theory.md) trước · Cách làm việc với AI: xem [ROADMAP](../../ROADMAP.md#học-với-ai-mà-vẫn-hiểu-bản-chất)
+Phần 3: LLMOps · Project: [Trợ lý tài liệu database](../../projects/02-knowledge-assistant.md) · Khoảng 4 đến 5 giờ, theo ước lượng · Làm sau [lý thuyết](1-theory.md) và [trắc nghiệm](README.md#trắc-nghiệm-và-thực-hành-trên-web)
 
-| Bước | Việc | Phần | Thời gian ước lượng |
-| --- | --- | --- | --- |
-| [1](#bước-1-chuẩn-bị) | Chuẩn bị | Lõi | 30 phút |
-| [2](#bước-2-năm-sự-cố) | Năm sự cố | Lõi | 2,5 giờ |
-| [3](#bước-3-postmortem) | Postmortem | Lõi | 45 phút |
-| [4](#bước-4-chấm-rubric) | Chấm rubric | Lõi | 30 phút |
-| [5](#bước-5-mở-rộng) | Vẽ lại kiến trúc, phỏng vấn thử, PRR | Mở rộng | 2 giờ |
+**Nỗi đau:** Bạn đã có log, metric, trace, rollback, dự phòng. Nhưng lúc hỏng thật, bạn quên mất dashboard ở đâu và mở nhầm log. Hôm nay bạn tập cho tay quen, và tìm ra chỗ hệ thống còn hở.
 
-## Bước 1: Chuẩn bị
+Ghi mọi con số vào `notes/pains.md` của project, mỗi ngày một mục. Đây là chất liệu để đi phỏng vấn.
 
-1. Dựng cả hai lab, kiểm tra dashboard và trace có số liệu. Commit hết code trước khi phá.
-2. Đọc lại runbook lần cuối. Trong lúc diễn tập chỉ được dùng **runbook, dashboard, trace và log**, không mở code.
-3. Viết luật dừng: quá 30 phút chưa ra thì dừng, ghi lại chỗ kẹt, xem đáp án. Kẹt cũng là kết quả.
+## 1. Chuẩn bị bẫy
 
-**Chọn sự cố.** Tự chọn thì bạn biết trước đáp án. Có hai cách tốt hơn:
+Commit hết code. Chạy trợ lý với tải nhẹ trong suốt buổi. Rồi nhờ AI, trong một cuộc chat khác:
 
-- Nhờ một người bạn chọn 5 dòng trong `labs/drills.md` và tự tay phá.
-- Nhờ AI:
+> Đọc project này. Viết 5 script `game-day/1.sh` đến `5.sh`, mỗi script gây một sự cố thuộc một nhóm khác nhau: deploy hỏng, tìm kiếm sai, nhà cung cấp LLM chậm, prompt tệ đi, agent lặp. Kèm `undo-1.sh` đến `undo-5.sh`. Chỉ tác động tới môi trường trên máy này, không xóa thứ gì không khôi phục được. Đừng cho tôi biết script nào gây sự cố gì.
 
-> Chọn ngẫu nhiên 5 sự cố trong `labs/drills.md`, mỗi sự cố thuộc một ngày khác nhau. Viết 5 script `game-day/1.sh` đến `5.sh` gây sự cố và `undo-1.sh` đến `undo-5.sh` để hoàn tác. Chỉ tác động tới lab chạy trên máy này, không đụng tới cloud, không xóa dữ liệu không khôi phục được. Đừng nói cho tôi biết script nào gây sự cố gì.
+Nhờ được một người bạn tự tay phá thì còn tốt hơn.
 
-Chạy tải nhẹ trong suốt buổi. Không có traffic thì metric không có gì để hiện.
+## 2. Để nó đau
 
-## Bước 2: Năm sự cố
+Chạy từng script. Chỉ được dùng runbook, dashboard, trace và log, **không mở code**. Quá 30 phút thì dừng, ghi lại chỗ kẹt.
 
-Với mỗi sự cố, ghi **ngay lúc đó**:
+Ghi ngay trong lúc làm:
 
 ```text
-Sự cố số:
-Giờ gây:
-Giờ phát hiện, và nhờ gì (cảnh báo, dashboard, hay tình cờ):
-Giả thuyết 1, cách bác bỏ, kết quả:
-Giả thuyết 2, cách bác bỏ, kết quả:
-Giờ hết ảnh hưởng, nhờ hành động nào:
+Giờ gây sự cố:
+Giờ phát hiện, nhờ gì:
+Giả thuyết, và cách bác bỏ nó:
+Giờ người dùng hết bị ảnh hưởng, nhờ hành động nào:
 Nguyên nhân gốc:
 Runbook thiếu gì:
 ```
 
-Sửa runbook **ngay sau mỗi sự cố**, đừng để dồn cuối ngày.
+## 3. Chữa
 
-Kết thúc bằng bảng:
+Lần này thứ cần chữa là **quy trình**. Sau mỗi sự cố, sửa runbook ngay. Xong cả năm, chọn sự cố dạy bạn nhiều nhất và viết postmortem theo [mẫu](../../docs/templates/postmortem.md). Rồi nhờ AI phản biện:
 
-| Sự cố | Phát hiện sau | Khôi phục sau | Cảnh báo có bắn? | Runbook đủ? |
-| --- | --- | --- | --- | --- |
-| 1 | | | | |
+> Đây là postmortem của tôi. Chỉ ra câu nào đang đổ lỗi cho người, chỗ nào đoán mà viết như chắc chắn, và việc nào trong danh sách sẽ làm không ngăn được sự cố lặp lại. Đừng viết lại hộ tôi.
 
-## Bước 3: Postmortem
+Làm luôn một việc trong danh sách đó.
 
-Chọn sự cố **dạy bạn nhiều nhất**, không nhất thiết là cái lâu nhất. Viết theo `docs/templates/postmortem.md`, lưu vào `docs/postmortems/`.
+## 4. Phá lại
 
-Viết xong thì nhờ AI phản biện:
+Hôm sau, chạy lại hai sự cố bạn xử lý chậm nhất.
 
-> Đây là postmortem của tôi. Chỉ ra câu nào đang đổ lỗi cho người, chỗ nào suy đoán mà viết như chắc chắn, và việc sẽ làm nào không ngăn được sự cố này lặp lại. Đừng viết lại hộ tôi.
+| Sự cố | Phát hiện: lần 1 / lần 2 | Khôi phục: lần 1 / lần 2 | Cảnh báo có kêu? |
+|---|---|---|---|
+| | | | |
+| | | | |
 
-Làm luôn **một** việc trong danh sách sẽ làm.
+## Rút ra
 
-## Bước 4: Chấm rubric
+**Giải thích được:** sự cố nào bạn biết trước cả cảnh báo? Đó là chỗ hệ thống đang mù.
 
-Điền cột Ngày 15 trong `docs/rubric.md`. Luật: **không có link thì không có điểm**. So với cột Ngày 7, rồi ghi ba điểm yếu nhất và project nào sẽ luyện từng điểm.
+**Thứ nó thay thế:** lần đầu tập cũng là lần cháy thật.
 
-**Gate của Phần 3**, tự kiểm tra bằng cách làm lại chứ không nhớ lại:
+## Gom lại thành câu chuyện để đi phỏng vấn
 
-- [ ] Mở trace, chỉ ra nguyên nhân một câu trả lời sai.
-- [ ] Tài liệu độc của Ngày 12 vẫn bị chặn.
-- [ ] Cắt nhà cung cấp chính, `/ask` vẫn trả lời.
-- [ ] Rubric từ 10/16.
+Mở `notes/pains.md`. Bạn có tới 15 nỗi đau, mỗi cái có số trước và sau. Chọn ba cái hay nhất, kể thành tiếng, mỗi cái 2 phút: chuyện gì xảy ra, vì sao, bạn làm gì, số đổi thế nào, lần sau làm khác ra sao.
 
-Chưa đạt thì quay lại đúng ngày đó. Bắt đầu project khi nền còn hổng sẽ tốn thời gian hơn.
+Chấm lại [rubric](../../docs/rubric.md). Không có link bằng chứng thì không có điểm.
 
-## Bước 5: Mở rộng
+## Hay kẹt
 
-- **Vẽ lại kiến trúc:** giấy trắng, không tài liệu, cả hai lab. Rồi so với code. Chỗ vẽ sai là chỗ chưa hiểu.
-- **Phỏng vấn thử:** trả lời thành tiếng 20 câu trong `docs/interview-questions.md`, mỗi câu 2 phút, có ghi âm. Mỗi câu phải có **một con số hoặc một sự cố của chính bạn**. Có thể nhờ AI đóng vai người phỏng vấn và hỏi xoáy.
-- **PRR:** đọc `docs/templates/prr.md`, đánh dấu mục hai lab chưa đạt. Danh sách đó là đầu vào cho Project 1.
-
-## Ghi lại
-
-Trong `docs/metrics.md`: thời gian phát hiện và khôi phục từng sự cố, điểm rubric. Trong `notes/day-15.md`: sự cố nào bạn thấy trước cả cảnh báo, vì sao?
-
-## Sau hôm nay
-
-Mở [Project 1](../../projects/01-ml-platform.md). Lần này không có hướng dẫn từng bước, và đó là chủ ý.
+| Thấy | Thường là do |
+|---|---|
+| Metric không hiện gì | Không có traffic trong lúc phá |
+| Biết ngay đáp án | Bạn đã đọc script. Nhờ người khác phá |
 
 ---
 
-[← Lý thuyết](1-theory.md) · [Ngày 15](README.md) · [Project 1 →](../../projects/01-ml-platform.md)
+[← Lý thuyết](1-theory.md) · [Ngày 15](README.md) · [Tám mốc của project →](../../ROADMAP.md#tám-mốc-của-project)

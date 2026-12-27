@@ -115,6 +115,42 @@ Loại dữ liệu thứ ba là **trace**, ghi thời gian từng bước bên t
 
 Với ML còn một tầng nữa: API trả 200, p95 đẹp, mà dự đoán vẫn sai vì dữ liệu đã đổi. Đó là **drift**, học ở ngày 7.
 
+## 8. Công nghệ trong bài
+
+### Prometheus client: để API tự khai số liệu
+
+**Chữa nỗi đau:** muốn biết tỷ lệ lỗi mà phải đếm từng dòng log.
+
+Thư viện `prometheus-client` giữ các con số **trong bộ nhớ của API** rồi in ra ở `/metrics`. Prometheus tới lấy theo chu kỳ.
+
+| Loại | Đặc điểm | Dùng cho |
+| --- | --- | --- |
+| **Counter** | Chỉ tăng, về 0 khi khởi động lại | Số request, số lỗi |
+| **Gauge** | Lên xuống được | Bộ nhớ, số request đang chờ |
+| **Histogram** | Đếm vào từng khoảng giá trị | Độ trễ, để tính p95 |
+
+**Bẫy:** mỗi tổ hợp label là một chuỗi số liệu riêng. Đưa `request_id` hay URL thô vào label thì số chuỗi tăng vô hạn và làm Prometheus hết bộ nhớ. Thông tin riêng của từng request thuộc về log.
+
+### Middleware và `finally`: chỗ đặt phép đo
+
+Middleware là lớp code bọc quanh mọi request, nên viết phép đo một lần là đủ cho mọi route. Phải ghi số trong khối `finally`, vì khối này chạy cả khi code bên trong ném lỗi. Đặt sau lời gọi thông thường thì đúng những request bị lỗi lại không được đếm.
+
+### Locust: giả làm nhiều người dùng
+
+**Chữa nỗi đau:** API chạy tốt khi một mình bạn bấm, rồi gục khi có 50 người.
+
+Bạn viết hành vi của một người dùng bằng Python, Locust nhân lên thành nhiều người và báo p50, p95, tỷ lệ lỗi.
+
+- Con số chỉ có nghĩa khi ghi kèm **mức tải**, ví dụ "p95 64 ms ở 50 request mỗi giây".
+- Tăng tải dần. Điểm p95 bắt đầu vọt lên là giới hạn của hệ thống.
+- Đừng đo API đang chạy với `--reload`, chế độ đó chỉ để viết code.
+
+### pydantic-settings: cấu hình nằm ngoài code
+
+**Chữa nỗi đau:** sửa code mỗi lần đổi nơi chạy, hoặc lỡ commit API key.
+
+Bạn khai báo một class liệt kê các biến cần có và kiểu của chúng. Giá trị lấy theo thứ tự: biến môi trường, file `.env`, rồi mặc định. Thiếu biến bắt buộc thì app **dừng ngay lúc khởi động**, dễ sửa hơn nhiều so với lỗi giữa chừng. Commit `.env.example` để người khác biết cần gì, không commit `.env`.
+
 ## Tự kiểm tra
 
 Trả lời thành lời trước, rồi mới mở đáp án.

@@ -88,6 +88,43 @@ Khóa cache phải gồm **phiên bản prompt, tên model và phiên bản tài
 
 Nó giữ mọi API key nên là mục tiêu lớn. Tháng 3/2026, hai phiên bản LiteLLM trên PyPI (1.82.7 và 1.82.8) bị [chèn mã độc](https://docs.litellm.ai/blog/security-update-march-2026) đánh cắp thông tin đăng nhập. Vì vậy: khóa phiên bản bằng `uv.lock`, không tự động lên bản mới ngay khi vừa ra, và mỗi môi trường dùng key riêng với quyền tối thiểu.
 
+## 6. Công nghệ trong bài
+
+### LiteLLM Router: các nút vặn cần hiểu
+
+**Chữa nỗi đau:** một nhà cung cấp trục trặc là cả trợ lý chết theo.
+
+| Cấu hình | Ý nghĩa | Đặt sai thì |
+| --- | --- | --- |
+| `timeout` | Một lần gọi được chờ bao lâu | Quá dài thì dự phòng tới quá muộn |
+| `num_retries` | Thử lại mấy lần | SDK bên dưới cũng thử lại thì số lần nhân lên |
+| `fallbacks` | Lỗi thì chuyển sang model nào | Tên không khớp `model_name` thì không bao giờ chuyển |
+| `allowed_fails`, `cooldown_time` | Lỗi mấy lần thì cho nghỉ, nghỉ bao lâu | Quá nhạy thì model khỏe cũng bị cho nghỉ |
+
+Có hai cách chạy:
+
+| | Thư viện trong app | Proxy riêng |
+| --- | --- | --- |
+| Hợp với | Một ứng dụng | Nhiều ứng dụng, nhiều đội |
+| Ngân sách theo người dùng | Tự viết | [Có sẵn](https://docs.litellm.ai/docs/proxy/budgets), cần database |
+| Thêm gì phải lo | Không | Một service nữa phải luôn sống |
+
+Với một trợ lý, bắt đầu bằng thư viện.
+
+### Giới hạn request và mã 429
+
+Khi vượt mức, trả **429** kèm header `Retry-After` để client biết bao giờ quay lại. Bộ đếm nằm trong bộ nhớ của app thì mỗi tiến trình đếm riêng, chạy 4 tiến trình là hạn mức thành gấp 4. Muốn đếm chung thì để ở Redis.
+
+Ngân sách cũng có khe hở: 50 request cùng kiểm tra lúc còn 0,01 USD thì cả 50 đều được qua. Vượt một chút thường chấp nhận được. Điều cần chặn là vòng lặp chạy cả đêm.
+
+### Nhà cung cấp giả: cách tập sự cố không tốn tiền
+
+Một server nhỏ trả lời bình thường, trả 500, hoặc nhận kết nối rồi im lặng. Kiểu thứ ba đáng tập nhất, vì **chậm** nguy hiểm hơn **chết**. Nó cũng cho phép đếm chính xác bao nhiêu lời gọi thật đã đi ra ngoài.
+
+### Hàm `def` và `async def` trong FastAPI
+
+FastAPI chạy hàm `def` thường trong một nhóm luồng có giới hạn, mặc định khoảng 40. Các request bị treo chiếm hết nhóm này thì route khác, kể cả `/health`, cũng phải chờ. `async def` không dùng nhóm luồng, nhưng gọi một thư viện chặn bên trong nó còn tệ hơn: cả tiến trình đứng lại. Dù viết kiểu nào, timeout vẫn là thứ bắt buộc.
+
 ## Tự kiểm tra
 
 1. Vì sao chậm nguy hiểm hơn chết hẳn?

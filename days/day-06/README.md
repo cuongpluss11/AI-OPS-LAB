@@ -21,35 +21,22 @@ Làm thẳng trên trình duyệt, không cần cài gì. Phần này cần đă
 
 - [latency-hunt](https://devopsforpeach.dev/challenges/latency-hunt/): Tìm endpoint lỗi trong access log, tính tỷ lệ lỗi.
 
+## Thực hành trong project
+
+**Nỗi đau: Đổi model cho tất cả mọi người cùng một lúc.** Model mới qua hết bài kiểm tra. Bạn bật cho 100% người dùng. Nó lỗi 20% số request, và mọi người dùng đều là chuột bạch.
+
+[Làm bài này](2-practice.md) trong project [Dự báo nhu cầu taxi](../../labs/ml-platform/README.md), khoảng 3 giờ:
+
+1. Làm theo cách dễ nhất.
+2. Để nó hỏng và ghi lại con số.
+3. Chữa, hiểu vì sao cách chữa có tác dụng.
+4. Phá lại đúng kiểu cũ, so trước với sau.
+
 ## Xong khi
 
 - Làm hết trắc nghiệm ở trên, câu sai thì đọc lại đúng phần đó.
+- `notes/pains.md` có số trước và sau của nỗi đau hôm nay.
 - Trả lời được bằng lời của mình: *Canary khác blue-green ở đâu? Khi nào chọn batch?*
-
-## Làm trên repo, không bắt buộc
-
-Phần này chạy trên máy bạn. Để dành tới khi project cần. Cách làm từng bước: [thực hành](2-practice.md).
-
-<details>
-<summary>Danh sách việc</summary>
-
-**Phần lõi**
-
-- Định nghĩa SLO cho độ trễ và tỷ lệ lỗi.
-- Chia 10% traffic cho model mới, metric có nhãn phiên bản.
-- Viết quy tắc dừng canary dựa trên error budget.
-
-**Phá và đo**
-
-- **Phá:** Cho phiên bản canary trả lỗi 20% số request rồi dừng nó.
-- **Đo**, ghi vào `docs/metrics.md`: p95 và tỷ lệ lỗi của từng phiên bản, thời gian từ lúc lỗi tới lúc dừng.
-
-**Mở rộng**
-
-- Chạy shadow: gọi model mới, ghi lại kết quả nhưng không trả cho người dùng.
-- So sánh batch, online và blue-green trong nửa trang.
-
-</details>
 
 ## Tra cứu thêm
 

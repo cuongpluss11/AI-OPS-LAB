@@ -82,6 +82,44 @@ Dự báo taxi trước 24 giờ, mỗi giờ một con số cho 30 khu vực, t
 
 Lab đang có mầm bệnh này: `add_features` trong `data.py` tính `hour` và `day_of_week` một kiểu, còn `api.py` tự tính lại một kiểu khác. Hiện hai nơi ra cùng kết quả. Nhưng nếu client gửi giờ UTC trong khi dữ liệu train là giờ New York thì `hour` sẽ lệch, và API vẫn trả 200. Cách chữa là dùng chung một hàm.
 
+## 6. Công nghệ trong bài
+
+### Prefect: thêm vài dòng vào hàm Python
+
+**Chữa nỗi đau:** script đêm hỏng ở bước 3 mà sáng ra không biết, và phải chạy lại từ bước 1.
+
+Gắn `@flow` cho cả pipeline và `@task` cho từng bước. Từ đó mỗi bước có trạng thái, log, thời gian và luật thử lại riêng.
+
+| Phần | Vai trò |
+| --- | --- |
+| **Server** | Giữ lịch sử, lịch chạy và giao diện |
+| **Tiến trình chạy flow** | Nơi code thật sự chạy |
+| **`serve()`** | Biến một tiến trình thành nơi nhận lịch. Tắt tiến trình là không còn gì chạy |
+| **Work pool và worker** | Cho nhiều flow chạy trên nhiều máy, dùng khi `serve()` không còn đủ |
+
+**Hai bẫy hay gặp:**
+
+- Giao diện trống dù pipeline đã chạy: code đang không trỏ vào server của bạn. Kiểm tra `PREFECT_API_URL`.
+- Lịch 2 giờ sáng chạy sai giờ: chưa khai báo múi giờ.
+
+### Prefect, Airflow, hay cron?
+
+| Tình huống | Chọn |
+| --- | --- |
+| Một script, một máy, hỏng thì chạy lại tay cũng được | cron |
+| Vài pipeline Python, cần retry và lịch sử | Prefect |
+| Công ty đã có Airflow, hàng trăm pipeline, nhiều đội | Airflow |
+
+Với một pipeline và một người, cron vẫn là câu trả lời chấp nhận được. Nói ra được điều đó khi phỏng vấn thì tốt hơn là khen công cụ.
+
+### Hàm thuần: vì sao gate phải dễ test
+
+Hàm quyết định của gate chỉ nhận con số và trả về đồng ý hay từ chối, không gọi mạng, không đọc file. Nhờ vậy bạn test được mọi trường hợp trong tích tắc: chưa có champion, thắng rõ, thắng quá ít, thua champion, thua baseline. Phần quan trọng nhất của pipeline phải là phần được test kỹ nhất.
+
+### Parquet: định dạng cho kết quả batch
+
+Parquet lưu theo cột, có sẵn kiểu dữ liệu và nén tốt. Phần mục lục của file nằm ở **cuối**, nên file bị cắt cụt thì mở ra báo lỗi ngay. CSV thường bị cắt thì vẫn đọc được và im lặng thiếu dòng.
+
 ## Tự kiểm tra
 
 1. Gate từ chối model. Pipeline nên báo thất bại hay thành công?

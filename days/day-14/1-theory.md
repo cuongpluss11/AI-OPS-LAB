@@ -80,6 +80,48 @@ GPU đắt nên phải giữ nó luôn bận. Hai ý tưởng làm vLLM nhanh:
 
 Tự chạy có rẻ hơn không? GPU tính tiền theo giờ, kể cả lúc rảnh. Chỉ rẻ khi tải đủ lớn và đều. Lý do chính đáng khác là dữ liệu không được phép rời khỏi hệ thống của bạn.
 
+## 7. Công nghệ trong bài
+
+### GitHub Actions cho eval tốn tiền
+
+**Chữa nỗi đau:** sửa một câu prompt, câu khác hỏng, và CI vẫn xanh.
+
+| Nút vặn | Để làm gì | Bẫy |
+| --- | --- | --- |
+| **Bộ lọc `paths`** | Chỉ chạy khi prompt, model hoặc tài liệu đổi | Job bắt buộc mà bị bỏ qua thì PR kẹt mãi. Cho job luôn chạy và tự thoát sớm |
+| **Secret** | Đưa API key vào job | PR từ fork không có secret, và nên giữ như vậy |
+| **`concurrency`** | Hủy lần chạy cũ khi có commit mới | Quên thì trả tiền cho kết quả không ai xem |
+
+**`pull_request_target`** chạy với secret và quyền của repo gốc. Nếu workflow đó tải code của PR về rồi chạy, người lạ chỉ cần mở PR là chạy được code của họ bên cạnh key của bạn.
+
+### Tính tiền trước khi bật
+
+```text
+33 câu × 3 lần × 2 bản = 198 lời gọi, cộng thêm lời gọi của judge
+```
+
+Nhân với chi phí mỗi câu đo ở Ngày 10. Lưu lại kết quả của bản đang chạy thì bớt được một nửa. Lỗi 429 hay mất mạng phải báo là "chưa chấm được", không được tính là đậu.
+
+### Phương án rẻ: ML thường trên embedding
+
+Đổi mỗi câu thành vector rồi train hồi quy logistic bằng scikit-learn. Vài chục tới vài trăm câu có nhãn là đủ để thử. Nó trả lời rất nhanh, gần như không tốn tiền mỗi câu, và cho ra xác suất để biết khi nào nên chuyển cho người hoặc cho LLM. Luôn đo phương án này trước khi nghĩ tới fine-tune.
+
+### PEFT: thư viện để làm LoRA
+
+[PEFT](https://huggingface.co/docs/peft) của Hugging Face gắn phần bổ sung nhỏ vào model có sẵn. Bạn sẽ gặp ba từ:
+
+- **`r`** là hạng, tức kích thước phần được học. Lớn hơn thì học được nhiều hơn, và dễ học vẹt hơn khi ít dữ liệu.
+- **Adapter** là file kết quả, rất nhẹ, phải dùng cùng đúng model gốc.
+- **QLoRA** nén model gốc xuống 4 bit để vừa GPU nhỏ.
+
+Phải chấm trên tập test mà nó chưa từng thấy, và so với phương án ML thường trên **cùng tập đó**.
+
+### vLLM: chạy và đo
+
+vLLM mở một API theo kiểu OpenAI, nên app chỉ cần đổi địa chỉ. Khi đo, hãy tăng số người dùng cùng lúc, ví dụ 1, 8, 32, và ghi hai con số: TTFT mỗi người thấy, và tổng token mỗi giây. Con số thứ hai tăng trong khi con số thứ nhất xấu đi chính là đánh đổi đã nói ở trên.
+
+GPU thuê theo giờ vẫn tính tiền khi bạn ngủ. Đặt báo thức để tắt máy.
+
 ## Tự kiểm tra
 
 1. Không ai đổi gì mà chất lượng tụt. Kể hai nguyên nhân.
