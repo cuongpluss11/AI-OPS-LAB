@@ -1,6 +1,6 @@
 # Ghi chú: tư vấn chọn DBMS
 
-Kiến thức nền cho tính năng tư vấn của [Trợ lý database](02-knowledge-assistant.md): khi chọn DBMS cần để ý gì, và học gì từ các dự án có sẵn. Cách xây, cách chấm và kế hoạch nằm trong [đặc tả](02-spec.md).
+Kiến thức nền cho tính năng tư vấn của [Trợ lý database](02-knowledge-assistant.md): khi chọn DBMS cần để ý gì, và học gì từ các dự án có sẵn. Cách xây, cách chấm và kế hoạch nằm trong [đặc tả](https://github.com/cuongpluss11/db-docs-assistant/blob/main/docs/spec.md).
 
 Người dùng kể về dự án của họ. Trợ lý hỏi thêm phần còn thiếu, rồi đề xuất một DBMS kèm lý do, cái giá phải trả và những dự án thật đã gặp hoàn cảnh tương tự.
 

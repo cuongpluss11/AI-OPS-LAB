@@ -4,7 +4,7 @@
 
 ## Tám mốc của project
 
-Xây theo [đặc tả](projects/02-spec.md). Mốc 4A và 4B được chèn thêm cho phần tư vấn chọn DBMS.
+Code nằm ở repo [db-docs-assistant](https://github.com/cuongpluss11/db-docs-assistant). Xây theo [đặc tả](https://github.com/cuongpluss11/db-docs-assistant/blob/main/docs/spec.md). Mốc 4A và 4B được chèn thêm cho phần tư vấn chọn DBMS.
 
 | Mốc | Việc | Kết quả | Học trước |
 |---|---|---|---|

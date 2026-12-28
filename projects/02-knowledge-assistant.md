@@ -2,7 +2,9 @@
 
 Tư vấn chọn DBMS cho sinh viên và công ty nhỏ, và trả lời câu hỏi kỹ thuật dựa trên tài liệu chính thức, có trích dẫn.
 
-**Bắt đầu từ đây:** [đặc tả đầy đủ](02-spec.md).
+**Code:** [cuongpluss11/db-docs-assistant](https://github.com/cuongpluss11/db-docs-assistant).
+
+**Bắt đầu từ đây:** [đặc tả đầy đủ](https://github.com/cuongpluss11/db-docs-assistant/blob/main/docs/spec.md).
 
 **Vì sao chọn chủ đề này:** bạn đã benchmark TiDB trong repo DBMS, nên bạn tự viết được golden set và biết câu trả lời nào sai. Kiểm tra giấy phép tài liệu trước khi đưa vào repo public.
 
@@ -18,11 +20,11 @@ Tư vấn chọn DBMS cho sinh viên và công ty nhỏ, và trả lời câu h�
 
 ## Tính năng tư vấn chọn DBMS
 
-Xem [đặc tả](02-spec.md) và [ghi chú tư vấn DBMS](02-dbms-advisor.md). Làm ở mốc 4A và 4B.
+Xem [đặc tả](https://github.com/cuongpluss11/db-docs-assistant/blob/main/docs/spec.md) và [ghi chú tư vấn DBMS](02-dbms-advisor.md). Làm ở mốc 4A và 4B.
 
 ## SLO
 
-Xem [yêu cầu vận hành](02-spec.md#13-yêu-cầu-vận-hành) trong đặc tả.
+Xem [yêu cầu vận hành](https://github.com/cuongpluss11/db-docs-assistant/blob/main/docs/spec.md#13-yêu-cầu-vận-hành) trong đặc tả.
 
 ## Nghiệm thu
 
