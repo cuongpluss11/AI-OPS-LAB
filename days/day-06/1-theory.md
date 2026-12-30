@@ -47,6 +47,20 @@ Khi nào dùng cách nào:
 
 Shadow có bẫy: nếu bản mới có **tác dụng phụ** như gửi email hay trừ tiền thì chạy thử cũng là làm thật. Model chỉ dự đoán nên an toàn.
 
+### Thời gian thử: chuyển xong chưa phải là xong
+
+Với blue-green, bản cũ chỉ cứu được bạn khi nó **còn đang chạy**. Vì vậy sau khi chuyển 100% traffic, giữ bản cũ thêm một khoảng, gọi là **bake time**, và gắn cảnh báo vào khoảng đó:
+
+```text
+chuyển sang bản mới → 15 phút thử, bản cũ vẫn bật
+                        ├─ cảnh báo kêu  → tự trả traffic về bản cũ
+                        └─ không kêu     → tắt bản cũ
+```
+
+Chọn dài bao lâu? Phải đủ để cảnh báo **kịp gom đủ mẫu**. Cảnh báo cần 30 phút dữ liệu mà bake time chỉ 15 phút thì nó không bao giờ cứu được bạn.
+
+Kiểu này cần tách ba thứ: **model** (file), **cấu hình chạy** (model nào, máy nào), và **địa chỉ** mà người dùng gọi. Quay lại chỉ là cho địa chỉ trỏ về cấu hình cũ, không train lại và không đổi địa chỉ. SageMaker gọi ba thứ đó là Model, Endpoint Configuration và Endpoint.
+
 ## 3. Chia traffic cho đúng
 
 Tung xúc xắc cho từng request thì một người lúc thấy bản cũ, lúc thấy bản mới. Cách tốt hơn là **băm một khóa ổn định**, như mã người dùng hoặc `zone_id`, ra một số từ 0 đến 99. Dưới 10 thì vào canary. Cùng khóa luôn vào cùng bản.
@@ -120,6 +134,7 @@ Gọi model thứ hai **sau khi** đã trả lời người dùng. Thử lại b
 3. Canary và blue-green khác nhau ở điểm nào quan trọng nhất?
 4. Vì sao không kết luận sau 20 request?
 5. Model mới nhanh, không lỗi, qua hết canary. Có chắc là tốt hơn không?
+6. Bake time 10 phút, cảnh báo cần 20 phút dữ liệu mới kêu. Hỏng ở đâu?
 
 <details>
 <summary>Đáp án</summary>
@@ -129,6 +144,7 @@ Gọi model thứ hai **sau khi** đã trả lời người dùng. Thử lại b
 3. Canary chỉ để một phần nhỏ người dùng chịu rủi ro. Blue-green chuyển tất cả một lần nhưng quay lại rất nhanh.
 4. Quá ít mẫu, một lỗi ngẫu nhiên cũng thành 5%.
 5. Không. Canary kỹ thuật không đo độ đúng. Phải đợi số chuyến thật rồi tính MAE.
+6. Bản cũ bị tắt trước khi cảnh báo kịp kêu, nên không còn gì để quay lại ngay.
 
 </details>
 

@@ -27,7 +27,7 @@ MAE của model là 1,52, nhỏ hơn hồi tháng 2, nên rất dễ tưởng n�
 
 Tự tính PSI cho `lag_24h` một lần, theo công thức trong bài lý thuyết. Rồi giao:
 
-> Viết `demand/drift.py` so feature của một tháng với tập train, giữ đúng 30 khu vực lúc train, tính PSI và đưa ra metric. Khi có số chuyến thật thì tính MAE của model, MAE của baseline và tỷ lệ giữa hai số. Đặt cảnh báo khi PSI trên 0,25, khi model thua baseline, và khi job này không chạy trong 26 giờ. Cảnh báo gọi pipeline train lại của Ngày 5, vẫn phải qua gate.
+> Viết `demand/drift.py` so feature của một tháng với tập train, giữ đúng 30 khu vực lúc train, tính PSI và đưa ra metric. Khi có số chuyến thật thì tính MAE của model, MAE của baseline và tỷ lệ giữa hai số. Đặt cảnh báo khi PSI trên 0,25, khi model thua baseline, và khi job này không chạy trong 26 giờ. Cảnh báo gọi pipeline train lại của Ngày 5, vẫn phải qua gate. Đang deploy hoặc pipeline đang chạy thì không gọi thêm, chỉ ghi log lý do.
 
 ## 4. Phá lại
 
@@ -39,6 +39,7 @@ Chạy với tháng 2 trước: phải im lặng. Rồi chạy với tháng 4.
 | Thời gian tới lúc biết | | |
 | Tháng 2 có báo nhầm không | | |
 | Model sau khi train lại có thắng baseline không | | |
+| Cảnh báo kêu hai lần liền, có mấy pipeline chạy | | |
 
 Cú cuối: cho cột `lag_24h` thành toàn số 0. Hệ thống có tự train lại bằng rác không?
 
@@ -50,6 +51,8 @@ Cú cuối: cho cột `lag_24h` thành toàn số 0. Hệ thống có tự train
 
 ## Đi xa hơn
 
+- Cho cảnh báo kêu trong lúc đang canary của Ngày 6. Hệ thống phải dừng canary và không train lại.
+- Đọc [hệ thống gợi ý sách trên AWS](../../docs/case-study-sagemaker.md), rồi so từng mảnh với thứ bạn vừa tự làm.
 - Tắt job drift. Biểu đồ đứng yên trông rất đẹp. Cảnh báo "job không chạy" có kêu không?
 - Vẽ lại từ đầu tới cuối đường đi của dữ liệu trong Ngày 4 đến 7, trên giấy trắng.
 

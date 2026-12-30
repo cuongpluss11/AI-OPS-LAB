@@ -66,6 +66,22 @@ Có gate, trường hợp xấu nhất là *giữ nguyên bản cũ*. Đó là l
 
 Mình thử xáo trộn nhãn rồi train: MAE là 11,89, tệ hơn nhiều so với baseline 4,19. Quá trình train **không báo lỗi gì cả**. Chỉ có gate mới bắt được.
 
+### Model hỏng mà được điểm cao
+
+Gate chỉ so các con số, nên phần **chấm điểm** phải không bị lừa. Hai kiểu hay gặp:
+
+- **Điểm là `NaN`.** Trong Python, mọi phép so sánh lớn nhỏ với `NaN` đều ra `False`. Viết `if mae_moi > mae_cu: từ chối` thì model có MAE là `NaN` sẽ **lọt qua**. Hãy viết ngược lại: chỉ đồng ý khi chứng minh được là tốt hơn, còn lại thì từ chối.
+- **Mọi thứ bằng điểm nhau.** Với bài toán xếp hạng như gợi ý hay tìm kiếm, model hỏng có thể cho mọi kết quả cùng một điểm. Nếu code xếp đáp án đúng lên trước khi hòa thì model đó được điểm tuyệt đối. Khi hòa, phải xếp đáp án đúng xuống cuối.
+
+### Gate cho qua rồi, có cần người duyệt không?
+
+| | Tự deploy khi qua gate | Chờ người bấm duyệt |
+| --- | --- | --- |
+| Hợp khi | Train lại thường xuyên, quay lại dễ | Sai một lần là đắt, hoặc luật yêu cầu |
+| Cái giá | Tin hoàn toàn vào những gì gate đo | Chậm, và người duyệt dễ bấm cho xong |
+
+Nếu có người duyệt thì thông báo phải đủ để quyết định ngay: điểm mới, điểm cũ, dữ liệu nào, và cách duyệt. Tin nhắn "Có model mới" không giúp ai quyết định được gì. Lần chạy thất bại cũng phải báo, kèm lý do.
+
 ## 5. Batch và online
 
 | | Online (API) | Batch |
@@ -81,6 +97,16 @@ Dự báo taxi trước 24 giờ, mỗi giờ một con số cho 30 khu vực, t
 Đây là khi feature lúc train và lúc chạy thật được tính khác nhau, nên model nhận đầu vào lạ mà không ai biết. Nguyên nhân thường là **hai đoạn code cùng tính một thứ**.
 
 Lab đang có mầm bệnh này: `add_features` trong `data.py` tính `hour` và `day_of_week` một kiểu, còn `api.py` tự tính lại một kiểu khác. Hiện hai nơi ra cùng kết quả. Nhưng nếu client gửi giờ UTC trong khi dữ liệu train là giờ New York thì `hour` sẽ lệch, và API vẫn trả 200. Cách chữa là dùng chung một hàm.
+
+### Bỏ qua bước đã làm, và cái bẫy của nó
+
+Orchestrator có thể **cache**: đầu vào không đổi thì bỏ qua bước, dùng lại kết quả cũ. Chạy lại sau khi hỏng ở bước cuối sẽ nhanh hơn nhiều.
+
+Bẫy nằm ở chữ "không đổi". Nếu cache chỉ nhìn **đường dẫn** `data/trips.parquet` thì khi nội dung bên trong đổi mà tên giữ nguyên, nó vẫn tưởng là như cũ. Pipeline chạy xanh, rất nhanh, và train trên dữ liệu cũ.
+
+Cách chữa: đưa **mã băm của nội dung** vào đầu vào của bước. Nội dung đổi thì mã băm đổi, cache tự hết hiệu lực. Mỗi lần chạy cũng nên ghi kết quả vào folder riêng, để lần sau không đè lên lần trước.
+
+Prefect [mặc định tắt](https://www.prefect.io/docs/v3/concepts/caching) việc lưu kết quả nên bạn chưa gặp bẫy này. Bạn sẽ gặp khi bật lưu kết quả và chọn chính sách `INPUTS`, vì khi đó khóa cache chỉ tính từ giá trị tham số, mà tham số ở đây là một đường dẫn.
 
 ## 6. Công nghệ trong bài
 
@@ -127,6 +153,8 @@ Parquet lưu theo cột, có sẵn kiểu dữ liệu và nén tốt. Phần m�
 3. Vì sao phải chấm lại champion thay vì dùng điểm đã lưu?
 4. Kể một bước không idempotent và cách sửa.
 5. Retry ngay lập tức, không chờ, gây hại gì?
+6. Dữ liệu đã thay mà pipeline chạy xong trong 2 giây. Bạn nghi điều gì?
+7. MAE của model mới là `NaN`. Gate của bạn đồng ý hay từ chối?
 
 <details>
 <summary>Đáp án</summary>
@@ -136,6 +164,8 @@ Parquet lưu theo cột, có sẵn kiểu dữ liệu và nén tốt. Phần m�
 3. Điểm cũ tính trên tập test khác nên không so được.
 4. Thêm dòng dự đoán bằng `INSERT`. Sửa thành ghi đè theo khóa ngày và khu vực.
 5. Dồn thêm tải vào server đang yếu, làm nó càng khó hồi phục.
+6. Cache dùng lại kết quả cũ vì chỉ so đường dẫn, không so nội dung.
+7. Phải từ chối. Nếu đồng ý thì điều kiện đang viết theo kiểu "từ chối khi tệ hơn".
 
 </details>
 

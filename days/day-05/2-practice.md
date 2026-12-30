@@ -62,6 +62,8 @@ Pipeline đã làm đúng việc, nên không phải lỗi kỹ thuật và khô
 
 - Đặt mức thắng tối thiểu là 1% rồi 2%. Cấu hình có MAE 3,46 có qua được model 3,52 không? Tính tay trước.
 - Tính sẵn dự đoán 24 giờ tới theo lô, chạy lại không sinh dòng trùng.
+- Đưa MAE bằng `NaN` vào hàm quyết định của gate. Nó có từ chối không? Thêm test cho trường hợp này.
+- Bật cache cho bước tạo feature với chính sách `INPUTS`, rồi thay nội dung file mà giữ nguyên tên. Bước đó có chạy lại không? Chữa bằng cách truyền thêm mã băm của file.
 
 ## Hay kẹt
 

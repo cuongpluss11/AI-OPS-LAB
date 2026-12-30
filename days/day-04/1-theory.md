@@ -80,6 +80,20 @@ Pandera cho bạn viết các luật này thành một **schema**, chạy qua l�
 
 Mức độ phản ứng cũng cần nghĩ. Mất một cột thì dừng ngay. Lẫn vài chuyến có ngày năm 2009 thì bỏ các dòng đó và ghi lại số lượng, như `hourly_demand` đang làm.
 
+### Dòng hỏng: bỏ đi, cách ly, hay dừng hẳn
+
+Bỏ dòng hỏng rồi train tiếp nghe hợp lý, cho tới ngày 40% số dòng bị bỏ mà không ai biết. Vì vậy cần thêm một con số: **tỷ lệ dòng hỏng tối đa**.
+
+| Tình huống | Phản ứng |
+| --- | --- |
+| Vài dòng hỏng, dưới ngưỡng | Chuyển các dòng đó sang folder `quarantine/`, train tiếp, ghi lại số lượng |
+| Vượt ngưỡng | Dừng pipeline, báo người, giữ model cũ |
+| Mất cột, sai kiểu cả cột | Dừng ngay, không cần tính tỷ lệ |
+
+**Cách ly** tốt hơn xóa, vì sau này còn mở ra xem được nguồn nào gửi dữ liệu bẩn.
+
+Còn một loại lỗi mà kiểm tra từng cột không thấy: hai bảng không khớp nhau. Mỗi bảng đều đúng kiểu, nhưng bảng chuyến xe có `zone_id` không tồn tại trong bảng khu vực. Kiểm tra này gọi là **toàn vẹn tham chiếu** (referential integrity).
+
 ## 5. Data leakage: điểm đẹp giả
 
 Leakage là khi lúc train, model được thấy thứ mà lúc chạy thật **chưa có**. Hai kiểu hay gặp:
@@ -140,6 +154,7 @@ Một trang ghi model học từ gì, giỏi việc gì, và quan trọng nhất
 3. Dời alias `champion` xong mà API vẫn trả kết quả cũ. Vì sao?
 4. Vì sao kiểm tra dữ liệu phải đứng trước bước train?
 5. MAE tự nhiên giảm từ 3,5 xuống 0,4. Việc đầu tiên bạn làm là gì?
+6. Vì sao nên cách ly dòng hỏng thay vì xóa, và vì sao vẫn cần một ngưỡng?
 
 <details>
 <summary>Đáp án</summary>
@@ -149,6 +164,7 @@ Một trang ghi model học từ gì, giỏi việc gì, và quan trọng nhất
 3. API đã nạp model vào bộ nhớ lúc khởi động. Cần khởi động lại hoặc cho nó nạp lại.
 4. Dữ liệu hỏng không làm train báo lỗi, nó chỉ tạo ra model sai một cách im lặng.
 5. Tìm leakage: xem feature nào mới thêm, và cách chia tập test.
+6. Cách ly để còn tìm được nguyên nhân. Có ngưỡng để không train trên phần dữ liệu ít ỏi còn sót lại mà tưởng mọi thứ ổn.
 
 </details>
 

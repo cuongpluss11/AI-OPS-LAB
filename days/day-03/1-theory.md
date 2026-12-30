@@ -57,6 +57,8 @@ Cách cũ là tạo một key rồi dán vào GitHub Secrets. Key đó sống m�
 
 Cách nên dùng là **Workload Identity Federation**. Mỗi lần chạy, GitHub cấp một tấm vé ngắn hạn ghi rõ "đây là repo X, nhánh Y". Cloud kiểm tra vé rồi cho quyền trong thời gian ngắn. Không có key nào để lộ. Hai chi tiết phải nhớ: chỉ chấp nhận **đúng repo của bạn**, và chỉ cho quyền deploy đúng service đó (**least privilege**).
 
+Thêm hai luật cho job deploy: chỉ chạy **sau khi CI đạt**, và chỉ chạy khi phần code liên quan thay đổi. Sửa một dòng README thì không có lý do gì để train lại hay deploy lại.
+
 ## 5. Terraform: hạ tầng là file
 
 Bấm chuột trên trang cloud thì tháng sau không ai nhớ đã bấm gì. Terraform cho bạn viết **trạng thái mong muốn**, rồi nó tự tính cần làm gì để tới đó.
@@ -118,6 +120,10 @@ Budget alert chỉ **gửi tin**, không tự tắt dịch vụ. Vì vậy nó �
 
 - **`import`** đưa một tài nguyên đã tạo bằng tay vào quyền quản lý của Terraform. Thiếu bước này, Terraform sẽ cố tạo cái thứ hai.
 - **`plan` chạy định kỳ** là cách rẻ nhất để phát hiện có người sửa tay.
+
+### CloudFormation: Terraform của riêng AWS
+
+Cùng ý tưởng: hạ tầng nằm trong một file, tạo hay xóa cả cụm bằng một lệnh. CloudFormation chỉ dành cho AWS và AWS giữ state hộ bạn. Terraform dùng được cho nhiều nhà cung cấp, đổi lại bạn phải tự giữ state. Gặp file `template.yaml` trong một repo AWS thì thường là nó.
 
 ### ADR: ghi lại vì sao
 

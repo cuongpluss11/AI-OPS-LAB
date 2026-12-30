@@ -64,6 +64,7 @@ Nếu bạn sửa code mà chưa commit, commit SHA vẫn là bản cũ. Ngườ
 
 - Chia dữ liệu ngẫu nhiên thay vì theo thời gian rồi xem MAE. Con số đẹp hơn có đáng tin không?
 - Quản lý phiên bản dữ liệu bằng DVC.
+- Làm hỏng 1% số dòng, rồi 40%. Trường hợp đầu phải train tiếp và để dòng hỏng trong `quarantine/`. Trường hợp sau phải dừng hẳn. Ngưỡng của bạn là bao nhiêu, và vì sao?
 
 ## Hay kẹt
 

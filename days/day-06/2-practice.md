@@ -58,6 +58,7 @@ Prometheus chết đúng lúc model mới đang hỏng thì hệ thống sẽ t�
 ## Đi xa hơn
 
 - **Shadow:** gọi model mới ở nền, chỉ trả kết quả model cũ. Làm model mới chậm 3 giây, người dùng không được thấy chậm.
+- **Thử bake time:** sau khi model mới nhận 100%, giữ model cũ trong bộ nhớ thêm 15 phút. Cho model mới bắt đầu lỗi ở phút thứ 5. Hệ thống có tự quay lại không, và mất bao lâu?
 - Viết SLO cho API và tính số request hỏng ở trên tiêu bao nhiêu phần ngân sách tháng.
 
 ## Hay kẹt

@@ -2,6 +2,30 @@
 
 **Đang làm:** [Trợ lý tài liệu database](projects/02-knowledge-assistant.md). Mỗi ngày đi theo ba bước: học lý thuyết, làm trắc nghiệm trên web, rồi thực hành trong project bằng cách gặp nỗi đau trước và chữa sau.
 
+## Lịch 15 ngày
+
+Bắt đầu **31/12/2026**, xong **14/01/2027**. Ngày bắt đầu là giả định, vì bạn chưa chốt. Bắt đầu muộn hơn thì dời cả bảng theo đúng số ngày đó, thứ tự bài giữ nguyên.
+
+| Ngày | Bài | Nội dung |
+|---|---|---|
+| Thứ Năm, 31/12/2026 | [Ngày 1](days/day-01/README.md) | API, log, metric |
+| Thứ Sáu, 01/01/2027 | [Ngày 2](days/day-02/README.md) | Docker và CI |
+| Thứ Bảy, 02/01/2027 | [Ngày 3](days/day-03/README.md) | Deploy, rollback, Terraform |
+| Chủ nhật, 03/01/2027 | [Ngày 4](days/day-04/README.md) | Thí nghiệm, registry, dữ liệu |
+| Thứ Hai, 04/01/2027 | [Ngày 5](days/day-05/README.md) | Pipeline và gate cho model |
+| Thứ Ba, 05/01/2027 | [Ngày 6](days/day-06/README.md) | SLO, canary, shadow |
+| Thứ Tư, 06/01/2027 | [Ngày 7](days/day-07/README.md) | Giám sát, drift, train lại |
+| Thứ Năm, 07/01/2027 | [Ngày 8](days/day-08/README.md) | RAG baseline, đo trước |
+| Thứ Sáu, 08/01/2027 | [Ngày 9](days/day-09/README.md) | Cải thiện retrieval, chấm câu trả lời |
+| Thứ Bảy, 09/01/2027 | [Ngày 10](days/day-10/README.md) | Tracing |
+| Chủ nhật, 10/01/2027 | [Ngày 11](days/day-11/README.md) | Gateway, độ tin cậy, chi phí |
+| Thứ Hai, 11/01/2027 | [Ngày 12](days/day-12/README.md) | Bảo mật và red team |
+| Thứ Ba, 12/01/2027 | [Ngày 13](days/day-13/README.md) | Agent, MCP, quyền dùng tool |
+| Thứ Tư, 13/01/2027 | [Ngày 14](days/day-14/README.md) | Release LLM, fine-tune, vLLM |
+| Thứ Năm, 14/01/2027 | [Ngày 15](days/day-15/README.md) | Game day và tổng ôn |
+
+Lịch này không có ngày nghỉ. Trễ một ngày thì làm phần lõi của bài đó: lý thuyết, trắc nghiệm, và bước 1 đến 4 của phần thực hành. Phần "Đi xa hơn" để sau. Sau 14/01/2027 thì quay lại các mốc của project.
+
 ## Tám mốc của project
 
 Code nằm ở repo [db-docs-assistant](https://github.com/cuongpluss11/db-docs-assistant). Xây theo [đặc tả](https://github.com/cuongpluss11/db-docs-assistant/blob/main/docs/spec.md). Mốc 4A và 4B được chèn thêm cho phần tư vấn chọn DBMS.
@@ -67,6 +91,8 @@ Phần thực hành dùng hai project. **Trợ lý tài liệu database** đi su
 | [7](days/day-07/README.md) | Giám sát, drift, train lại | Mọi biểu đồ đều xanh, còn model thì đã hỏng | [Làm](days/day-07/README.md#trắc-nghiệm-và-thực-hành-trên-web) | [Làm](days/day-07/2-practice.md) |
 
 **Gate:** Dùng dữ liệu tháng 4/2020 thì alert bắn, model được train lại, model kém bị chặn. Rubric từ 8/16.
+
+Xong phần này thì đọc [một hệ thống MLOps thật trên AWS](docs/case-study-sagemaker.md) để thấy bốn ngày vừa rồi ghép lại ra sao.
 
 ### Phần 3: LLMOps
 

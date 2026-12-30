@@ -41,6 +41,7 @@ Làm thẳng trên trình duyệt, không cần cài gì. Phần này cần đă
 ## Tra cứu thêm
 
 - [MLOps Zoomcamp 5: Monitoring](https://github.com/DataTalksClub/mlops-zoomcamp/tree/main/05-monitoring)
+- [Đọc một hệ thống MLOps thật trên AWS](../../docs/case-study-sagemaker.md): cả Phần 2 ghép lại thành một vòng khép kín.
 - [Evidently docs](https://docs.evidentlyai.com/)
 
 ---

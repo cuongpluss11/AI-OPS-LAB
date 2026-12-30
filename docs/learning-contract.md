@@ -6,7 +6,7 @@ Sau 15 ngày, tôi đã thực hành đủ các chủ đề MLOps và LLMOps. Sa
 Lý do của riêng tôi: ...
 
 ## Thời gian
-- 15 ngày, từ 28/12/2026 đến 11/01/2027, mỗi ngày ... giờ.
+- 15 ngày, từ 31/12/2026 đến 14/01/2027, mỗi ngày ... giờ.
 - Khung giờ cố định: ...
 
 ## Dự án

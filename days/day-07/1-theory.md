@@ -29,6 +29,16 @@ Phân biệt lại hai loại drift:
 - **Data drift:** đầu vào đổi, quy luật giữ nguyên. Khách đông hơn nhưng vẫn đi lại như cũ.
 - **Concept drift:** quy luật đổi. Cùng là 18 giờ thứ Sáu, trước đông nay vắng. Nhìn đầu vào chưa chắc thấy, phải có nhãn thật.
 
+### Thiết kế đường về cho kết quả thật
+
+Nhãn thật không tự tìm đến bạn. Phải nghĩ từ lúc thiết kế API: **ai báo lại kết quả, và ghép với dự đoán nào?**
+
+- Mỗi dự đoán có một mã, ví dụ `prediction_id`, và được lưu lại.
+- Khi biết kết quả, ứng dụng gửi về kèm mã đó.
+- Ghi một dòng log có cấu trúc cho mỗi cặp, để hệ thống giám sát tính được tỷ lệ đúng.
+
+Có bài toán nhãn về rất nhanh. Trang bán sách biết ngay người dùng có mua cuốn vừa được gợi ý không, nên tỷ lệ trúng gần như là thời gian thực. Trợ lý tài liệu của bạn thì có nút thích và không thích. Tín hiệu đó nhanh nhưng nghiêng, vì đa số người dùng không bấm gì.
+
 ## 3. Đo drift bằng cách nào
 
 Ý tưởng: so hai biểu đồ cột, một của lúc train, một của bây giờ. **PSI** gộp độ lệch của mọi cột thành một số. Với mỗi cột, `a` là tỷ lệ lúc train, `b` là tỷ lệ hiện tại:
@@ -88,6 +98,21 @@ Mỗi cảnh báo phải trả lời được: *người nhận cần làm gì n
 - Mỗi cảnh báo có link tới đúng mục trong runbook.
 - Cảnh báo cả khi **mất số liệu**. Job drift chết thì biểu đồ đứng yên trông rất đẹp.
 
+### Cùng một cảnh báo, hai cách xử lý
+
+Cảnh báo "chất lượng model thấp" kêu. Phải làm gì? Tùy lúc nó kêu:
+
+| Lúc cảnh báo kêu | Nhiều khả năng là | Việc nên làm |
+| --- | --- | --- |
+| Vừa đưa bản mới lên, còn trong bake time của Ngày 6 | Bản mới kém | Quay lại bản cũ |
+| Hệ thống chạy ổn định đã lâu | Thế giới đổi | Kiểm tra dữ liệu, rồi train lại |
+
+Nếu không phân biệt, bạn sẽ train lại ngay giữa lúc đang quay về bản cũ, và hai việc giẫm lên nhau. Vì vậy trước khi train lại, code phải hỏi hai câu: **có đang deploy không?** và **pipeline có đang chạy không?** Một trong hai là có thì thôi.
+
+Cảnh báo này cũng cần **số mẫu tối thiểu**, giống canary ở Ngày 6. Ba lượt mua trượt cả ba là chuyện thường. Ba nghìn lượt mà chỉ trúng 10% mới là tin xấu.
+
+Phân biệt theo thời điểm chỉ là phỏng đoán tốt. Thế giới vẫn có thể đổi đúng lúc bạn deploy. Khi đó quay về bản cũ mà cảnh báo vẫn kêu, và lần này nó dẫn tới train lại.
+
 ## 6. Train lại không phải thuốc tiên
 
 Drift báo lên thì hỏi theo thứ tự:
@@ -95,6 +120,8 @@ Drift báo lên thì hỏi theo thứ tự:
 1. **Dữ liệu hỏng hay thế giới đổi?** Một cột bỗng toàn 0 là lỗi đường ống. Train lại lúc đó là dạy model học rác.
 2. Đã có **đủ dữ liệu mới** chưa?
 3. Model mới có thắng cả model cũ lẫn baseline trên dữ liệu mới không?
+
+Gom dữ liệu mới cũng có bẫy: cảnh báo kêu hai lần thì cùng một đoạn log có thể được thêm vào tập train hai lần. Phải lọc trùng theo mã dự đoán, đúng tinh thần idempotent của Ngày 5.
 
 Mình thử train lại bằng ba tuần đầu tháng 4 rồi chấm trên tuần cuối: model mới 0,66, model cũ 1,46, baseline 0,76. Lần này train lại có ích. Nhưng nếu model mới ra 0,80 thì đúng việc cần làm là **dùng baseline**, và gate phải nói ra được điều đó.
 
@@ -137,6 +164,7 @@ Bốn ô là đủ để bắt đầu: traffic, tỷ lệ lỗi, độ trễ, m�
 3. Data drift và concept drift, loại nào phải có nhãn thật mới chắc?
 4. Một cột đột nhiên toàn 0. Có nên tự động train lại không?
 5. Vì sao phải cảnh báo khi job drift ngừng chạy?
+6. Cảnh báo chất lượng kêu 5 phút sau khi deploy. Train lại hay quay lại bản cũ?
 
 <details>
 <summary>Đáp án</summary>
@@ -146,6 +174,7 @@ Bốn ô là đủ để bắt đầu: traffic, tỷ lệ lỗi, độ trễ, m�
 3. Concept drift, vì quy luật giữa đầu vào và kết quả đã đổi.
 4. Không. Đó nhiều khả năng là lỗi dữ liệu, train lại sẽ học rác.
 5. Không có số mới thì biểu đồ đứng yên ở giá trị cũ, trông như mọi thứ vẫn ổn.
+6. Quay lại bản cũ trước, vì thứ vừa thay đổi là model. Quay lại rồi mà vẫn kêu thì mới xem xét train lại.
 
 </details>
 

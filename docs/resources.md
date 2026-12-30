@@ -10,6 +10,10 @@ Mỗi ngày chỉ có 1 giờ để học, nên đọc nguồn đầu tiên củ
 
 [AIOps Peach](https://aiops.devopsforpeach.dev/) là nguồn tra cứu thêm. Bài học ở đó chỉ mở sau khi đăng nhập, gửi yêu cầu và được admin duyệt. Chưa được duyệt thì vẫn học đủ bằng Zoomcamp.
 
+## Bài đọc theo hệ thống thật
+
+- [Gợi ý sách trên AWS SageMaker](case-study-sagemaker.md), theo bài của AI VIET NAM: đọc sau Ngày 7. Chạy thật trên AWS thì tốn tiền và không bắt buộc.
+
 ## Sách
 
 - *Designing Machine Learning Systems*, Chip Huyen: chương 7 đến 9, đọc khi làm project 1.
